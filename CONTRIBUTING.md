@@ -47,9 +47,9 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 
 | Site                                                      | Role                                                                                          |
 | :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `engines.node` / `devEngines.runtime` (`onFail: "error"`) | **Floor** — currently `>=24.0.0`. Rejects older runtimes with `EBADDEVENGINES`.               |
+| `engines.node` / `devEngines.runtime` (`onFail: "error"`) | **Floor** - currently `>=24.0.0`. Rejects older runtimes with `EBADDEVENGINES`.               |
 | `.nvmrc`                                                  | **Recommended** major for local nvm and CI `node-version-file` (may be newer than the floor). |
-| `Dockerfile` `FROM node:…`                                | **Recommended** major for images (digest-pinned; Dependabot may bump patch).                  |
+| `Dockerfile` `FROM node:...`                              | **Recommended** major for images (digest-pinned; Dependabot may bump patch).                  |
 
 Do **not** set `devEngines.runtime` to a newer major with `onFail: "error"` unless that major is the accepted floor. Raising the floor (for example 24 → 26) requires a **new ADR** that supersedes ADR-0010, then update `engines.node` and `devEngines.runtime.version` in the same PR. Bumping `.nvmrc` / Docker alone is fine for the recommended line.
 

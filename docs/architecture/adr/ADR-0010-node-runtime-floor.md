@@ -38,7 +38,7 @@ Treating "current LTS" and "supported floor" as the same field caused the same b
 | :------------------------------------ | :----------------------------------------------------------- |
 | `engines.node` / `devEngines.runtime` | **Floor** (reject below with `onFail: "error"`)              |
 | `.nvmrc`                              | **Recommended** major for local nvm / CI `node-version-file` |
-| `Dockerfile` `FROM node:…`            | **Recommended** major for images (digest-pinned)             |
+| `Dockerfile` `FROM node:...`          | **Recommended** major for images (digest-pinned)             |
 
 Do not set `devEngines.runtime` equal to the recommended major while `onFail` is `error` unless that major is also the accepted floor (via ADR).
 
@@ -54,5 +54,5 @@ Do not set `devEngines.runtime` equal to the recommended major while `onFail` is
 
 ## 4. References
 
-- CONTRIBUTING — Node version policy
+- CONTRIBUTING - Node version policy
 - Companion control-plane policy: Pharma Invest workspace `docs/adr/0018-node-runtime-floor.md` and `conventions/runtime-policy.json` (`floorMajor` vs `currentLtsMajor`)
