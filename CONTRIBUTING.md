@@ -36,14 +36,24 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 
 ### Prerequisites
 
-- **Node.js** LTS, see `.nvmrc` (26)
+- **Node.js** ≥ 24 (supported floor). Recommended major for nvm/CI/images: see `.nvmrc` (26). Policy: [ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md).
 - **npm** 12.2.1, pinned in `package.json` `devEngines.packageManager` (`npm install -g npm@12.2.1`)
 - **Docker Desktop** ≥ 28, with the engine running (open a new terminal after install)
 - **Git** ≥ 2.47
 
 ### Node version policy
 
-`.nvmrc` is the single source of truth for the Node.js major (current LTS). CI reads it through `node-version-file`, the `Dockerfile` base image pins the matching patch by digest, and `package.json` `engines` follows the same major (`devEngines.runtime` in `package.json` uses the same range with `onFail: "error"`, so `npm ci` fails with `EBADDEVENGINES` on an older runtime; npm 12 no longer enforces the root `engines.node` even with the `.npmrc` `engine-strict=true`, which stays for dependencies). Dependabot bumps the Docker patch and digest but ignores Node majors. The major is therefore written in four places that no tool can share: `.nvmrc` (CI and nvm), the `Dockerfile` `FROM` tag (Docker cannot read a file at build time for its base image), `engines.node`, and `devEngines.runtime.version` in `package.json`. No CI check compares them, so to move to a new LTS, edit `.nvmrc`, the `Dockerfile` pin, `engines.node`, and `devEngines.runtime.version` in one PR.
+**Floor vs recommended** ([ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md)):
+
+| Site                                                      | Role                                                                                          |
+| :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `engines.node` / `devEngines.runtime` (`onFail: "error"`) | **Floor** — currently `>=24.0.0`. Rejects older runtimes with `EBADDEVENGINES`.               |
+| `.nvmrc`                                                  | **Recommended** major for local nvm and CI `node-version-file` (may be newer than the floor). |
+| `Dockerfile` `FROM node:…`                                | **Recommended** major for images (digest-pinned; Dependabot may bump patch).                  |
+
+Do **not** set `devEngines.runtime` to a newer major with `onFail: "error"` unless that major is the accepted floor. Raising the floor (for example 24 → 26) requires a **new ADR** that supersedes ADR-0010, then update `engines.node` and `devEngines.runtime.version` in the same PR. Bumping `.nvmrc` / Docker alone is fine for the recommended line.
+
+npm 12 no longer enforces root `engines.node` even with `.npmrc` `engine-strict=true` (that flag stays for dependencies); `devEngines.runtime` is the real Node guardrail.
 
 The npm version has one source: `devEngines.packageManager` in `package.json` (`onFail: "error"`), so `npm ci` and `npm install` fail with `EBADDEVENGINES` on any other npm. No Node.js release bundles npm 12 yet, so the pin is installed explicitly: CI through the `.github/actions/setup-node-ci` composite action and the `Dockerfile` through `npm install -g` in each stage that runs npm, both reading the version from `package.json`. `engines.npm` stays a lower bound and is not the pin. Revisit this when a Node.js LTS bundles npm 12 or later: the explicit install can then be dropped.
 
