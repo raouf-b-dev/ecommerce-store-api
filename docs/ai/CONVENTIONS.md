@@ -50,7 +50,7 @@ export class ModuleUserGateway implements UserGateway {
 2. Create the entity with `Object.assign(new Entity(), payload)`.
 3. For OCC updates use `UpdateFromEntity<TEntity, ExcludeKeys>` and `toUpdatePayload()`. `ExcludeKeys` lists what persistence owns: `id`, `version`, `@CreateDateColumn` / `@UpdateDateColumn`, and relations saved in a separate step.
 
-Utilities: `src/infrastructure/mappers/utils/`. Full pattern: `write-repository` skill.
+Utilities: `src/infrastructure/mappers/utils/`. Full pattern: `write-typeorm-repository` skill.
 
 ## 5. Notifications and real time
 
@@ -71,7 +71,7 @@ Checklist: `add-job` skill.
 ## 7. Testing
 
 1. Specs are co-located `*.spec.ts`. Use `modules/<m>/testing/{factories,mocks}` and `src/testing`.
-2. Mocks are typed without casts: hand-written `Mock*` classes for ports, `jest.MockedFunction` stubs for the rest. See `write-tests`.
+2. Mocks are typed without casts: hand-written `Mock*` classes for ports, `jest.MockedFunction` stubs for the rest. See `write-typed-mocks`.
 3. Every behavior change gets success, failure, and authorization cases.
 4. Domain entity and value-object specs follow [DOMAIN-ENTITY-TESTING.md](../testing/DOMAIN-ENTITY-TESTING.md).
 5. Write-side OCC adapters follow [INTEGRATION-TESTING-GUIDE.md](../testing/INTEGRATION-TESTING-GUIDE.md) section 6: stale `expectedVersion` fails, child rows stay unchanged, one parity spec persists every column from `toUpdatePayload()`.
@@ -103,7 +103,7 @@ Wrap every bidirectional relation property in TypeORM `Relation<T>` (avoids TDZ 
 
 ## 13. Optimistic locking
 
-Canonical rule: [ARCHITECTURE-INVARIANTS.md](ARCHITECTURE-INVARIANTS.md) invariant 10. Port, mapper, and adapter code: `write-repository` skill. Rationale: [ADR-0005](../architecture/adr/ADR-0005-typed-atomic-occ-update-contract.md).
+Canonical rule: [ARCHITECTURE-INVARIANTS.md](ARCHITECTURE-INVARIANTS.md) invariant 10. Port, mapper, and adapter code: `write-typeorm-repository` skill. Rationale: [ADR-0005](../architecture/adr/ADR-0005-typed-atomic-occ-update-contract.md).
 
 ## 14. Errors
 

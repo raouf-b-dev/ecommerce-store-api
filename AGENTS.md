@@ -46,19 +46,19 @@ Mistakes that cost QA rounds. Check your diff for each before you report done.
 
 Skills are folders `.agents/skills/<name>/SKILL.md`. Open the file when its row applies, even if your tool does not discover skills itself.
 
-| When you are                                                  | Load                                                                   |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Writing or fixing tests                                       | `.agents/skills/write-tests/SKILL.md`                                  |
-| Adding a module, use case, endpoint, gateway, or permission   | `.agents/skills/add-module/SKILL.md`                                   |
-| Adding a scheduled or background job                          | `.agents/skills/add-job/SKILL.md`                                      |
-| Adding or changing a queue add, gateway call, or domain event | `.agents/skills/check-side-effects/SKILL.md`                           |
-| Changing a repository, mapper, ORM entity, or versioned write | `.agents/skills/write-repository/SKILL.md`                             |
-| Writing or moving docs, ADRs, FEATURES or ROADMAP entries     | `.agents/skills/write-docs/SKILL.md`                                   |
-| Reviewing a change for layer, ACL, or authorization drift     | `.agents/skills/architecture-boundary-guard/SKILL.md`                  |
-| Needing layer, ACL, mapper, job, Redis, or error rules        | `docs/ai/CONVENTIONS.md`                                               |
-| Touching secrets, env vars, JWT keys, or auth flows           | `docs/security/SECRETS-MANAGEMENT.md`, `docs/security/JWT-RSA-JWKS.md` |
-| Reviewing against known bad patterns                          | `docs/ai/ANTI-PATTERNS.md`                                             |
-| Looking for where something lives                             | `docs/ai/CODE-MAP.md`                                                  |
-| Working in one area (data, security, infra, observability)    | the single matching doc via `docs/README.md`                           |
+| When you are                                                  | Load                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Writing or fixing tests                                       | `.agents/skills/write-tests/SKILL.md`, `.agents/skills/write-typed-mocks/SKILL.md`              |
+| Adding a module, use case, endpoint, gateway, or permission   | `.agents/skills/add-module/SKILL.md`, `.agents/skills/module-layout/SKILL.md`                   |
+| Adding a scheduled or background job                          | `.agents/skills/add-job/SKILL.md`                                                               |
+| Adding or changing a queue add, gateway call, or domain event | `.agents/skills/check-side-effects/SKILL.md`                                                    |
+| Changing a repository, mapper, ORM entity, or versioned write | `.agents/skills/write-repository/SKILL.md`, `.agents/skills/write-typeorm-repository/SKILL.md`  |
+| Writing or moving docs, ADRs, FEATURES or ROADMAP entries     | `.agents/skills/write-docs/SKILL.md`                                                            |
+| Reviewing a change for layer, ACL, or authorization drift     | `.agents/skills/architecture-boundary-guard/SKILL.md`, `.agents/skills/boundary-rules/SKILL.md` |
+| Needing layer, ACL, mapper, job, Redis, or error rules        | `docs/ai/CONVENTIONS.md`                                                                        |
+| Touching secrets, env vars, JWT keys, or auth flows           | `docs/security/SECRETS-MANAGEMENT.md`, `docs/security/JWT-RSA-JWKS.md`                          |
+| Reviewing against known bad patterns                          | `docs/ai/ANTI-PATTERNS.md`                                                                      |
+| Looking for where something lives                             | `docs/ai/CODE-MAP.md`                                                                           |
+| Working in one area (data, security, infra, observability)    | the single matching doc via `docs/README.md`                                                    |
 
 `docs/` deep dives are human reference docs: never load a whole folder. Never load `docs/ROADMAP.md`, `docs/ROADMAP-CHANGELOG.md`, or `docs/FEATURES.md` in full; `rg` for the phase or feature.

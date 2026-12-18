@@ -1,5 +1,22 @@
 {
-  "version": "0.1.1",
-  "packs": ["core"],
-  "files": {}
+  "version": "0.2.0",
+  "packs": ["core", "nestjs"],
+  "files": {
+    ".agents/skills/add-module/SKILL.md": {
+      "pack": "nestjs",
+      "sha256": "e9cf0024d5ce4b01cc16d990eebfd158846e8848f5b3cd4327e4f02c6e2349d6"
+    },
+    ".agents/skills/architecture-boundary-guard/SKILL.md": {
+      "pack": "nestjs",
+      "sha256": "a928bfc929b6282024da162878e10869346a80699d5ec188dcbdb8007fdf2bcb"
+    },
+    ".agents/skills/write-repository/SKILL.md": {
+      "pack": "nestjs",
+      "sha256": "4fbdb6b25c42fdd594c3e7b7089e4075c9fdaf9bf65a29e52403684a7abe0849"
+    },
+    ".agents/skills/write-tests/SKILL.md": {
+      "pack": "nestjs",
+      "sha256": "958f1aa29c794be6025ec64278f02d0e48554b446c0dd782a2efad208e63c18e"
+    }
+  }
 }

@@ -61,7 +61,7 @@ entity.version = expectedVersion;
 await this.ormRepo.save(entity);
 ```
 
-Good: one atomic conditional `UPDATE ... WHERE version = :expectedVersion` that returns 409 on zero rows. Rule: [ARCHITECTURE-INVARIANTS.md](ARCHITECTURE-INVARIANTS.md) invariant 10; code: `write-repository` skill.
+Good: one atomic conditional `UPDATE ... WHERE version = :expectedVersion` that returns 409 on zero rows. Rule: [ARCHITECTURE-INVARIANTS.md](ARCHITECTURE-INVARIANTS.md) invariant 10; code: `write-typeorm-repository` skill.
 
 ## 4. Casts to silence the compiler
 
@@ -73,7 +73,7 @@ const queries = {
 } as unknown as jest.Mocked<OrderQueryService>;
 ```
 
-Good: type the function from the real method, keep the reference, and pass it to `useValue`. `mockResolvedValue` is then checked. More in the `write-tests` skill.
+Good: type the function from the real method, keep the reference, and pass it to `useValue`. `mockResolvedValue` is then checked. More in the `write-typed-mocks` skill.
 
 ```typescript
 const getById: jest.MockedFunction<OrderQueryService['getById']> = jest.fn();
