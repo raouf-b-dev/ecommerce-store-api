@@ -79,11 +79,11 @@ The drill:
 
 ### 3.2 CI automation
 
-| Job                       | When                                                                                                                      | What                                                                          |
-| :------------------------ | :------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------- |
-| **restore-drill**         | Every PR / push (same-repo) in `ci.yml`                                                                                   | `prepare-db-env` → `migration:run:test` → `npm run db:restore:drill`          |
-| **restore-drill-smoke**   | `master` push in `ci.yml`                                                                                                 | prepare-test-env → migrate → drill `--keep-dump` → app on restored DB → smoke |
-| **Nightly Restore Drill** | `0 3 * * *` UTC + `workflow_dispatch` in [`nightly-restore-drill.yml`](../../.github/workflows/nightly-restore-drill.yml) | Thin workflow: build + restore-drill + restore-drill-smoke only (not full CI) |
+| Job                      | When                                                                                                                    | What                                                                            |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **restore-drill**        | Every code PR (same-repo) and dispatch in `ci.yml`                                                                      | `prepare-db-env` → `migration:run:test` → `npm run db:restore:drill`            |
+| **restore-drill-smoke**  | Release PRs into `master` and dispatch in `ci.yml`                                                                      | prepare-test-env → migrate → drill `--keep-dump` → app on restored DB → smoke   |
+| **Weekly Restore Drill** | `0 3 * * 1` UTC + `workflow_dispatch` in [`weekly-restore-drill.yml`](../../.github/workflows/weekly-restore-drill.yml) | One job: build -> migrate -> drill `--keep-dump` -> app on restored DB -> smoke |
 
 Schema comes from the baseline TypeORM migration ([`src/migrations/*InitialBaseline*`](../../src/migrations/)). Do not use `schema:sync` in CI.
 
