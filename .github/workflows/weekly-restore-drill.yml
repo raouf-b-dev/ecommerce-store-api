@@ -1,0 +1,146 @@
+name: Weekly Restore Drill
+
+# Full recovery check on master's current code, outside PR traffic: restore
+# drill (dump, restore into a disposable DB, verify), then the app boots on
+# the restored database and passes smoke. One job, so one install and no
+# artifact handoff. Release PRs into master run the same check in ci.yml.
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 03:00 UTC
+  workflow_dispatch:
+  # A PR that edits this workflow runs it once, so a change is proven before
+  # the first scheduled run (dispatch only works once the file is on master).
+  pull_request:
+    paths: ['.github/workflows/weekly-restore-drill.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-restore-drill-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  restore-drill:
+    name: Restore Drill
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    # Fork PRs have no secrets; the drill needs them.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      NODE_ENV: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Service images and names come from .env.example. services: cannot read
+      # same-job outputs, so the containers start in a step below instead.
+      - name: Resolve from .env.example
+        id: env
+        uses: ./.github/actions/resolve-env-example
+
+      - name: Export resolved settings
+        env:
+          POSTGRES_IMAGE: ${{ steps.env.outputs.postgres_image }}
+          POSTGRES_CONTAINER_NAME: ${{ steps.env.outputs.postgres_container_name }}
+          REDIS_IMAGE: ${{ steps.env.outputs.redis_image }}
+          REDIS_CONTAINER_NAME: ${{ steps.env.outputs.redis_container_name }}
+          CORS_ALLOWED_ORIGINS: ${{ steps.env.outputs.cors_allowed_origins }}
+          STORE_DEFAULT_CURRENCY: ${{ steps.env.outputs.store_default_currency }}
+        run: |
+          set -euo pipefail
+          for key in POSTGRES_IMAGE POSTGRES_CONTAINER_NAME REDIS_IMAGE REDIS_CONTAINER_NAME CORS_ALLOWED_ORIGINS STORE_DEFAULT_CURRENCY; do
+            {
+              echo "${key}<<EOF_${key}"
+              printf '%s\n' "${!key}"
+              echo "EOF_${key}"
+            } >> "$GITHUB_ENV"
+          done
+
+      # Credentials reach docker through the environment (-e NAME), never the
+      # command line.
+      - name: Start Postgres and Redis
+        env:
+          POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
+          POSTGRES_PASSWORD: ${{ secrets.CI_DB_PASSWORD || 'postgres' }}
+          POSTGRES_DB: ${{ secrets.CI_DB_DATABASE || 'test_db' }}
+          REDIS_ARGS: ${{ secrets.CI_REDIS_PASSWORD && format('--requirepass {0}', secrets.CI_REDIS_PASSWORD) || '' }}
+        run: |
+          set -euo pipefail
+          docker run -d --name "$POSTGRES_CONTAINER_NAME" -p 5432:5432 \
+            -e POSTGRES_USER -e POSTGRES_PASSWORD -e POSTGRES_DB \
+            --health-cmd "pg_isready -q" --health-interval 5s --health-timeout 5s --health-retries 12 \
+            "$POSTGRES_IMAGE"
+          docker run -d --name "$REDIS_CONTAINER_NAME" -p 6379:6379 -e REDIS_ARGS "$REDIS_IMAGE"
+          for i in $(seq 1 60); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' "$POSTGRES_CONTAINER_NAME")"
+            [ "$status" = "healthy" ] && break
+            sleep 1
+          done
+          [ "$status" = "healthy" ] || { echo "Postgres not healthy: $status"; exit 1; }
+          timeout 30 bash -c 'until (echo > /dev/tcp/127.0.0.1/6379) 2>/dev/null; do sleep 1; done'
+          echo "Postgres and Redis are up"
+
+      - name: Setup Node.js, pinned npm, and install
+        uses: ./.github/actions/setup-node-ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Prepare test environment
+        uses: ./.github/actions/prepare-test-env
+        with:
+          db-username: ${{ secrets.CI_DB_USERNAME }}
+          db-password: ${{ secrets.CI_DB_PASSWORD }}
+          db-database: ${{ secrets.CI_DB_DATABASE }}
+          redis-password: ${{ secrets.CI_REDIS_PASSWORD }}
+          redis-keyprefix: ${{ secrets.CI_REDIS_KEYPREFIX }}
+          jwt-private-key: ${{ secrets.CI_JWT_PRIVATE_KEY }}
+          metrics-api-key: ${{ secrets.CI_METRICS_API_KEY }}
+
+      - name: Run DB migrations (test)
+        run: npm run migration:run:test
+
+      - name: Run restore drill (keep dump)
+        run: node scripts/db-restore-drill.js --yes --keep-dump
+
+      - name: Point app at restored drill database
+        run: |
+          set -euo pipefail
+          if grep -q '^DB_DATABASE=' .env.test; then
+            sed -i 's/^DB_DATABASE=.*/DB_DATABASE="ecommerce_restore_drill"/' .env.test
+          else
+            echo 'DB_DATABASE="ecommerce_restore_drill"' >> .env.test
+          fi
+
+      - name: Start app and run smoke against restored DB
+        run: |
+          set -euo pipefail
+          PORT=3000 npm run start:test &
+          APP_PID=$!
+          ready=false
+          for i in {1..30}; do
+            if curl -fsS http://localhost:3000/health/readiness | grep -q '"status":"ok"'; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            kill -SIGTERM $APP_PID 2>/dev/null || true
+            exit 1
+          fi
+          PORT=3000 npm run smoke-test -- --base-url=http://localhost:3000
+          kill -SIGTERM $APP_PID || true
+        env:
+          METRICS_API_KEY: ${{ secrets.CI_METRICS_API_KEY }}
+          DB_DATABASE: ecommerce_restore_drill
+
+      - name: Cleanup
+        if: always()
+        run: |
+          rm -f .env.test || true
+          rm -f backups/restore-drill_*.dump || true
+          docker rm -f "$POSTGRES_CONTAINER_NAME" "$REDIS_CONTAINER_NAME" >/dev/null 2>&1 || true

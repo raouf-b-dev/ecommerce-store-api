@@ -6,11 +6,21 @@ This document describes the CI/CD pipeline for the E-Commerce Store API: job gra
 
 ## 1. Pipeline architecture
 
-Two fast jobs run first, in parallel, and gate everything else. **Static Checks** classifies the PR, resolves the non-secret service settings from `.env.example`, runs lint, format, typecheck and architecture tests (all four report even when one fails), then builds only if they all pass. **Unit Tests** runs the coverage suite and the script specs. Integration, E2E, smoke, OpenAPI and restore-drill jobs run after it. Docker validation runs once those pass. A single **CI Status Check** aggregator needs every job and is the only required check.
+Two fast jobs run first, in parallel, and gate everything else. **Static Checks** classifies the PR, resolves the non-secret service settings from `.env.example`, runs lint, format, typecheck and architecture tests (all four report even when one fails), then builds only if they all pass. **Unit Tests** runs the coverage suite and the script specs. Integration, E2E, smoke, OpenAPI, Redis chaos and restore-drill jobs run after both, alongside Docker validation (amd64 and arm64), which needs only the fast jobs so its build time does not wait behind the suites. A single **CI Status Check** aggregator needs every job and is the only required check.
 
 A PR whose changed files are all under `docs/`, root `*.md` or `.agents/` is docs-only: Static Checks runs only the ASCII prose lint (no install), Unit Tests installs nothing, and every later job is skipped. Any other file, a non-PR event, or a git error runs the full suite. Draft PRs skip the workflow; marking one ready for review starts a run.
 
-Triggers: `pull_request` (into `master`, `develop` and `epic/**`), `push` to `master` / semver tags, and `workflow_dispatch`. The full production `npm audit` is a separate workflow ([`dependency-audit.yml`](../../../.github/workflows/dependency-audit.yml): weekly, release PRs into `master`, on demand); PRs are gated by Dependency Review, which fails only on dependencies the PR adds or changes. Nightly restore verification is a **separate thin workflow** ([`nightly-restore-drill.yml`](../../../.github/workflows/nightly-restore-drill.yml), `0 3 * * *` UTC): build + restore-drill + restore-drill-smoke only.
+Triggers: `pull_request` (into `master`, `develop` and `epic/**`), `push` to `master` / semver tags, and `workflow_dispatch`.
+
+| Event                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | What runs                                                                                                                                                                       |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PR that changes code (same repo)                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Every job except Restore Drill Smoke                                                                                                                                            |
+| Release PR into `master`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Every job, Restore Drill Smoke included; CI Status Check requires each one to pass                                                                                              |
+| Fork PR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Fast jobs, Dependency Review and Docker Validate; the jobs that need secrets skip                                                                                               |
+| Docs-only PR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Static Checks (prose lint only) and Unit Tests (no install)                                                                                                                     |
+| `push` to `master` / `v*.*.*` tag                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Fast jobs, then `docker-publish`. The `main` ruleset requires the release PR to be up to date with `master`, so its suites already ran on this exact tree                       |
+| `workflow_dispatch` (any branch)                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Fast jobs plus the suites selected by the inputs `openapi`, `integration`, `chaos`, `e2e`, `smoke`, `restore_drill` (also Restore Drill Smoke) and `docker` (all on by default) |
+| The full production `npm audit` is a separate workflow ([`dependency-audit.yml`](../../../.github/workflows/dependency-audit.yml): weekly, release PRs into `master`, on demand); PRs are gated by Dependency Review, which fails only on dependencies the PR adds or changes. The scheduled recovery check is [`weekly-restore-drill.yml`](../../../.github/workflows/weekly-restore-drill.yml) (`0 3 * * 1` UTC and on demand): one job runs the drill, then the app and smoke on the restored database. |
 
 ```mermaid
 graph TD
@@ -33,15 +43,18 @@ graph TD
     StaticChecks --> RestoreDrillSmoke
     UnitTests --> RestoreDrillSmoke
 
-    DependencyReview --> DockerValidate[Docker_validate_PR_only]
-    OpenAPIAudit --> DockerValidate
-    Integration --> DockerValidate
-    RedisChaos --> DockerValidate
-    E2E --> DockerValidate
-    Smoke --> DockerValidate
-    RestoreDrill --> DockerValidate
 
-    DockerValidate --> StatusCheck[CI_Status_Check]
+    StaticChecks --> DockerValidate[Docker_validate_PRs_and_dispatch]
+    UnitTests --> DockerValidate
+
+    DependencyReview --> StatusCheck[CI_Status_Check]
+    OpenAPIAudit --> StatusCheck
+    Integration --> StatusCheck
+    RedisChaos --> StatusCheck
+    E2E --> StatusCheck
+    Smoke --> StatusCheck
+    RestoreDrill --> StatusCheck
+    DockerValidate --> StatusCheck
     RestoreDrillSmoke --> StatusCheck
     StatusCheck --> DockerPublish[GHCR_publish_master_and_tags]
 ```
@@ -61,9 +74,9 @@ All jobs run on `ubuntu-26.04` (arm64 Docker on `ubuntu-24.04-arm`) with explici
 | **e2e-tests**           | Postgres 18.4 + Redis → `prepare-test-env` → migrations → `test:e2e`                       | Full-stack E2E including IDOR suite                                                                      |
 | **smoke-test**          | Same infra + `dist` → start app → `smoke-test`                                             | HTTP runtime probes                                                                                      |
 | **restore-drill**       | `prepare-db-env` → `migration:run:test` → `db:restore:drill` (marker + known tables)       | Backup/restore ops check                                                                                 |
-| **restore-drill-smoke** | `master` push: drill `--keep-dump` → app on restored DB → smoke                            | Full recovery DoD                                                                                        |
+| **restore-drill-smoke** | Release PRs into `master` and dispatch: drill `--keep-dump` -> app on restored DB -> smoke | Full recovery DoD                                                                                        |
 | **ci**                  | Aggregator over every job, Docker Validate included                                        | The only required branch protection check                                                                |
-| **docker-validate**     | `docker build` (no push)                                                                   | PR container recipe validation                                                                           |
+| **docker-validate**     | `docker build` (no push), amd64 + arm64                                                    | Container recipe validation on code PRs and dispatch, alongside the suites                               |
 | **docker-publish**      | Build + push to GHCR                                                                       | `master` push and `v*.*.*` tags only                                                                     |
 
 ---
@@ -155,7 +168,7 @@ After **CI Status Check** passes on `push` to `master` or semver tag `v*.*.*`:
 - SBOM + provenance enabled
 - PRs never push images
 
-**Release invariant:** `docker-publish` has `needs: [ci]`: images cannot bypass the CI gate.
+**Release invariant:** `docker-publish` has `needs: [ci]`: images cannot bypass the CI gate. On a push, CI Status Check requires the fast jobs; the suites gate the release PR into `master` instead, which the `main` ruleset requires to be up to date, so the published tree is the tested tree.
 
 ---
 

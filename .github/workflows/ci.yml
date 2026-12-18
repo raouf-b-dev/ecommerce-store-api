@@ -7,7 +7,38 @@ on:
   push:
     branches: [master]
     tags: ['v*.*.*']
+  # On-demand run on any branch. Static Checks and Unit Tests always run; each
+  # input below turns one heavier suite on or off (all on by default).
   workflow_dispatch:
+    inputs:
+      openapi:
+        description: 'OpenAPI Audit'
+        type: boolean
+        default: true
+      integration:
+        description: 'Integration Tests'
+        type: boolean
+        default: true
+      chaos:
+        description: 'Redis Chaos Tests'
+        type: boolean
+        default: true
+      e2e:
+        description: 'E2E Tests'
+        type: boolean
+        default: true
+      smoke:
+        description: 'Smoke Tests'
+        type: boolean
+        default: true
+      restore_drill:
+        description: 'Restore Drill and Restore Drill Smoke'
+        type: boolean
+        default: true
+      docker:
+        description: 'Docker Validate (amd64 + arm64)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -167,7 +198,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.openapi) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
@@ -230,7 +265,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.integration) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     env:
       NODE_ENV: test
@@ -252,7 +291,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.chaos) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     env:
       NODE_ENV: test
@@ -274,7 +317,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.e2e) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
@@ -340,7 +387,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.smoke) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
@@ -443,7 +494,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     needs: [static-checks, unit-tests]
-    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      github.event_name != 'push' &&
+      (github.event_name != 'workflow_dispatch' || inputs.restore_drill) &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
@@ -504,10 +559,13 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     needs: [static-checks, unit-tests]
+    # Full recovery check (drill, then the app and smoke on the restored DB):
+    # release PRs into master, on demand, and the weekly restore drill.
     if: >
       needs.static-checks.outputs.code == 'true' &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/master'
+      ((github.event_name == 'pull_request' && github.base_ref == 'master' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && inputs.restore_drill))
 
     services:
       postgres:
@@ -643,23 +701,26 @@ jobs:
     if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     steps:
       - name: Check all jobs status
+        env:
+          CODE: ${{ needs.static-checks.outputs.code }}
         run: |
-          # Push runs (master, v* tags) feed docker-publish, so every required job
-          # must have actually run and succeeded. PRs and manual runs only fail on
-          # failure/cancelled, because fork PRs intentionally skip the test jobs.
-          strict=false
+          # Release PRs into master that change code must run and pass every
+          # suite, Restore Drill Smoke and Docker Validate included. The main
+          # ruleset requires them to be up to date with master, so the push
+          # that follows (master, v* tags) tests the same tree: it only needs
+          # the fast jobs before docker-publish. Other PRs and manual runs only
+          # fail on failure/cancelled (fork PRs, docs-only PRs and unselected
+          # suites skip by design).
+          release=false
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "$GITHUB_BASE_REF" = "master" ] && [ "$CODE" = "true" ]; then
+            release=true
+          fi
+          fast=$release
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            strict=true
+            fast=true
           fi
 
-          # restore-drill-smoke only runs on pushes to master; skipped on PRs,
-          # tags and manual runs is OK.
-          restore_drill_smoke_required=false
-          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/master" ]; then
-            restore_drill_smoke_required=true
-          fi
-
-          echo "event: $GITHUB_EVENT_NAME ($GITHUB_REF), strict: $strict"
+          echo "event: $GITHUB_EVENT_NAME ($GITHUB_REF), release: $release, fast required: $fast"
 
           failed=false
           check() {
@@ -674,19 +735,17 @@ jobs:
             fi
           }
 
-          check static-checks "${{ needs.static-checks.result }}" "$strict"
-          check unit-tests "${{ needs.unit-tests.result }}" "$strict"
-          # dependency-review and docker-validate only run on PRs that change
-          # code; skipped on pushes and docs-only PRs is fine.
-          check dependency-review "${{ needs.dependency-review.result }}" false
-          check docker-validate "${{ needs.docker-validate.result }}" false
-          check openapi-audit "${{ needs.openapi-audit.result }}" "$strict"
-          check integration-tests "${{ needs.integration-tests.result }}" "$strict"
-          check redis-chaos-tests "${{ needs.redis-chaos-tests.result }}" "$strict"
-          check e2e-tests "${{ needs.e2e-tests.result }}" "$strict"
-          check smoke-test "${{ needs.smoke-test.result }}" "$strict"
-          check restore-drill "${{ needs.restore-drill.result }}" "$strict"
-          check restore-drill-smoke "${{ needs.restore-drill-smoke.result }}" "$restore_drill_smoke_required"
+          check static-checks "${{ needs.static-checks.result }}" "$fast"
+          check unit-tests "${{ needs.unit-tests.result }}" "$fast"
+          check dependency-review "${{ needs.dependency-review.result }}" "$release"
+          check docker-validate "${{ needs.docker-validate.result }}" "$release"
+          check openapi-audit "${{ needs.openapi-audit.result }}" "$release"
+          check integration-tests "${{ needs.integration-tests.result }}" "$release"
+          check redis-chaos-tests "${{ needs.redis-chaos-tests.result }}" "$release"
+          check e2e-tests "${{ needs.e2e-tests.result }}" "$release"
+          check smoke-test "${{ needs.smoke-test.result }}" "$release"
+          check restore-drill "${{ needs.restore-drill.result }}" "$release"
+          check restore-drill-smoke "${{ needs.restore-drill-smoke.result }}" "$release"
 
           if [ "$failed" = true ]; then
             echo "One or more required jobs did not pass."
@@ -704,21 +763,13 @@ jobs:
     name: Docker Validate (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
-    needs:
-      [
-        static-checks,
-        unit-tests,
-        dependency-review,
-        openapi-audit,
-        integration-tests,
-        redis-chaos-tests,
-        e2e-tests,
-        smoke-test,
-        restore-drill,
-      ]
-    # Some needs skip by design (fork PRs, docs-only PRs), which would skip this
-    # job through the implicit success(); run unless one failed or was cancelled.
-    if: ${{ !cancelled() && needs.static-checks.outputs.code == 'true' && github.event_name == 'pull_request' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    # Runs alongside the heavy suites (not after them): it only needs the fast
+    # jobs, so it no longer adds its build time to the end of every PR run.
+    needs: [static-checks, unit-tests]
+    if: >
+      needs.static-checks.outputs.code == 'true' &&
+      (github.event_name == 'pull_request' ||
+       (github.event_name == 'workflow_dispatch' && inputs.docker))
     strategy:
       fail-fast: false
       matrix:
