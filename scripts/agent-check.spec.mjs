@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { combineChanges, failureExcerpt, selectVitestCommands } from './agent-output.mjs';
+import { combineChanges, failureExcerpt } from '@raouf-b-dev/agent-kit/output';
+import { selectVitestCommands } from './agent-plan.mjs';
 
 describe('failureExcerpt', () => {
   it('keeps the failure and drops the passing prefix', () => {
