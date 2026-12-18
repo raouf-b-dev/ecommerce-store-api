@@ -9,7 +9,7 @@ Agent instructions are deliberately small. [AGENTS.md](../../AGENTS.md) at the r
 | [ANTI-PATTERNS.md](ANTI-PATTERNS.md)                     | Bad and good examples, review checklist               |
 | [CODE-MAP.md](CODE-MAP.md)                               | Where modules and shared code live                    |
 
-Task procedures are skills in `.agents/skills/<name>/SKILL.md`: `write-tests`, `add-module`, `add-job`, `write-repository`, `write-docs`, `architecture-boundary-guard`. Skills follow the open [Agent Skills](https://agentskills.io) layout: a folder with a `SKILL.md` whose frontmatter has `name` and a "use when" `description`; extra files under `references/` load on demand.
+Task procedures are skills in `.agents/skills/<name>/SKILL.md`. The shared `add-module`, `write-tests`, `write-repository` and `architecture-boundary-guard` come from the agent kit's `nestjs` pack; this repo's `module-layout`, `write-typed-mocks`, `write-typeorm-repository` and `boundary-rules` add its paths and rules. Local only: `add-job`, `check-side-effects`, `write-docs`. Skills follow the open [Agent Skills](https://agentskills.io) layout: a folder with a `SKILL.md` whose frontmatter has `name` and a "use when" `description`; extra files under `references/` load on demand.
 
 Human reference docs (data, security, infrastructure, observability, architecture) are indexed in [docs/README.md](../README.md) and are not loaded by agents unless the task is in that area.
 

@@ -2,11 +2,11 @@
 
 NestJS 12 modular monolith (DDD + Hexagonal), TypeScript, PostgreSQL (TypeORM), Redis Stack, BullMQ, Socket.io. Node.js floor `>=24` (`engines` / `devEngines.runtime`); recommended major in `.nvmrc` (26). Policy: [ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md). npm 12.2.1 is pinned through `package.json` `devEngines.packageManager` (no Node release bundles npm 12 yet; `npm ci` errors on another npm); bump only that field, CI and the Dockerfile read it.
 
-## Checks
+## Verify
 
 `npm run verify` is the pre-PR command in your terminal (typecheck, lint, format, architecture tests, unit tests). Do not run it in this chat. Do not run `test:e2e`, `test:cov`, or a build here either. The log stays in the transcript and every later step re-reads it.
 
-In this chat a passing command is one line. A failing command is the error block only, from the first `FAIL` or `error`. While iterating: `node scripts/agent-run.mjs -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`. A docs-only diff skips the suite. Unit specs are Vitest (`globals: true`, so `jest.fn` in a spec is the Vitest global). `npx jest` is only `test:arch`. `check:agent` runs that Jest suite when the diff touches `core/`, `domain/`, `ports/`, `adapters/`, or `test/architecture/`, and Prettier on the changed `src` and `test` files.
+In this chat a passing command is one line. A failing command is the error block only, from the first `FAIL` or `error`. While iterating: `npx agent-run -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`. A docs-only diff skips the suite. Unit specs are Vitest (`globals: true`, so `jest.fn` in a spec is the Vitest global). `npx jest` is only `test:arch`. `check:agent` runs that Jest suite when the diff touches `core/`, `domain/`, `ports/`, `adapters/`, or `test/architecture/`, and Prettier on the changed `src` and `test` files.
 
 `agent-check: ok` means those commands ran and passed. `agent-check: skipped` means nothing was proven (clean tree, or a wide diff). Do not run `npm test`, `npm run verify`, `test:e2e`, coverage, or a build directly.
 
@@ -46,19 +46,19 @@ Mistakes that cost QA rounds. Check your diff for each before you report done.
 
 Skills are folders `.agents/skills/<name>/SKILL.md`. Open the file when its row applies, even if your tool does not discover skills itself.
 
-| When you are                                                  | Load                                                                   |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Writing or fixing tests                                       | `.agents/skills/write-tests/SKILL.md`                                  |
-| Adding a module, use case, endpoint, gateway, or permission   | `.agents/skills/add-module/SKILL.md`                                   |
-| Adding a scheduled or background job                          | `.agents/skills/add-job/SKILL.md`                                      |
-| Adding or changing a queue add, gateway call, or domain event | `.agents/skills/check-side-effects/SKILL.md`                           |
-| Changing a repository, mapper, ORM entity, or versioned write | `.agents/skills/write-repository/SKILL.md`                             |
-| Writing or moving docs, ADRs, FEATURES or ROADMAP entries     | `.agents/skills/write-docs/SKILL.md`                                   |
-| Reviewing a change for layer, ACL, or authorization drift     | `.agents/skills/architecture-boundary-guard/SKILL.md`                  |
-| Needing layer, ACL, mapper, job, Redis, or error rules        | `docs/ai/CONVENTIONS.md`                                               |
-| Touching secrets, env vars, JWT keys, or auth flows           | `docs/security/SECRETS-MANAGEMENT.md`, `docs/security/JWT-RSA-JWKS.md` |
-| Reviewing against known bad patterns                          | `docs/ai/ANTI-PATTERNS.md`                                             |
-| Looking for where something lives                             | `docs/ai/CODE-MAP.md`                                                  |
-| Working in one area (data, security, infra, observability)    | the single matching doc via `docs/README.md`                           |
+| When you are                                                  | Load                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Writing or fixing tests                                       | `.agents/skills/write-tests/SKILL.md`, `.agents/skills/write-typed-mocks/SKILL.md`              |
+| Adding a module, use case, endpoint, gateway, or permission   | `.agents/skills/add-module/SKILL.md`, `.agents/skills/module-layout/SKILL.md`                   |
+| Adding a scheduled or background job                          | `.agents/skills/add-job/SKILL.md`                                                               |
+| Adding or changing a queue add, gateway call, or domain event | `.agents/skills/check-side-effects/SKILL.md`                                                    |
+| Changing a repository, mapper, ORM entity, or versioned write | `.agents/skills/write-repository/SKILL.md`, `.agents/skills/write-typeorm-repository/SKILL.md`  |
+| Writing or moving docs, ADRs, FEATURES or ROADMAP entries     | `.agents/skills/write-docs/SKILL.md`                                                            |
+| Reviewing a change for layer, ACL, or authorization drift     | `.agents/skills/architecture-boundary-guard/SKILL.md`, `.agents/skills/boundary-rules/SKILL.md` |
+| Needing layer, ACL, mapper, job, Redis, or error rules        | `docs/ai/CONVENTIONS.md`                                                                        |
+| Touching secrets, env vars, JWT keys, or auth flows           | `docs/security/SECRETS-MANAGEMENT.md`, `docs/security/JWT-RSA-JWKS.md`                          |
+| Reviewing against known bad patterns                          | `docs/ai/ANTI-PATTERNS.md`                                                                      |
+| Looking for where something lives                             | `docs/ai/CODE-MAP.md`                                                                           |
+| Working in one area (data, security, infra, observability)    | the single matching doc via `docs/README.md`                                                    |
 
 `docs/` deep dives are human reference docs: never load a whole folder. Never load `docs/ROADMAP.md`, `docs/ROADMAP-CHANGELOG.md`, or `docs/FEATURES.md` in full; `rg` for the phase or feature.
