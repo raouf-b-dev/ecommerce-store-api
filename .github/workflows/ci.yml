@@ -4,33 +4,6 @@ on:
   pull_request:
     branches: [master, main, develop, 'epic/**']
     types: [opened, synchronize, reopened, ready_for_review]
-    # Code, build and CI inputs only. Docs-only PRs run docs-ci.yml instead.
-    paths:
-      - 'src/**'
-      - 'test/**'
-      - 'scripts/**'
-      - 'docker/**'
-      - 'Dockerfile'
-      - '.dockerignore'
-      - 'docker-compose*.yaml'
-      - 'docker-compose*.yml'
-      - 'docker-entrypoint.sh'
-      - 'data-source.ts'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.npmrc'
-      - '.nvmrc'
-      - 'tsconfig*.json'
-      - 'nest-cli.json'
-      - 'eslint.config.mjs'
-      - 'eslint-suppressions.json'
-      - '.prettierrc'
-      - '.prettierignore'
-      - 'vitest*.config.mts'
-      - '.env.example'
-      - '.secrets.example'
-      - '.github/workflows/ci.yml'
-      - '.github/actions/**'
   push:
     branches: [master]
     tags: ['v*.*.*']
@@ -45,64 +18,87 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  resolve-env:
-    name: Resolve env (.env.example)
+  # Static checks and the build, in parallel with Unit Tests. The four static
+  # checks all run even when one fails, so one run reports every static error;
+  # the build runs only when all four pass. This job also classifies the PR and
+  # resolves .env.example for the later jobs, so no routing job is needed.
+  static-checks:
+    name: Static Checks
     runs-on: ubuntu-26.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     outputs:
-      postgres_image: ${{ steps.resolve.outputs.postgres_image }}
-      postgres_container_name: ${{ steps.resolve.outputs.postgres_container_name }}
-      redis_image: ${{ steps.resolve.outputs.redis_image }}
-      redis_container_name: ${{ steps.resolve.outputs.redis_container_name }}
-      cors_allowed_origins: ${{ steps.resolve.outputs.cors_allowed_origins }}
-      store_default_currency: ${{ steps.resolve.outputs.store_default_currency }}
+      code: ${{ steps.changes.outputs.code }}
+      postgres_image: ${{ steps.env.outputs.postgres_image }}
+      postgres_container_name: ${{ steps.env.outputs.postgres_container_name }}
+      redis_image: ${{ steps.env.outputs.redis_image }}
+      redis_container_name: ${{ steps.env.outputs.redis_container_name }}
+      cors_allowed_origins: ${{ steps.env.outputs.cors_allowed_origins }}
+      store_default_currency: ${{ steps.env.outputs.store_default_currency }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The PR merge commit plus its parents, to list the files it changes.
+          fetch-depth: 2
+
+      # code=false only for docs-only PRs (see the action for the rule).
+      - name: Classify changes
+        id: changes
+        uses: ./.github/actions/classify-changes
+
       - name: Resolve from .env.example
-        id: resolve
+        id: env
         uses: ./.github/actions/resolve-env-example
 
-  # One runner for every fast check, in fail-fast order: a lint or type error
-  # stops the job before the build and the unit suite spend any minutes.
-  fast-checks:
-    name: Fast Checks
-    runs-on: ubuntu-26.04
-    timeout-minutes: 20
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Docs-only PRs: the ASCII prose lint has no dependencies, so no install.
+      - name: Setup Node (docs only)
+        if: steps.changes.outputs.code == 'false'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          persist-credentials: false
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Lint ASCII prose (docs only)
+        if: steps.changes.outputs.code == 'false'
+        run: node scripts/lint-ascii-prose.cjs
 
       - name: Setup Node.js, pinned npm, and install
+        id: install
+        if: steps.changes.outputs.code == 'true'
         uses: ./.github/actions/setup-node-ci
 
+      # !cancelled(): each static check runs even if an earlier one failed.
       - name: Run ESLint and ASCII prose lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint:check
 
       - name: Run Prettier formatting check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
 
       - name: Run TypeScript typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
 
       - name: Run Architecture Boundary Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:arch
 
+      # Implicit success(): skipped when any static check failed.
       - name: Run Build
+        if: steps.changes.outputs.code == 'true'
         run: npm run build
 
       - name: Verify build output
+        if: steps.changes.outputs.code == 'true'
         run: |
           test -f dist/main.js
           echo "dist/main.js exists"
 
       - name: Upload dist artifact
+        if: steps.changes.outputs.code == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist-app
@@ -110,10 +106,33 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # The longest fast job (the unit suite), in parallel with Static Checks.
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Classify changes
+        id: changes
+        uses: ./.github/actions/classify-changes
+
+      - name: Setup Node.js, pinned npm, and install
+        if: steps.changes.outputs.code == 'true'
+        uses: ./.github/actions/setup-node-ci
+
       - name: Run Unit Tests
+        if: steps.changes.outputs.code == 'true'
         run: npx cross-env NODE_ENV=test vitest run --coverage
 
       - name: Upload coverage to Codecov
+        if: steps.changes.outputs.code == 'true'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage/lcov.info
@@ -122,6 +141,7 @@ jobs:
           fail_ci_if_error: false
 
       - name: Run Script Specs
+        if: steps.changes.outputs.code == 'true'
         run: npm run test:scripts
 
   # PR-time dependency gate: fails only on vulnerable dependencies the PR adds
@@ -131,7 +151,8 @@ jobs:
     name: Dependency Review
     runs-on: ubuntu-26.04
     timeout-minutes: 5
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    needs: [static-checks]
+    if: github.event_name == 'pull_request' && needs.static-checks.outputs.code == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -145,12 +166,12 @@ jobs:
     name: OpenAPI Audit
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    needs: [resolve-env, fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
-        image: ${{ needs.resolve-env.outputs.postgres_image }}
+        image: ${{ needs.static-checks.outputs.postgres_image }}
         ports: ['5432:5432']
         env:
           POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
@@ -163,19 +184,19 @@ jobs:
           --health-retries=5
 
       redis:
-        image: ${{ needs.resolve-env.outputs.redis_image }}
+        image: ${{ needs.static-checks.outputs.redis_image }}
         ports: ['6379:6379', '8001:8001']
         env:
           REDIS_ARGS: ${{ secrets.CI_REDIS_PASSWORD && format('--requirepass {0}', secrets.CI_REDIS_PASSWORD) || '' }}
 
     env:
       NODE_ENV: test
-      POSTGRES_IMAGE: ${{ needs.resolve-env.outputs.postgres_image }}
-      POSTGRES_CONTAINER_NAME: ${{ needs.resolve-env.outputs.postgres_container_name }}
-      REDIS_IMAGE: ${{ needs.resolve-env.outputs.redis_image }}
-      REDIS_CONTAINER_NAME: ${{ needs.resolve-env.outputs.redis_container_name }}
-      CORS_ALLOWED_ORIGINS: ${{ needs.resolve-env.outputs.cors_allowed_origins }}
-      STORE_DEFAULT_CURRENCY: ${{ needs.resolve-env.outputs.store_default_currency }}
+      POSTGRES_IMAGE: ${{ needs.static-checks.outputs.postgres_image }}
+      POSTGRES_CONTAINER_NAME: ${{ needs.static-checks.outputs.postgres_container_name }}
+      REDIS_IMAGE: ${{ needs.static-checks.outputs.redis_image }}
+      REDIS_CONTAINER_NAME: ${{ needs.static-checks.outputs.redis_container_name }}
+      CORS_ALLOWED_ORIGINS: ${{ needs.static-checks.outputs.cors_allowed_origins }}
+      STORE_DEFAULT_CURRENCY: ${{ needs.static-checks.outputs.store_default_currency }}
 
     steps:
       - name: Checkout
@@ -208,8 +229,8 @@ jobs:
     name: Integration Tests
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    needs: [fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     env:
       NODE_ENV: test
@@ -230,8 +251,8 @@ jobs:
     name: Redis Chaos Tests
     runs-on: ubuntu-26.04
     timeout-minutes: 20
-    needs: [fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     env:
       NODE_ENV: test
@@ -252,12 +273,12 @@ jobs:
     name: E2E Tests
     runs-on: ubuntu-26.04
     timeout-minutes: 45
-    needs: [resolve-env, fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
-        image: ${{ needs.resolve-env.outputs.postgres_image }}
+        image: ${{ needs.static-checks.outputs.postgres_image }}
         ports: ['5432:5432']
         env:
           POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
@@ -270,19 +291,19 @@ jobs:
           --health-retries=5
 
       redis:
-        image: ${{ needs.resolve-env.outputs.redis_image }}
+        image: ${{ needs.static-checks.outputs.redis_image }}
         ports: ['6379:6379', '8001:8001']
         env:
           REDIS_ARGS: ${{ secrets.CI_REDIS_PASSWORD && format('--requirepass {0}', secrets.CI_REDIS_PASSWORD) || '' }}
 
     env:
       NODE_ENV: test
-      POSTGRES_IMAGE: ${{ needs.resolve-env.outputs.postgres_image }}
-      POSTGRES_CONTAINER_NAME: ${{ needs.resolve-env.outputs.postgres_container_name }}
-      REDIS_IMAGE: ${{ needs.resolve-env.outputs.redis_image }}
-      REDIS_CONTAINER_NAME: ${{ needs.resolve-env.outputs.redis_container_name }}
-      CORS_ALLOWED_ORIGINS: ${{ needs.resolve-env.outputs.cors_allowed_origins }}
-      STORE_DEFAULT_CURRENCY: ${{ needs.resolve-env.outputs.store_default_currency }}
+      POSTGRES_IMAGE: ${{ needs.static-checks.outputs.postgres_image }}
+      POSTGRES_CONTAINER_NAME: ${{ needs.static-checks.outputs.postgres_container_name }}
+      REDIS_IMAGE: ${{ needs.static-checks.outputs.redis_image }}
+      REDIS_CONTAINER_NAME: ${{ needs.static-checks.outputs.redis_container_name }}
+      CORS_ALLOWED_ORIGINS: ${{ needs.static-checks.outputs.cors_allowed_origins }}
+      STORE_DEFAULT_CURRENCY: ${{ needs.static-checks.outputs.store_default_currency }}
 
     steps:
       - name: Checkout
@@ -318,12 +339,12 @@ jobs:
     name: Smoke Tests
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    needs: [resolve-env, fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
-        image: ${{ needs.resolve-env.outputs.postgres_image }}
+        image: ${{ needs.static-checks.outputs.postgres_image }}
         ports: ['5432:5432']
         env:
           POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
@@ -336,19 +357,19 @@ jobs:
           --health-retries=5
 
       redis:
-        image: ${{ needs.resolve-env.outputs.redis_image }}
+        image: ${{ needs.static-checks.outputs.redis_image }}
         ports: ['6379:6379', '8001:8001']
         env:
           REDIS_ARGS: ${{ secrets.CI_REDIS_PASSWORD && format('--requirepass {0}', secrets.CI_REDIS_PASSWORD) || '' }}
 
     env:
       NODE_ENV: test
-      POSTGRES_IMAGE: ${{ needs.resolve-env.outputs.postgres_image }}
-      POSTGRES_CONTAINER_NAME: ${{ needs.resolve-env.outputs.postgres_container_name }}
-      REDIS_IMAGE: ${{ needs.resolve-env.outputs.redis_image }}
-      REDIS_CONTAINER_NAME: ${{ needs.resolve-env.outputs.redis_container_name }}
-      CORS_ALLOWED_ORIGINS: ${{ needs.resolve-env.outputs.cors_allowed_origins }}
-      STORE_DEFAULT_CURRENCY: ${{ needs.resolve-env.outputs.store_default_currency }}
+      POSTGRES_IMAGE: ${{ needs.static-checks.outputs.postgres_image }}
+      POSTGRES_CONTAINER_NAME: ${{ needs.static-checks.outputs.postgres_container_name }}
+      REDIS_IMAGE: ${{ needs.static-checks.outputs.redis_image }}
+      REDIS_CONTAINER_NAME: ${{ needs.static-checks.outputs.redis_container_name }}
+      CORS_ALLOWED_ORIGINS: ${{ needs.static-checks.outputs.cors_allowed_origins }}
+      STORE_DEFAULT_CURRENCY: ${{ needs.static-checks.outputs.store_default_currency }}
 
     steps:
       - name: Checkout
@@ -421,12 +442,12 @@ jobs:
     name: Restore Drill
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    needs: [resolve-env, fast-checks]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: [static-checks, unit-tests]
+    if: needs.static-checks.outputs.code == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
 
     services:
       postgres:
-        image: ${{ needs.resolve-env.outputs.postgres_image }}
+        image: ${{ needs.static-checks.outputs.postgres_image }}
         ports: ['5432:5432']
         env:
           POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
@@ -445,10 +466,10 @@ jobs:
       DB_USERNAME: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
       DB_PASSWORD: ${{ secrets.CI_DB_PASSWORD || 'postgres' }}
       DB_DATABASE: ${{ secrets.CI_DB_DATABASE || 'test_db' }}
-      POSTGRES_IMAGE: ${{ needs.resolve-env.outputs.postgres_image }}
-      POSTGRES_CONTAINER_NAME: ${{ needs.resolve-env.outputs.postgres_container_name }}
-      CORS_ALLOWED_ORIGINS: ${{ needs.resolve-env.outputs.cors_allowed_origins }}
-      STORE_DEFAULT_CURRENCY: ${{ needs.resolve-env.outputs.store_default_currency }}
+      POSTGRES_IMAGE: ${{ needs.static-checks.outputs.postgres_image }}
+      POSTGRES_CONTAINER_NAME: ${{ needs.static-checks.outputs.postgres_container_name }}
+      CORS_ALLOWED_ORIGINS: ${{ needs.static-checks.outputs.cors_allowed_origins }}
+      STORE_DEFAULT_CURRENCY: ${{ needs.static-checks.outputs.store_default_currency }}
 
     steps:
       - name: Checkout
@@ -482,14 +503,15 @@ jobs:
     name: Restore Drill Smoke
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    needs: [resolve-env, fast-checks]
+    needs: [static-checks, unit-tests]
     if: >
+      needs.static-checks.outputs.code == 'true' &&
       github.event_name == 'push' &&
       github.ref == 'refs/heads/master'
 
     services:
       postgres:
-        image: ${{ needs.resolve-env.outputs.postgres_image }}
+        image: ${{ needs.static-checks.outputs.postgres_image }}
         ports: ['5432:5432']
         env:
           POSTGRES_USER: ${{ secrets.CI_DB_USERNAME || 'postgres' }}
@@ -502,19 +524,19 @@ jobs:
           --health-retries=5
 
       redis:
-        image: ${{ needs.resolve-env.outputs.redis_image }}
+        image: ${{ needs.static-checks.outputs.redis_image }}
         ports: ['6379:6379', '8001:8001']
         env:
           REDIS_ARGS: ${{ secrets.CI_REDIS_PASSWORD && format('--requirepass {0}', secrets.CI_REDIS_PASSWORD) || '' }}
 
     env:
       NODE_ENV: test
-      POSTGRES_IMAGE: ${{ needs.resolve-env.outputs.postgres_image }}
-      POSTGRES_CONTAINER_NAME: ${{ needs.resolve-env.outputs.postgres_container_name }}
-      REDIS_IMAGE: ${{ needs.resolve-env.outputs.redis_image }}
-      REDIS_CONTAINER_NAME: ${{ needs.resolve-env.outputs.redis_container_name }}
-      CORS_ALLOWED_ORIGINS: ${{ needs.resolve-env.outputs.cors_allowed_origins }}
-      STORE_DEFAULT_CURRENCY: ${{ needs.resolve-env.outputs.store_default_currency }}
+      POSTGRES_IMAGE: ${{ needs.static-checks.outputs.postgres_image }}
+      POSTGRES_CONTAINER_NAME: ${{ needs.static-checks.outputs.postgres_container_name }}
+      REDIS_IMAGE: ${{ needs.static-checks.outputs.redis_image }}
+      REDIS_CONTAINER_NAME: ${{ needs.static-checks.outputs.redis_container_name }}
+      CORS_ALLOWED_ORIGINS: ${{ needs.static-checks.outputs.cors_allowed_origins }}
+      STORE_DEFAULT_CURRENCY: ${{ needs.static-checks.outputs.store_default_currency }}
 
     steps:
       - name: Checkout
@@ -604,8 +626,8 @@ jobs:
     timeout-minutes: 5
     needs:
       [
-        resolve-env,
-        fast-checks,
+        static-checks,
+        unit-tests,
         dependency-review,
         openapi-audit,
         integration-tests,
@@ -614,6 +636,7 @@ jobs:
         smoke-test,
         restore-drill,
         restore-drill-smoke,
+        docker-validate,
       ]
     # always() so a failed or skipped need still reports; drafts skip it, and
     # ready_for_review starts a fresh run.
@@ -651,10 +674,12 @@ jobs:
             fi
           }
 
-          check resolve-env "${{ needs.resolve-env.result }}" "$strict"
-          check fast-checks "${{ needs.fast-checks.result }}" "$strict"
-          # dependency-review only runs on PRs; skipped on pushes is fine.
+          check static-checks "${{ needs.static-checks.result }}" "$strict"
+          check unit-tests "${{ needs.unit-tests.result }}" "$strict"
+          # dependency-review and docker-validate only run on PRs that change
+          # code; skipped on pushes and docs-only PRs is fine.
           check dependency-review "${{ needs.dependency-review.result }}" false
+          check docker-validate "${{ needs.docker-validate.result }}" false
           check openapi-audit "${{ needs.openapi-audit.result }}" "$strict"
           check integration-tests "${{ needs.integration-tests.result }}" "$strict"
           check redis-chaos-tests "${{ needs.redis-chaos-tests.result }}" "$strict"
@@ -679,10 +704,21 @@ jobs:
     name: Docker Validate (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
-    needs: [ci]
-    # ci runs with always() and depends on jobs that skip outside master, so the
-    # implicit success() check would skip this job; gate on ci's result instead.
-    if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'pull_request' }}
+    needs:
+      [
+        static-checks,
+        unit-tests,
+        dependency-review,
+        openapi-audit,
+        integration-tests,
+        redis-chaos-tests,
+        e2e-tests,
+        smoke-test,
+        restore-drill,
+      ]
+    # Some needs skip by design (fork PRs, docs-only PRs), which would skip this
+    # job through the implicit success(); run unless one failed or was cancelled.
+    if: ${{ !cancelled() && needs.static-checks.outputs.code == 'true' && github.event_name == 'pull_request' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     strategy:
       fail-fast: false
       matrix:
