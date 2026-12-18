@@ -26,7 +26,7 @@ Scripts:
 Env contract (`DB_*`, not CRM `POSTGRES_*` for credentials):
 
 - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`
-- `POSTGRES_CONTAINER_NAME`, `POSTGRES_IMAGE` (from `.env.example`; CI resolves these in the Fast Checks job into service images)
+- `POSTGRES_CONTAINER_NAME`, `POSTGRES_IMAGE` (from `.env.example`; CI resolves these in the Static Checks job into service images)
 
 Scripts pick client tools in this order:
 
@@ -93,7 +93,7 @@ Schema comes from the baseline TypeORM migration ([`src/migrations/*InitialBasel
 
 ### 4.1 Pre-flight checklist
 
-- [ ] CI Status Check green on the release commit (fast checks, integration, e2e, smoke, restore-drill, OpenAPI audit), and the release PR's Dependency Audit green.
+- [ ] CI Status Check green on the release commit (static checks, unit tests, integration, e2e, smoke, restore-drill, OpenAPI audit), and the release PR's Dependency Audit green.
 - [ ] Secrets present in `.env.production` (`npm run env:init:prod` / ops secret store).
 - [ ] Pending TypeORM migrations reviewed (`npm run migration:show:prod`).
 - [ ] Pre-release backup: `npm run db:backup`.

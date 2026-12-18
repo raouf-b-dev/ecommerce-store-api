@@ -6,24 +6,32 @@ This document describes the CI/CD pipeline for the E-Commerce Store API: job gra
 
 ## 1. Pipeline architecture
 
-One **Fast Checks** job runs first and gates everything else. It classifies the PR, resolves the non-secret service settings from `.env.example`, then runs lint, format, typecheck, architecture tests, build, unit tests and script specs as ordered steps, so the first failure stops the rest. Integration, E2E, smoke, OpenAPI and restore-drill jobs run after it. Docker validation runs once those pass. A single **CI Status Check** aggregator needs every job and is the only required check.
+Two fast jobs run first, in parallel, and gate everything else. **Static Checks** classifies the PR, resolves the non-secret service settings from `.env.example`, runs lint, format, typecheck and architecture tests (all four report even when one fails), then builds only if they all pass. **Unit Tests** runs the coverage suite and the script specs. Integration, E2E, smoke, OpenAPI and restore-drill jobs run after it. Docker validation runs once those pass. A single **CI Status Check** aggregator needs every job and is the only required check.
 
-A PR whose changed files are all under `docs/`, root `*.md` or `.agents/` is docs-only: Fast Checks runs only the ASCII prose lint (no install), and every later job is skipped. Any other file, a non-PR event, or a git error runs the full suite. Draft PRs skip the workflow; marking one ready for review starts a run.
+A PR whose changed files are all under `docs/`, root `*.md` or `.agents/` is docs-only: Static Checks runs only the ASCII prose lint (no install), Unit Tests installs nothing, and every later job is skipped. Any other file, a non-PR event, or a git error runs the full suite. Draft PRs skip the workflow; marking one ready for review starts a run.
 
 Triggers: `pull_request` (into `master`, `develop` and `epic/**`), `push` to `master` / semver tags, and `workflow_dispatch`. The full production `npm audit` is a separate workflow ([`dependency-audit.yml`](../../../.github/workflows/dependency-audit.yml): weekly, release PRs into `master`, on demand); PRs are gated by Dependency Review, which fails only on dependencies the PR adds or changes. Nightly restore verification is a **separate thin workflow** ([`nightly-restore-drill.yml`](../../../.github/workflows/nightly-restore-drill.yml), `0 3 * * *` UTC): build + restore-drill + restore-drill-smoke only.
 
 ```mermaid
 graph TD
-    Trigger[PR_push_master_tag_or_dispatch] --> FastChecks[Fast_Checks]
+    Trigger[PR_push_master_tag_or_dispatch] --> StaticChecks[Static_Checks]
+    Trigger --> UnitTests[Unit_Tests]
 
-    FastChecks --> DependencyReview
-    FastChecks --> OpenAPIAudit
-    FastChecks --> Integration
-    FastChecks --> RedisChaos
-    FastChecks --> E2E
-    FastChecks --> Smoke
-    FastChecks --> RestoreDrill
-    FastChecks --> RestoreDrillSmoke
+    StaticChecks --> DependencyReview
+    StaticChecks --> OpenAPIAudit
+    UnitTests --> OpenAPIAudit
+    StaticChecks --> Integration
+    UnitTests --> Integration
+    StaticChecks --> RedisChaos
+    UnitTests --> RedisChaos
+    StaticChecks --> E2E
+    UnitTests --> E2E
+    StaticChecks --> Smoke
+    UnitTests --> Smoke
+    StaticChecks --> RestoreDrill
+    UnitTests --> RestoreDrill
+    StaticChecks --> RestoreDrillSmoke
+    UnitTests --> RestoreDrillSmoke
 
     DependencyReview --> DockerValidate[Docker_validate_PR_only]
     OpenAPIAudit --> DockerValidate
@@ -44,18 +52,19 @@ graph TD
 
 All jobs run on `ubuntu-26.04` (arm64 Docker on `ubuntu-24.04-arm`) with explicit `timeout-minutes`, Node.js from `.nvmrc` (26) and the npm pinned in `package.json` `devEngines.packageManager` (12.2.1). Each job that installs dependencies uses the `.github/actions/setup-node-ci` composite action (`actions/setup-node` npm cache, pinned npm install, `npm ci --no-audit --no-fund --prefer-offline`) (no shared `node_modules` artifact).
 
-| Job                     | Command / action                                                                          | Purpose                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **fast-checks**         | `lint:check`, `format:check`, `typecheck`, `test:arch`, `build`, `vitest`, `test:scripts` | One fail-fast job; also classifies the PR and resolves `.env.example` for later jobs |
-| **dependency-review**   | `dependency-review-action`                                                                | PR supply-chain gate: only dependencies the PR adds or changes (PRs only)            |
-| **integration-tests**   | `test:integration`                                                                        | Testcontainers Postgres 18.4 (no GHA services)                                       |
-| **e2e-tests**           | Postgres 18.4 + Redis → `prepare-test-env` → migrations → `test:e2e`                      | Full-stack E2E including IDOR suite                                                  |
-| **smoke-test**          | Same infra + `dist` → start app → `smoke-test`                                            | HTTP runtime probes                                                                  |
-| **restore-drill**       | `prepare-db-env` → `migration:run:test` → `db:restore:drill` (marker + known tables)      | Backup/restore ops check                                                             |
-| **restore-drill-smoke** | `master` push: drill `--keep-dump` → app on restored DB → smoke                           | Full recovery DoD                                                                    |
-| **ci**                  | Aggregator over every job, Docker Validate included                                       | The only required branch protection check                                            |
-| **docker-validate**     | `docker build` (no push)                                                                  | PR container recipe validation                                                       |
-| **docker-publish**      | Build + push to GHCR                                                                      | `master` push and `v*.*.*` tags only                                                 |
+| Job                     | Command / action                                                                           | Purpose                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| **static-checks**       | `lint:check`, `format:check`, `typecheck`, `test:arch`, then `build` + `dist-app` artifact | Every static error in one run; builds only when they pass; classifies the PR and resolves `.env.example` |
+| **unit-tests**          | `vitest run --coverage`, `test:scripts`                                                    | Unit suite (Codecov flag `unit-tests`) + setup script specs, in parallel with static-checks              |
+| **dependency-review**   | `dependency-review-action`                                                                 | PR supply-chain gate: only dependencies the PR adds or changes (PRs only)                                |
+| **integration-tests**   | `test:integration`                                                                         | Testcontainers Postgres 18.4 (no GHA services)                                                           |
+| **e2e-tests**           | Postgres 18.4 + Redis → `prepare-test-env` → migrations → `test:e2e`                       | Full-stack E2E including IDOR suite                                                                      |
+| **smoke-test**          | Same infra + `dist` → start app → `smoke-test`                                             | HTTP runtime probes                                                                                      |
+| **restore-drill**       | `prepare-db-env` → `migration:run:test` → `db:restore:drill` (marker + known tables)       | Backup/restore ops check                                                                                 |
+| **restore-drill-smoke** | `master` push: drill `--keep-dump` → app on restored DB → smoke                            | Full recovery DoD                                                                                        |
+| **ci**                  | Aggregator over every job, Docker Validate included                                        | The only required branch protection check                                                                |
+| **docker-validate**     | `docker build` (no push)                                                                   | PR container recipe validation                                                                           |
+| **docker-publish**      | Build + push to GHCR                                                                       | `master` push and `v*.*.*` tags only                                                                     |
 
 ---
 
@@ -63,7 +72,7 @@ All jobs run on `ubuntu-26.04` (arm64 Docker on `ubuntu-24.04-arm`) with explici
 
 `POSTGRES_IMAGE` and `POSTGRES_CONTAINER_NAME` are defined once in **`.env.example`** (Compose and dump/restore scripts; not Nest boot validation).
 
-CI cannot load `.env` before GHA service containers start, so the Fast Checks job reads those keys from `.env.example` (`.github/actions/resolve-env-example`) and passes them via job outputs into service `image:` and job env. Bump the image only in `.env.example`.
+CI cannot load `.env` before GHA service containers start, so the Static Checks job reads those keys from `.env.example` (`.github/actions/resolve-env-example`) and passes them via job outputs into service `image:` and job env. Bump the image only in `.env.example`.
 
 Integration Testcontainers keep a separate alpine tag in `test/integration/harness/integration-test.constants.ts`.
 
