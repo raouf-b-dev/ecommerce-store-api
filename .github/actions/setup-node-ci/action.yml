@@ -38,6 +38,8 @@ runs:
         NPM_VERSION="$(node -p "require('./package.json').devEngines.packageManager.version")"
         test "$(npm --version)" = "${NPM_VERSION}"
 
+    # The audit runs in its own workflow (dependency-audit.yml); --prefer-offline
+    # uses the restored npm cache before the registry.
     - name: Install dependencies
       shell: bash
-      run: npm ci
+      run: npm ci --no-audit --no-fund --prefer-offline

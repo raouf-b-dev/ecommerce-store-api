@@ -1,0 +1,40 @@
+name: Dependency Audit
+
+# Full production audit. Pull requests into develop and epic branches are gated
+# by Dependency Review in ci.yml instead, which fails only on dependencies the
+# PR adds or changes, so an advisory published after the last run does not
+# fail unrelated PRs. This workflow runs weekly, on release PRs into master,
+# and on demand. No other job depends on it.
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Dependency Audit
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js, pinned npm, and install
+        uses: ./.github/actions/setup-node-ci
+
+      - name: Dependency audit (high/critical)
+        run: npm audit --omit=dev --audit-level=high

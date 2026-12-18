@@ -16,7 +16,8 @@ concurrency:
 jobs:
   resolve-env:
     name: Resolve env (.env.example)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     outputs:
       postgres_image: ${{ steps.resolve.outputs.postgres_image }}
       postgres_container_name: ${{ steps.resolve.outputs.postgres_container_name }}
@@ -35,7 +36,8 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,7 +59,8 @@ jobs:
 
   restore-drill:
     name: Restore Drill
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     needs: [resolve-env, build]
 
     services:
@@ -116,7 +119,8 @@ jobs:
 
   restore-drill-smoke:
     name: Restore Drill Smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     needs: [resolve-env, build]
 
     services:

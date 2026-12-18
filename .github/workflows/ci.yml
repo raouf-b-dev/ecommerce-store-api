@@ -2,7 +2,35 @@ name: CI
 
 on:
   pull_request:
-    branches: [master, main, develop]
+    branches: [master, main, develop, 'epic/**']
+    types: [opened, synchronize, reopened, ready_for_review]
+    # Code, build and CI inputs only. Docs-only PRs run docs-ci.yml instead.
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'scripts/**'
+      - 'docker/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'docker-compose*.yaml'
+      - 'docker-compose*.yml'
+      - 'docker-entrypoint.sh'
+      - 'data-source.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.npmrc'
+      - '.nvmrc'
+      - 'tsconfig*.json'
+      - 'nest-cli.json'
+      - 'eslint.config.mjs'
+      - 'eslint-suppressions.json'
+      - '.prettierrc'
+      - '.prettierignore'
+      - 'vitest*.config.mts'
+      - '.env.example'
+      - '.secrets.example'
+      - '.github/workflows/ci.yml'
+      - '.github/actions/**'
   push:
     branches: [master]
     tags: ['v*.*.*']
@@ -19,7 +47,9 @@ concurrency:
 jobs:
   resolve-env:
     name: Resolve env (.env.example)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     outputs:
       postgres_image: ${{ steps.resolve.outputs.postgres_image }}
       postgres_container_name: ${{ steps.resolve.outputs.postgres_container_name }}
@@ -36,9 +66,13 @@ jobs:
         id: resolve
         uses: ./.github/actions/resolve-env-example
 
-  lint:
-    name: Code Quality
-    runs-on: ubuntu-latest
+  # One runner for every fast check, in fail-fast order: a lint or type error
+  # stops the job before the build and the unit suite spend any minutes.
+  fast-checks:
+    name: Fast Checks
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,91 +82,56 @@ jobs:
       - name: Setup Node.js, pinned npm, and install
         uses: ./.github/actions/setup-node-ci
 
-      - name: Run ESLint
+      - name: Run ESLint and ASCII prose lint
         run: npm run lint:check
 
       - name: Run Prettier formatting check
         run: npm run format:check
 
-  typecheck:
-    name: Type Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js, pinned npm, and install
-        uses: ./.github/actions/setup-node-ci
-
       - name: Run TypeScript typecheck
         run: npm run typecheck
 
-  unit-tests:
-    name: Unit Tests
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        shard: ['1/2', '2/2']
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run Architecture Boundary Tests
+        run: npm run test:arch
+
+      - name: Run Build
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/main.js
+          echo "dist/main.js exists"
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          persist-credentials: false
+          name: dist-app
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Setup Node.js, pinned npm, and install
-        uses: ./.github/actions/setup-node-ci
-
-      - name: Run Unit Tests (${{ matrix.shard }})
-        run: npx cross-env NODE_ENV=test vitest run --shard=${{ matrix.shard }} --coverage
+      - name: Run Unit Tests
+        run: npx cross-env NODE_ENV=test vitest run --coverage
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: ./coverage/lcov.info
-          flags: unit-tests-${{ matrix.shard }}
+          flags: unit-tests
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
 
       - name: Run Script Specs
-        if: matrix.shard == '1/2'
         run: npm run test:scripts
 
-  arch:
-    name: Architecture Tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js, pinned npm, and install
-        uses: ./.github/actions/setup-node-ci
-
-      - name: Run Architecture Boundary Tests
-        run: npm run test:arch
-
-  audit:
-    name: Dependency Audit
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js, pinned npm, and install
-        uses: ./.github/actions/setup-node-ci
-
-      - name: Dependency audit (high/critical)
-        run: npm audit --omit=dev --audit-level=high
-
+  # PR-time dependency gate: fails only on vulnerable dependencies the PR adds
+  # or changes. The full production audit is dependency-audit.yml (schedule and
+  # release PRs into master), so a new advisory does not fail unrelated PRs.
   dependency-review:
     name: Dependency Review
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -144,9 +143,9 @@ jobs:
 
   openapi-audit:
     name: OpenAPI Audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
-    needs: [resolve-env, build]
+    needs: [resolve-env, fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     services:
@@ -205,39 +204,11 @@ jobs:
         if: always()
         run: rm -f .env.test || true
 
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js, pinned npm, and install
-        uses: ./.github/actions/setup-node-ci
-
-      - name: Run Build
-        run: npm run build
-
-      - name: Verify build output
-        run: |
-          test -f dist/main.js
-          echo "dist/main.js exists"
-
-      - name: Upload dist artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: dist-app
-          path: dist/
-          if-no-files-found: error
-          retention-days: 1
-
   integration-tests:
     name: Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
-    needs: [typecheck, unit-tests, build]
+    needs: [fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     env:
@@ -257,9 +228,9 @@ jobs:
 
   redis-chaos-tests:
     name: Redis Chaos Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
-    needs: [typecheck, unit-tests, build]
+    needs: [fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     env:
@@ -279,9 +250,9 @@ jobs:
 
   e2e-tests:
     name: E2E Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
-    needs: [resolve-env, typecheck, unit-tests, build]
+    needs: [resolve-env, fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     services:
@@ -345,9 +316,9 @@ jobs:
 
   smoke-test:
     name: Smoke Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
-    needs: [resolve-env, typecheck, unit-tests, build]
+    needs: [resolve-env, fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     services:
@@ -448,8 +419,9 @@ jobs:
 
   restore-drill:
     name: Restore Drill
-    runs-on: ubuntu-latest
-    needs: [resolve-env, typecheck, unit-tests]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    needs: [resolve-env, fast-checks]
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     services:
@@ -508,8 +480,9 @@ jobs:
 
   restore-drill-smoke:
     name: Restore Drill Smoke
-    runs-on: ubuntu-latest
-    needs: [resolve-env, typecheck, unit-tests, build]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    needs: [resolve-env, fast-checks]
     if: >
       github.event_name == 'push' &&
       github.ref == 'refs/heads/master'
@@ -627,16 +600,13 @@ jobs:
 
   ci:
     name: CI Status Check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     needs:
       [
         resolve-env,
-        lint,
-        typecheck,
-        unit-tests,
-        arch,
-        audit,
-        build,
+        fast-checks,
+        dependency-review,
         openapi-audit,
         integration-tests,
         redis-chaos-tests,
@@ -645,7 +615,9 @@ jobs:
         restore-drill,
         restore-drill-smoke,
       ]
-    if: always()
+    # always() so a failed or skipped need still reports; drafts skip it, and
+    # ready_for_review starts a fresh run.
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     steps:
       - name: Check all jobs status
         run: |
@@ -680,12 +652,9 @@ jobs:
           }
 
           check resolve-env "${{ needs.resolve-env.result }}" "$strict"
-          check lint "${{ needs.lint.result }}" "$strict"
-          check typecheck "${{ needs.typecheck.result }}" "$strict"
-          check unit-tests "${{ needs.unit-tests.result }}" "$strict"
-          check arch "${{ needs.arch.result }}" "$strict"
-          check audit "${{ needs.audit.result }}" "$strict"
-          check build "${{ needs.build.result }}" "$strict"
+          check fast-checks "${{ needs.fast-checks.result }}" "$strict"
+          # dependency-review only runs on PRs; skipped on pushes is fine.
+          check dependency-review "${{ needs.dependency-review.result }}" false
           check openapi-audit "${{ needs.openapi-audit.result }}" "$strict"
           check integration-tests "${{ needs.integration-tests.result }}" "$strict"
           check redis-chaos-tests "${{ needs.redis-chaos-tests.result }}" "$strict"
@@ -702,13 +671,14 @@ jobs:
           echo "All checks passed successfully!"
 
   # Native multi-arch (no QEMU): each platform builds on its own runner
-  # (ubuntu-latest / ubuntu-24.04-arm). Publish pushes by digest, then
+  # (ubuntu-26.04 / ubuntu-24.04-arm). Publish pushes by digest, then
   # docker-publish-merge creates the multi-arch manifests. Matches Docker's
   # distributed multi-platform pattern; kept inline so API + seed share one
   # BuildKit session per arch (shared deps/build stages).
   docker-validate:
     name: Docker Validate (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
     needs: [ci]
     # ci runs with always() and depends on jobs that skip outside master, so the
     # implicit success() check would skip this job; gate on ci's result instead.
@@ -718,7 +688,7 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            runner: ubuntu-latest
+            runner: ubuntu-26.04
           - platform: linux/arm64
             runner: ubuntu-24.04-arm
     steps:
@@ -755,6 +725,7 @@ jobs:
   docker-publish:
     name: Docker Publish (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     needs: [ci]
     if: ${{ !cancelled() && needs.ci.result == 'success' && github.event_name == 'push' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')) }}
     permissions:
@@ -766,7 +737,7 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            runner: ubuntu-latest
+            runner: ubuntu-26.04
           - platform: linux/arm64
             runner: ubuntu-24.04-arm
     env:
@@ -865,7 +836,8 @@ jobs:
 
   docker-publish-merge:
     name: Docker Publish Merge
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     needs: [docker-publish]
     if: ${{ !cancelled() && needs.docker-publish.result == 'success' }}
     permissions:
