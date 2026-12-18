@@ -26,7 +26,7 @@ Scripts:
 Env contract (`DB_*`, not CRM `POSTGRES_*` for credentials):
 
 - `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`
-- `POSTGRES_CONTAINER_NAME`, `POSTGRES_IMAGE` (from `.env.example`; CI resolves these via a `resolve-env` job into service images)
+- `POSTGRES_CONTAINER_NAME`, `POSTGRES_IMAGE` (from `.env.example`; CI resolves these in the Fast Checks job into service images)
 
 Scripts pick client tools in this order:
 
@@ -93,7 +93,7 @@ Schema comes from the baseline TypeORM migration ([`src/migrations/*InitialBasel
 
 ### 4.1 Pre-flight checklist
 
-- [ ] CI Status Check green on the release commit (lint, typecheck, unit, arch, audit, build, integration, e2e, smoke, restore-drill).
+- [ ] CI Status Check green on the release commit (fast checks, integration, e2e, smoke, restore-drill, OpenAPI audit), and the release PR's Dependency Audit green.
 - [ ] Secrets present in `.env.production` (`npm run env:init:prod` / ops secret store).
 - [ ] Pending TypeORM migrations reviewed (`npm run migration:show:prod`).
 - [ ] Pre-release backup: `npm run db:backup`.
@@ -226,4 +226,3 @@ npm run db:restore:drill
 1. PostgreSQL Backup and Restore: https://www.postgresql.org/docs/current/backup.html
 2. Twelve-Factor App (config / build-once): https://12factor.net/
 3. OWASP Database Security Cheat Sheet: https://cheatsheetseries.owasp.org/
-
