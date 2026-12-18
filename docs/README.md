@@ -68,6 +68,7 @@ Technical reference for this repository, organised by layer.
 ### CI/CD & Deployment
 
 - [CICD-FOUNDATIONS.md](infrastructure/cicd/CICD-FOUNDATIONS.md): Portable CI/CD definitions, GitHub Actions runners, secrets, and deployment topologies.
+- [ci.md](ci.md): Workflows, measured run cost, on-demand suite inputs, the single required check, and the workflow drift guard.
 - [PROJECT-PIPELINE.md](infrastructure/cicd/PROJECT-PIPELINE.md): Applied NestJS API workflow, parallel checks, dynamic Postgres/Redis container boots, and local verification hooks.
 - [PIPELINE-OPTIMIZATION.md](infrastructure/cicd/pipeline/PIPELINE-OPTIMIZATION.md): Dependency caching, test parallelization state isolation, code quality gates, and SAST/SCA security audits.
 - [DEPLOYMENT-STRATEGIES.md](infrastructure/cicd/deployment/DEPLOYMENT-STRATEGIES.md): Zero-downtime rolling, blue-green, canary releases, GitOps operators, and 12-factor configuration management.
