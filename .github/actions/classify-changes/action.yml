@@ -1,0 +1,32 @@
+name: Classify changes
+description: >
+  Sets code=false only when every file a pull request changes is docs/**, a
+  root *.md or .agents/**. Anything else, any non-PR event, a non-merge HEAD or
+  any git error gives code=true, so the full suite runs (fail safe). Needs a
+  checkout with fetch-depth 2 (the PR merge commit and its parents).
+
+outputs:
+  code:
+    description: "'true' when the change needs the full suite, 'false' for docs-only PRs"
+    value: ${{ steps.classify.outputs.code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Classify changed files
+      id: classify
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+      run: |
+        set -uo pipefail
+        code=true
+        if [ "$EVENT_NAME" = "pull_request" ] && git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+          if files="$(git diff --name-only HEAD^1 HEAD)" && [ -n "$files" ]; then
+            if ! printf '%s\n' "$files" | grep -qvE '^(docs/|\.agents/|[^/]+\.md$)'; then
+              code=false
+            fi
+          fi
+        fi
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+        echo "code changes: $code"
