@@ -1,49 +1,41 @@
 ---
 name: add-module
-description: Scaffold or extend a bounded context following the hexagonal layout. Use when creating a module, use case, endpoint, ACL gateway, query service, or permission in src/modules, or when deciding which layer new code belongs in.
+description: Add code to a NestJS bounded context in a hexagonal layout. Use when adding a module, aggregate, use case or handler, query, endpoint, port, adapter or cross-context gateway, or when deciding which layer new code belongs in.
 ---
 
-# Add a module, use case, or endpoint
+# Add code to a bounded context
 
-Layer rules: [CONVENTIONS.md](../../../docs/ai/CONVENTIONS.md) sections 1 to 5. Locations: [CODE-MAP.md](../../../docs/ai/CODE-MAP.md). Copy a small existing module (`carts`, `inventory`) instead of inventing structure.
+Read the repo first: the hard rules in `AGENTS.md`, then the layout and conventions docs it links. They name the real folders, base classes and tokens. This skill is the order of work, not the paths.
 
-## New module layout
+## Before writing
 
-```
-src/modules/<m>/
-  <m>.module.ts  <m>.controller.ts  <m>.token.ts  <m>.processor.ts (only with jobs)
-  core/domain/{entities,value-objects,repositories,schedulers,policies}
-  core/application/{usecases,commands,queries,ports}
-  primary-adapters/{dto,jobs,listeners}
-  secondary-adapters/{orm,persistence/mappers,repositories,query,adapters,schedulers}
-  testing/{factories,mocks,index.ts}
-```
+1. Find the nearest real example: the smallest complete context for a new module, the closest sibling for a new use case or endpoint. Copy its shape instead of inventing structure.
+2. Decide the layer for each piece:
+   - Rules and state: an aggregate, value object or domain service in `core/domain`. No framework, ORM or environment imports.
+   - Orchestration: a use case or handler in `core/application`. It talks to the outside only through ports.
+   - Ports: abstract classes owned by the layer that calls them (repository interfaces with the domain, read and gateway ports with the application).
+   - Delivery: controllers, DTOs, jobs and listeners in the primary adapters. No business decisions there.
+   - Infrastructure: repositories, mappers, gateways and SDK clients in the secondary adapters, implementing the ports.
 
-`secondary-adapters/adapters/` holds the cross-context ACL gateways (`module-<x>.gateway.ts`). Add `secondary-adapters/gateways/` only for an external SDK client (as notifications websocket and payments Stripe do).
+## Use case or handler
 
-1. Register `<M>Module` in `src/app.module.ts`.
-2. Ports are abstract classes. In the module bind `{ provide: Port, useExisting: TOKEN }`, where `TOKEN` is a `Symbol` in `<m>.token.ts` bound to the adapter.
-3. Export only the use cases and query services other modules need.
+1. Input type, then the class, extending the repo's base use case or handler class.
+2. Return the repo's `Result` type. Wrap a lower failure with the repo's error factory; never decide by error message text.
+3. Authorization, ownership and time follow the repo's rules (caller context, policies, clock port). Look them up; do not reinvent them.
+4. Provide it in the module. Export only what another context needs.
 
-## New use case
+## Wiring
 
-1. Command or query type in `core/application/commands|queries`. Add `callerContext: CallerContext` when the resource is owned.
-2. `@Injectable()` class extending `UseCase<In, Out, UseCaseError>` in `usecases/<name>/<name>.usecase.ts`. Return `Result`; wrap lower failures with `ErrorFactory.UseCaseError(message, cause)`. Authorize with `OwnedResourceAccessPolicy.canViewResource|canMutateResource|resolveListScope|resolveResourceScope` (carts: `CartOwnershipValidator`). Emit domain events here, never in adapters.
-3. Provide it in the module.
-4. Write the spec with the `write-tests` skill, including the authorization denial.
+Provide the adapter class and alias the abstract port to it (`useExisting`), the way the nearest example does. Non-class tokens live in the module's token file.
 
-## New endpoint
+## Endpoint
 
-1. Controller method: `@RequirePermissions('<permission>')` or `@Public()`, `@CallerCtx()` when ownership applies, then `return await this.useCase.execute(...)`. Nothing else.
-2. Swagger: `@ApiOperation`, `@ApiResponse` (success and 403/404), `@ApiBearerAuth()`. Check with `npm run audit:openapi`.
-3. New permission: add it to `src/modules/authorization/core/domain/reference-data/permission-definitions.ts` and grant it in `system-roles.ts` where needed.
-4. A mutating endpoint that clients may retry (checkout in `orders.controller.ts` is the only user today): `@Idempotent()` from `src/infrastructure/decorators/idempotent.decorator.ts`.
-5. DTO validation in `primary-adapters/dto` with class-validator.
+A thin controller method: guard or permission decorators, map the request to the input, call the use case, map the `Result` to the response. Add the OpenAPI decorators the repo requires for each status, then run the repo's OpenAPI check or generator.
 
-## New cross-context call
+## Cross-context call
 
-Port (abstract class) in the caller's `core/application/ports`; adapter `secondary-adapters/adapters/module-<x>.gateway.ts` calling the other module's exported use case or query service. Bind a `Symbol` token to the class and the port to the token, and import the other module. Pass `SYSTEM_CALLER_CONTEXT` for internal calls. Never import the other module's repository or entity. Pattern and example: [CONVENTIONS.md](../../../docs/ai/CONVENTIONS.md) section 3.
+A port in the caller's application layer, a gateway in the caller's secondary adapters that calls only what the other context exports or publishes. Never import another context's repository, entity or internals.
 
 ## Finish
 
-`npm run check:agent` once. The user runs `npm run verify` in a terminal before the PR. Update docs per the `write-docs` skill. For a new module also add it to [CODE-MAP.md](../../../docs/ai/CODE-MAP.md) and check the ADR triggers.
+Specs with the `write-tests` skill (persistence with `write-repository`). Update the docs the repo's `AGENTS.md` asks for when a module or rule is added. Run `npm run check:agent` once before you stop.

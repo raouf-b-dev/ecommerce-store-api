@@ -198,6 +198,7 @@
     "@nestjs/cli": "^12.0.12",
     "@nestjs/schematics": "^12.0.12",
     "@nestjs/testing": "^12.4.2",
+    "@raouf-b-dev/agent-kit": "github:raouf-b-dev/agent-kit#v0.2.0",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.22",
     "@testcontainers/postgresql": "^12.2.1",

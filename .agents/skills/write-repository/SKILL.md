@@ -1,98 +1,35 @@
 ---
 name: write-repository
-description: Implement or change a repository adapter, domain-to-ORM mapper, ORM entity, or any versioned (optimistic locking) write. Use when touching secondary-adapters persistence code, `expectedVersion`, `toUpdatePayload`, `CreateFromEntity`, or `Relation<T>`.
+description: Implement or change a repository adapter, persistence mapper, read-port implementation or migration in a NestJS hexagonal API. Use when touching secondary-adapters persistence code, a repository port, a row or entity mapper, or a schema change.
 ---
 
-# Repositories, mappers, optimistic locking
+# Repositories, mappers, migrations
 
-The rule is invariant 10 in [ARCHITECTURE-INVARIANTS.md](../../../docs/ai/ARCHITECTURE-INVARIANTS.md); this skill is the code. Rationale: [ADR-0005](../../../docs/architecture/adr/ADR-0005-typed-atomic-occ-update-contract.md) and [OPTIMISTIC-LOCKING.md](../../../docs/data/concurrency/OPTIMISTIC-LOCKING.md). Real example: `src/modules/products/secondary-adapters/repositories/postgres-product-repository/` (inventory inlines `.set()` and has no `toUpdatePayload`).
+The repo's `AGENTS.md` and its persistence docs name the database, driver, base helpers and concurrency rules. Read them and copy the nearest real repository before writing. This skill is the shape every repository there shares.
 
-## Mapper
+## The port
 
-1. `toDomain(entity)` builds the aggregate. `toEntity(domain)` types its payload with `CreateFromEntity<TEntity>` built from `toPrimitives()`, then `Object.assign(new Entity(), payload)`.
-2. Versioned aggregates add `toUpdatePayload(domain)` typed `UpdateFromEntity<TEntity, ExcludeKeys>`. `ExcludeKeys` is the ownership list: `id`, `version`, `@CreateDateColumn`, `@UpdateDateColumn`, and relations saved separately. It is not "fields we skip today".
-3. Bidirectional ORM relations use `Relation<T>`.
+An abstract class: write-side ports with the domain, read ports with the application. Every method returns the repo's `Result` type with its repository error, never a driver value. The write port holds the writes and the lookups a command needs, nothing more.
 
-## Port and use case
+## The adapter
 
-```typescript
-abstract class ProductRepository {
-  abstract findByIdForUpdate(
-    id: number,
-  ): Promise<
-    Result<{ entity: Product; expectedVersion: number }, RepositoryError>
-  >;
-  abstract save(
-    product: Product,
-    expectedVersion?: number,
-  ): Promise<Result<Product, RepositoryError>>;
-}
-```
+1. Implements the port in the secondary adapters and returns domain objects, never ORM entities, rows, query builders or statements.
+2. Catches driver errors at the boundary and turns them into the repo's typed repository error. Decide by error code or kind, never by message text.
+3. A list or batch read takes the ids and runs one query. Never one query per id.
+4. Concurrency follows the repo's rule (optimistic version check, transaction or single writer). A lost update or duplicate is a typed failure, and the stored state stays unchanged.
 
-The use case passes `expectedVersion` as a plain value from `findByIdForUpdate` to `save`. For cross-request flows (GET, edit, PUT) the response DTO exposes `version` and the update command carries `expectedVersion`.
+## The mapper
 
-## Adapter
+One mapper per aggregate in the persistence mappers folder: storage shape to aggregate (a failure when the stored data is invalid) and aggregate to storage shape. No field-by-field mapping inside the repository.
 
-```typescript
-async save(
-  product: Product,
-  expectedVersion?: number,
-): Promise<Result<Product, RepositoryError>> {
-  try {
-    if (expectedVersion !== undefined) {
-      return await this.updateWithOptimisticLock(product, expectedVersion);
-    }
-    return await this.saveNormally(product);
-  } catch (error) {
-    if (error instanceof RepositoryError) return Result.failure(error);
-    return ErrorFactory.RepositoryError('Failed to save the product', error);
-  }
-}
+## Migrations
 
-private async updateWithOptimisticLock(
-  product: Product,
-  expectedVersion: number,
-): Promise<Result<Product, RepositoryError>> {
-  const { id } = product;
-  if (id === null) {
-    return ErrorFactory.RepositoryError('Cannot update an unsaved Product');
-  }
-  const res = await this.ormRepo
-    .createQueryBuilder()
-    .update(ProductEntity)
-    .set({
-      ...ProductMapper.toUpdatePayload(product),
-      version: () => 'version + 1',
-      updatedAt: () => 'CURRENT_TIMESTAMP',
-    })
-    .where('id = :id AND version = :expectedVersion', { id, expectedVersion })
-    .execute();
+A new migration for every schema change, numbered or named the way the repo does. Never edit an applied migration. Follow the repo's rules for down migrations and protected tables.
 
-  if (res.affected === 0) {
-    return ErrorFactory.RepositoryError(
-      'Optimistic lock failure',
-      undefined,
-      HttpStatus.CONFLICT,
-    );
-  }
-  const updated = await this.ormRepo.findOneByOrFail({ id });
-  return Result.success(ProductMapper.toDomain(updated));
-}
+## Specs
 
-private async saveNormally(
-  product: Product,
-): Promise<Result<Product, RepositoryError>> {
-  const saved = await this.ormRepo.save(ProductMapper.toEntity(product));
-  product.setId(saved.id);
-  return Result.success(product);
-}
-```
+- Repository: the repo's real-database or adapter spec setup. Cover insert, find, not found, the conflict or lost update with state unchanged, and the batch read.
+- Mapper: a round trip and an invalid stored value.
+- Migration: whatever spec the repo keeps for migration files.
 
-QueryBuilder `UPDATE` skips TypeORM hooks, so stamp `version` and `updatedAt` in `.set()`. The real adapter also checks on zero rows whether the row exists, to return 404 instead of 409 (`resolveOptimisticLockMiss`).
-
-## Rules
-
-- Repositories return domain entities in `Result`, never ORM entities or query builders. Wrap thrown driver errors with `ErrorFactory.RepositoryError(message, error)`.
-- Batch jobs read with keyset pagination (`findBatch`), not `OFFSET`.
-- Schema changes need a migration. Never edit an applied one.
-- Tests: unit spec (insert vs OCC update, `affected === 0` gives 409, not found) per `write-tests`; real-database OCC spec per [INTEGRATION-TESTING-GUIDE.md](../../../docs/testing/INTEGRATION-TESTING-GUIDE.md) section 6.
+Then `npm run check:agent` once.

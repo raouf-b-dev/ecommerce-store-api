@@ -3,9 +3,10 @@ FROM node:26.13.0-alpine3.24@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d64
 WORKDIR /app
 
 # bcrypt requires native compilation on Alpine (musl libc)
-RUN apk add --no-cache python3 make g++
+# git fetches the agent kit, a dev dependency pinned to a tag (.npmrc allow-git=root).
+RUN apk add --no-cache python3 make g++ git
 
-COPY package*.json ./
+COPY package*.json .npmrc ./
 # Install the npm pinned in package.json devEngines.packageManager (single source
 # of truth; no Node image bundles npm 12 yet). npm ci errors on a mismatch.
 RUN npm install -g "npm@$(node -p "require('./package.json').devEngines.packageManager.version")"
@@ -36,7 +37,7 @@ WORKDIR /app
 # bcrypt native addon needs build tools even for a prod-only install
 RUN apk add --no-cache python3 make g++
 
-COPY package*.json ./
+COPY package*.json .npmrc ./
 # Install the npm pinned in package.json devEngines.packageManager (single source
 # of truth; no Node image bundles npm 12 yet). npm ci errors on a mismatch.
 RUN npm install -g "npm@$(node -p "require('./package.json').devEngines.packageManager.version")"

@@ -7,7 +7,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { failureExcerpt, listRepoChanges, runQuiet, selectVitestCommands } from './agent-output.mjs';
+import { failureExcerpt, listRepoChanges, runQuiet } from '@raouf-b-dev/agent-kit/output';
+import { selectVitestCommands } from './agent-plan.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const kind = 'api';

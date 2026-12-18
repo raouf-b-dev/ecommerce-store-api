@@ -13,7 +13,7 @@ Applied policy. A violation is an architectural defect, not a style issue.
 7. **Atomic aggregate mutations**: a change to an aggregate root leaves every invariant valid inside one transaction.
 8. **Normalize by default**: denormalizing a field needs a benchmark and a read-only reconciliation audit.
 9. **Read-only reconciliation**: audit jobs observe and report. They never write, so they cannot mask defects or race live transactions.
-10. **Explicit optimistic concurrency** (canonical rule): `version` is persistence-only and never appears on a domain entity, props, or mapper output. The repository port returns it beside the entity and accepts it as `expectedVersion`; use cases pass it as a plain value. The adapter runs one atomic `UPDATE ... WHERE id = :id AND version = :expectedVersion`, stamps `version + 1` and `updatedAt`, and returns `409 Conflict` when zero rows change. Never `save()` a detached entity with a hand-set version and never cache versions in the repository. Code: `write-repository` skill; rationale: [ADR-0005](../architecture/adr/ADR-0005-typed-atomic-occ-update-contract.md).
+10. **Explicit optimistic concurrency** (canonical rule): `version` is persistence-only and never appears on a domain entity, props, or mapper output. The repository port returns it beside the entity and accepts it as `expectedVersion`; use cases pass it as a plain value. The adapter runs one atomic `UPDATE ... WHERE id = :id AND version = :expectedVersion`, stamps `version + 1` and `updatedAt`, and returns `409 Conflict` when zero rows change. Never `save()` a detached entity with a hand-set version and never cache versions in the repository. Code: `write-typeorm-repository` skill; rationale: [ADR-0005](../architecture/adr/ADR-0005-typed-atomic-occ-update-contract.md).
 
 ## 2. Dependency direction
 
@@ -38,4 +38,4 @@ Forbidden:
 - Domain core to NestJS, TypeORM, or any framework library.
 - Secondary adapter to another context's repository or table (use an ACL gateway).
 
-Layer direction, cross-module core isolation, and no DTOs in core are enforced by `npm run test:arch`; the rest by review (`architecture-boundary-guard`).
+Layer direction, cross-module core isolation, and no DTOs in core are enforced by `npm run test:arch`; the rest by review (`architecture-boundary-guard` with `boundary-rules`).
