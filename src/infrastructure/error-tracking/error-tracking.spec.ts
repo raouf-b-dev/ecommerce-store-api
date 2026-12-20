@@ -1,3 +1,5 @@
+import { vi } from 'vitest';
+import * as Sentry from '@sentry/node';
 import type { ErrorEvent } from '@sentry/node';
 import {
   NO_PERSONAL_DATA,
@@ -42,6 +44,63 @@ describe('error tracking', () => {
 
   it('does not start a client without settings', () => {
     expect(initErrorTracking(null)).toBe(false);
+  });
+
+  describe('with a DSN', () => {
+    afterEach(async () => {
+      await Sentry.close(0);
+    });
+
+    it('starts errors-only, with no OpenTelemetry provider and no personal data', () => {
+      const started = initErrorTracking({
+        dsn: 'https://key@o1.ingest.example.invalid/1',
+        environment: 'test',
+        release: 'ecommerce-store-api@0.0.0-test',
+      });
+
+      const options = Sentry.getClient()?.getOptions();
+      expect(started).toBe(true);
+      expect(options).toMatchObject({
+        environment: 'test',
+        release: 'ecommerce-store-api@0.0.0-test',
+        enableOpenTelemetrySetup: false,
+        dataCollection: NO_PERSONAL_DATA,
+      });
+      expect(options?.tracesSampleRate).toBeUndefined();
+      expect(
+        options?.integrations.map((integration) => integration.name),
+      ).not.toContain('Http');
+    });
+
+    it('reports an unexpected error with the method, path and status only', async () => {
+      initErrorTracking({
+        dsn: 'https://key@o1.ingest.example.invalid/1',
+        environment: 'test',
+        release: 'ecommerce-store-api@0.0.0-test',
+      });
+      const sent: Sentry.Event[] = [];
+      Sentry.getGlobalScope().addEventProcessor((event) => {
+        sent.push(event);
+        return null;
+      });
+
+      captureUnexpectedError(new Error('database down'), {
+        method: 'POST',
+        path: '/orders',
+        statusCode: 503,
+      });
+
+      await vi.waitFor(() => expect(sent).toHaveLength(1));
+      expect(sent[0]?.tags).toMatchObject({
+        'http.method': 'POST',
+        'http.status_code': '503',
+      });
+      expect(sent[0]?.contexts?.request).toEqual({
+        method: 'POST',
+        path: '/orders',
+      });
+      expect(sent[0]?.exception?.values?.[0]?.value).toBe('database down');
+    });
   });
 
   it('reports nothing and does not throw while the client is not started', () => {
