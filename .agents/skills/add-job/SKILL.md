@@ -19,5 +19,5 @@ Rules: [CONVENTIONS.md](../../../docs/ai/CONVENTIONS.md) section 6. Model it on 
 6. Processor: add `case JobNames.X:` to `<m>.processor.ts`, calling `handler.handle(job)`.
 7. Module: provide the port bound to the adapter, the handler, and the use case; register the queue with `BullModule.registerQueue`.
 8. Audit-style jobs (reconciliation) are read-only: report and emit metrics, never write.
-9. Tests: handler and scheduler specs per `write-tests` (golden job spec in its `references/golden-specs.md`).
+9. Tests: handler and scheduler specs per `write-typed-mocks` (golden job spec in its `references/golden-specs.md`).
 10. Run `npm run check:agent` once. The user runs `npm run verify` in a terminal before the PR.

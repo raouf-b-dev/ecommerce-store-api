@@ -1,0 +1,11 @@
+{
+  "repo": "raouf-b-dev/ecommerce-store-api",
+  "epicBranch": "epic/ci-cost-and-on-demand-workflows",
+  "epic": 462,
+  "epicPr": 467,
+  "milestones": {
+    "stage1": 1,
+    "stage2": 2
+  },
+  "children": [463, 464, 465, 466]
+}

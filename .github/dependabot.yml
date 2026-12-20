@@ -36,7 +36,10 @@ updates:
     directory: '/'
     target-branch: 'master'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
+    groups:
+      github-actions:
+        patterns: ['*']
     open-pull-requests-limit: 5
     labels:
       - 'dependencies'

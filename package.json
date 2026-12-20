@@ -6,13 +6,13 @@
   "private": false,
   "license": "MIT",
   "engines": {
-    "node": ">=26.0.0",
+    "node": ">=24.0.0",
     "npm": ">=11.6.0"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=26.0.0",
+      "version": ">=24.0.0",
       "onFail": "error"
     },
     "packageManager": {
@@ -198,6 +198,7 @@
     "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.17",
     "@nestjs/testing": "^12.6.3",
+    "@raouf-b-dev/agent-kit": "github:raouf-b-dev/agent-kit#v0.2.0",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.30",
     "@testcontainers/postgresql": "^12.2.2",
@@ -232,7 +233,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "unplugin-swc": "^2.0.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "brace-expansion@1": "1.1.21",

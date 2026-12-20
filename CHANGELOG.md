@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Node.js **supported floor** is `>=24.0.0` again (`engines` / `devEngines.runtime`). Recommended CI/image major may stay on `.nvmrc` (26). Raising the floor needs a superseding ADR ([ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md)).
+
 ## [0.14.0] - 2026-11-03
 
 ### Added
