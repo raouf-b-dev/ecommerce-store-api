@@ -238,6 +238,9 @@
   },
   "overrides": {
     "brace-expansion@1": "1.1.21",
+    "gaxios": {
+      "rimraf": "^6.1.5"
+    },
     "@nest-lab/throttler-storage-redis": {
       "@nestjs/common": "$@nestjs/common",
       "@nestjs/core": "$@nestjs/core"
