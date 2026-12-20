@@ -9,6 +9,11 @@ import { ResultInterceptor } from './interceptors/result.interceptor';
 import { SanitizeInterceptor } from './interceptors/sanitize.interceptor';
 import { RedisIoAdapter } from './infrastructure/websocket/adapters/redis-io.adapter';
 import { GlobalExceptionFilter } from './filters/global-exception.filter';
+import {
+  captureUnexpectedError,
+  initErrorTracking,
+  readErrorTrackingSettings,
+} from './infrastructure/error-tracking/error-tracking';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { WinstonLoggerService } from './infrastructure/logging/winston-logger.service';
@@ -25,6 +30,9 @@ import {
 } from './modules/products/core/application/seed/demo-media';
 
 async function bootstrap() {
+  // Before Nest starts, so bootstrap failures reach the tracker too. Off without SENTRY_DSN.
+  initErrorTracking(readErrorTrackingSettings(process.env));
+
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     bufferLogs: true,
     rawBody: true,
@@ -52,7 +60,7 @@ async function bootstrap() {
     new SanitizeInterceptor(reflector),
     new ResultInterceptor(),
   );
-  app.useGlobalFilters(new GlobalExceptionFilter());
+  app.useGlobalFilters(new GlobalExceptionFilter(captureUnexpectedError));
 
   app.useGlobalPipes(
     new ValidationPipe({

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Error tracking with Sentry for requests that end in a 5xx status and for uncaught errors, off unless `SENTRY_DSN` is set. Events carry the stack, method, path and status only; headers, cookies, bodies, query strings and user data stay out. See [Error Tracking](docs/observability/errors/ERRORS.md).
+
 ### Changed
 
 - Node.js **supported floor** is `>=24.0.0` again (`engines` / `devEngines.runtime`). Recommended CI/image major may stay on `.nvmrc` (26). Raising the floor needs a superseding ADR ([ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md)).

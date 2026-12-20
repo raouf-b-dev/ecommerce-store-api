@@ -259,6 +259,11 @@ export function validateEnv(env: NodeJS.ProcessEnv) {
     OTEL_TRACING_ENABLED: str({ choices: ['true', 'false'], default: 'true' }),
     OTEL_EXPORTER_OTLP_ENDPOINT: str({ default: 'http://localhost:4317' }),
 
+    // Error tracking is off unless a DSN is set (see infrastructure/error-tracking).
+    SENTRY_DSN: str({ default: '' }),
+    SENTRY_ENVIRONMENT: str({ default: '' }),
+    SENTRY_RELEASE: str({ default: '' }),
+
     // Fail closed: omitted flag means no docs (production-safe).
     SWAGGER_ENABLED: str({ choices: ['true', 'false'], default: 'false' }),
 
