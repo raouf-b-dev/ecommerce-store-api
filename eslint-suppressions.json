@@ -27,6 +27,11 @@
       "count": 10
     }
   },
+  "src/infrastructure/http/request.helpers.spec.ts": {
+    "@typescript-eslint/consistent-type-assertions": {
+      "count": 1
+    }
+  },
   "src/infrastructure/idempotency/idempotency.service.ts": {
     "@typescript-eslint/consistent-type-assertions": {
       "count": 1
@@ -251,12 +256,7 @@
       "count": 3
     }
   },
-  "src/shared-kernel/domain/interfaces/caller-context.interface.ts": {
-    "@typescript-eslint/consistent-type-assertions": {
-      "count": 1
-    }
-  },
-  "src/shared-kernel/domain/policies/owned-resource-access.policy.spec.ts": {
+  "src/shared/application/caller/owned-resource-access.policy.spec.ts": {
     "@typescript-eslint/consistent-type-assertions": {
       "count": 2
     },
@@ -264,12 +264,7 @@
       "count": 2
     }
   },
-  "src/shared-kernel/helpers/http/request.helpers.spec.ts": {
-    "@typescript-eslint/consistent-type-assertions": {
-      "count": 1
-    }
-  },
-  "src/shared-kernel/helpers/lang/app-version.spec.ts": {
+  "src/shared/helpers/lang/app-version.spec.ts": {
     "@typescript-eslint/consistent-type-assertions": {
       "count": 1
     }

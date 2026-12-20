@@ -6,9 +6,9 @@ import {
   MockLogger,
   ResultAssertionHelper,
 } from 'src/testing';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import {
   AUTHORIZATION_REDIS,
   rolePermissionsCacheKey,

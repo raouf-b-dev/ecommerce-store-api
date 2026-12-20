@@ -3,7 +3,7 @@ import { getQueueToken } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { BullMqInventoryScheduler } from './bullmq-inventory.scheduler';
 import { JobNames } from 'src/infrastructure/jobs/job-names';
-import { ApplicationLifecyclePort } from 'src/shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from 'src/shared/application/ports/application-lifecycle.port';
 import {
   MockApplicationLifecycle,
   createMockQueue,

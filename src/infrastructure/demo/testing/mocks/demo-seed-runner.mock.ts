@@ -2,8 +2,8 @@ import {
   DemoSeedReport,
   DemoSeedRunner,
 } from '../../core/application/ports/demo-seed-runner.port';
-import { UseCaseError } from '../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { UseCaseError } from '../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../shared/kernel/result';
 
 export class MockDemoSeedRunner extends DemoSeedRunner {
   run = jest.fn<

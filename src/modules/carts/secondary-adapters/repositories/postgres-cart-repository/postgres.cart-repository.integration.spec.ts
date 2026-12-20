@@ -5,7 +5,7 @@ import { ProductEntity } from 'src/modules/products/secondary-adapters/orm/produ
 import { IntegrationTestHelper } from 'test/integration/harness/integration-test.helper';
 import { SeededData } from 'test/integration/harness/seed-reference-data';
 import { ResultAssertionHelper } from 'src/testing';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 const minorUnitsFromCatalog = (amount: number, currency: string): number => {
   const money = Money.fromMajorUnits(amount, currency);

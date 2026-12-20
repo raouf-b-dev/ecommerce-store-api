@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { Result } from 'src/shared/kernel/result';
 import { UserRoleAssignmentRepository } from '../../../domain/repositories/user-role-assignment.repository';
-import { UseCase } from 'src/shared-kernel/domain/interfaces/base.usecase';
+import { UseCase } from 'src/shared/application/usecases/base.usecase';
 import { RoleRepository } from '../../../domain/repositories/role.repository';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
 import {
   roleNotFoundError,
   userRoleAssignmentNotFoundError,

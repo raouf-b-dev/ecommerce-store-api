@@ -1,7 +1,7 @@
 import { RoleRepository } from '../../core/domain/repositories/role.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { Role } from '../../core/domain/entities/role';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 
 export class MockRoleRepository implements RoleRepository {
   public findById = jest.fn<Promise<Result<Role, RepositoryError>>, [number]>();

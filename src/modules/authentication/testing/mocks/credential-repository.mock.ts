@@ -1,8 +1,8 @@
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
+import { Result } from 'src/shared/kernel/result';
 import { Credential } from '../../core/domain/entities/credential';
 import { CredentialRepository } from '../../core/domain/repositories/credential.repository';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 export class CredentialRepositoryMock extends CredentialRepository {
   save = jest.fn<Promise<Result<Credential, RepositoryError>>, [Credential]>();

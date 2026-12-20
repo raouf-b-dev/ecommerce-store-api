@@ -3,18 +3,18 @@ import { HandlePaymentCompletedUseCase } from './handle-payment-completed.usecas
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { OrderScheduler } from '../../../domain/schedulers/order.scheduler';
 import { OrderStatus } from '../../../domain/value-objects/order-status';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import {
   MockOrderRepository,
   MockOrderScheduler,
   OrderTestFactory,
 } from 'src/modules/orders/testing';
 import { ScheduleOrderRefundService } from '../../services/schedule-order-refund.service';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
 
 describe('HandlePaymentCompletedUseCase', () => {
   let useCase: HandlePaymentCompletedUseCase;

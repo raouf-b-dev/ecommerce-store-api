@@ -1,7 +1,7 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../shared-kernel/domain/exceptions/app.error';
-import { InfrastructureError } from '../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { Result } from '../../../../../shared/kernel/result';
+import { AppError } from '../../../../../shared/kernel/exceptions/app.error';
+import { InfrastructureError } from '../../../../../shared/kernel/exceptions/infrastructure-error';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { RefundPaymentCommand } from '../commands/refund-payment.command';
 
 export interface CreatePaymentInput {

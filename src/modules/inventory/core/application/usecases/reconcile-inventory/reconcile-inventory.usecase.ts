@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InventoryRepository } from '../../../domain/repositories/inventory.repository';
 import { ReservationRepository } from '../../../domain/repositories/reservation.repository';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import {
   InventoryDiscrepancy,
   ReconciliationReport,

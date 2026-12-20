@@ -11,7 +11,7 @@ import { InventoryEntity } from '../../orm/inventory.schema';
 import { ReservationMapper } from '../../persistence/mappers/reservation.mapper';
 import { ReservationStatus } from '../../../core/domain/value-objects/reservation-status';
 import { ResultAssertionHelper } from 'src/testing';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
 
 describe('PostgresReservationRepository', () => {
   let repository: PostgresReservationRepository;

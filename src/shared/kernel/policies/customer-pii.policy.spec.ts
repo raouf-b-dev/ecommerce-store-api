@@ -1,25 +1,23 @@
-import { CustomerPiiPolicy } from './customer-pii.policy';
 import {
-  SYSTEM_CALLER_CONTEXT,
-  createUserCallerContext,
-} from '../interfaces/caller-context.interface';
+  CustomerPiiPolicy,
+  type CustomerDataViewer,
+} from './customer-pii.policy';
+
+const user = (userId: number, permissions: string[]): CustomerDataViewer => ({
+  kind: 'user',
+  userId,
+  permissions: new Set(permissions),
+});
+const SYSTEM_VIEWER: CustomerDataViewer = {
+  kind: 'system',
+  userId: 0,
+  permissions: new Set(),
+};
 
 describe('CustomerPiiPolicy', () => {
-  const admin = createUserCallerContext({
-    userId: 1,
-    role: 'ADMIN',
-    permissions: new Set(['view_all_orders', 'view_customer_pii']),
-  });
-  const viewer = createUserCallerContext({
-    userId: 3,
-    role: 'ADMIN_READONLY',
-    permissions: new Set(['access_admin', 'view_all_orders']),
-  });
-  const customer = createUserCallerContext({
-    userId: 2,
-    role: 'CUSTOMER',
-    permissions: new Set(['view_own_orders']),
-  });
+  const admin = user(1, ['view_all_orders', 'view_customer_pii']);
+  const viewer = user(3, ['access_admin', 'view_all_orders']);
+  const customer = user(2, ['view_own_orders']);
   const record = {
     id: 10,
     userId: 2,
@@ -34,9 +32,7 @@ describe('CustomerPiiPolicy', () => {
   });
 
   it('returns the record unchanged for the system caller', () => {
-    expect(CustomerPiiPolicy.present(record, SYSTEM_CALLER_CONTEXT)).toBe(
-      record,
-    );
+    expect(CustomerPiiPolicy.present(record, SYSTEM_VIEWER)).toBe(record);
   });
 
   it('returns the record unchanged for the customer who owns it', () => {

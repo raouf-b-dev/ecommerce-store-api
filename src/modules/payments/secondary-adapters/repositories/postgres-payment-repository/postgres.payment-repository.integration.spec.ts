@@ -8,7 +8,7 @@ import { RefundEntity } from '../../orm/refund.schema';
 import { IntegrationTestHelper } from 'test/integration/harness/integration-test.helper';
 import { SeededData } from 'test/integration/harness/seed-reference-data';
 import { ResultAssertionHelper } from 'src/testing';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 describe('PostgresPaymentRepository (Integration - Real DB)', () => {
   let repository: PostgresPaymentRepository;

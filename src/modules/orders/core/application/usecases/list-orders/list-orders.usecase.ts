@@ -1,20 +1,20 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
 import { OrderQueryService } from '../../ports/order-query.service';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ListOrdersQuery } from '../../queries/list-orders.query';
 import { OrderListItemDTO } from '../../queries/results/order-list-item.result';
-import { PaginatedQueryResult } from '../../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
+import { PaginatedQueryResult } from '../../../../../../shared/application/results/paginated-query-result';
 
-import { CustomerPiiPolicy } from '../../../../../../shared-kernel/domain/policies/customer-pii.policy';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CustomerPiiPolicy } from '../../../../../../shared/kernel/policies/customer-pii.policy';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   ORDER_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../shared/application/caller/owned-resource-access.policy';
 
 export interface ListOrdersInput {
   query: ListOrdersQuery;

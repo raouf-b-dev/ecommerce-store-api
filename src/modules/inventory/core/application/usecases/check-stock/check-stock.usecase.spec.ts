@@ -4,8 +4,8 @@ import {
 } from 'src/modules/inventory/testing';
 import { CheckStockUseCase } from './check-stock.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import { Inventory } from '../../../domain/entities/inventory';
 
 describe('CheckStockUseCase', () => {

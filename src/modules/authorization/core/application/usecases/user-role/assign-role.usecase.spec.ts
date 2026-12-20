@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import { AssignRoleUseCase } from './assign-role.usecase';
 import { Role } from '../../../domain/entities/role';
@@ -8,7 +8,7 @@ import {
   MockUserRoleAssignmentRepository,
 } from 'src/modules/authorization/testing';
 import { ResultAssertionHelper } from 'src/testing';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
 
 describe('AssignRoleUseCase', () => {
   let usecase: AssignRoleUseCase;

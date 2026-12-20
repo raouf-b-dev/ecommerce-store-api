@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
 import { InventoryRepository } from '../../../domain/repositories/inventory.repository';
 import { CheckStockResult } from '../../../domain/interfaces/check-stock-result.interface';
 import { Inventory } from '../../../domain/entities/inventory';

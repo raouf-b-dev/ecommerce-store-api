@@ -1,17 +1,14 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable } from '@nestjs/common';
 import { ProductRepository } from '../../../domain/repositories/product-repository';
 import { CategoryRepository } from '../../../domain/repositories/category-repository';
 import { SupportedCurrenciesPort } from '../../ports/supported-currencies.port';
 import { validateProductCurrency } from '../../helpers/validate-product-currency.helper';
 import { Product } from '../../../domain/entities/product';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import { CreateProductCommand } from '../../commands/create-product.command';
 import { IProduct } from '../../../domain/interfaces/product.interface';
 

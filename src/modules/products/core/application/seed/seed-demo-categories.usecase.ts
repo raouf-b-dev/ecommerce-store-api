@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { isFailure, Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCase } from '../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { Category } from '../../domain/entities/category';
 import { CategoryRepository } from '../../domain/repositories/category-repository';
 import { DEMO_SEED_CATEGORIES } from './demo-categories';

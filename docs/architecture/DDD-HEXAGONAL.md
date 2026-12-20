@@ -99,7 +99,7 @@ src/modules/[module]/
 | Pattern                   | Definition                                                                                            | Example Application                                                                                                                                                             |
 | ------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Bounded Context**       | A boundary within which a domain model is defined and applicable                                      | Each folder in `src/modules/` represents a domain context (Analytics is query-only composition, not a write aggregate; health/platform/demo ops live in `src/infrastructure/`). |
-| **Shared Kernel**         | A subset of the domain model shared between multiple contexts. Must be pure domain: no infrastructure | `src/shared-kernel/domain/`: contains only `Result`, `AppError`, `UseCase`, `Money`, `Quantity`, `IdempotencyStore`                                                             |
+| **Shared Kernel**         | A subset of the domain model shared between multiple contexts. Must be pure domain: no infrastructure | `src/shared/kernel/`: contains only `Result`, `AppError`, `Money`, `Quantity`, value objects, policies                                                                          |
 | **Context Map**           | Documents the relationships between Bounded Contexts                                                  | Orders imports from Identity (ACL via UserGateway), Carts (ACL via CartGateway)                                                                                                 |
 | **Upstream/Downstream**   | One context provides, another consumes                                                                | Orders (downstream) consumes Identity, Carts, Inventory, Payments (upstream)                                                                                                    |
 | **Anti-Corruption Layer** | Translates between two contexts' models                                                               | Gateway adapters in `secondary-adapters/adapters/` (e.g., `UserGatewayAdapter`, `CartGatewayAdapter`)                                                                           |
@@ -116,7 +116,7 @@ src/modules/[module]/
 | **Domain Event**                   | Records something significant that happened         | `core/domain/events/`                                                               |
 | **Application Service / Use Case** | Orchestrates domain objects for a specific task     | `core/application/usecases/`                                                        |
 | **Port**                           | Interface the core defines for external interaction | `core/application/ports/`                                                           |
-| **Factory**                        | Encapsulates complex creation logic                 | `ErrorFactory` in shared-kernel                                                     |
+| **Factory**                        | Encapsulates complex creation logic                 | `ErrorFactory` in `src/shared/kernel`                                               |
 
 ### 2.3 Shared Kernel: Strict Rules
 
@@ -223,7 +223,7 @@ Use this flowchart when adding new code:
 
 ```
 Is it a pure type/interface with NO feature owner?
- └─ YES → shared-kernel/domain/
+ └─ YES → shared/kernel/
 
 Does it drive the app (receives input from the outside)?
  └─ YES → Is it module-specific?
@@ -253,7 +253,7 @@ Does it have its own controller + use case?
 | ---------------- | ------------------------------------ | ----------------------------------- |
 | Driving adapters | `primary-adapters/`                  | `src/filters/`, `src/interceptors/` |
 | Driven adapters  | `secondary-adapters/`                | `src/infrastructure/`               |
-| Business core    | `core/domain/` + `core/application/` | `shared-kernel/domain/`             |
+| Business core    | `core/domain/` + `core/application/` | `shared/kernel/`                    |
 | NestJS module    | `[module].module.ts`                 | `infrastructure.module.ts`          |
 
 ---

@@ -1,15 +1,15 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 import { ScheduleOrderRefundService } from './schedule-order-refund.service';
 import {
   MockOrderScheduler,
   OrderTestFactory,
 } from 'src/modules/orders/testing';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { InfrastructureError } from '../../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { InfrastructureError } from '../../../../../shared/kernel/exceptions/infrastructure-error';
 import { OrderStatus } from '../../domain/value-objects/order-status';
 
 describe('ScheduleOrderRefundService', () => {

@@ -1,13 +1,10 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { categoryNotFoundError } from '../../services/category-not-found';
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import { CategoryRepository } from '../../../domain/repositories/category-repository';
 import { CategoryQueryService } from '../../ports/category-query.service';
 import { UpdateCategoryCommand } from '../../commands/update-category.command';

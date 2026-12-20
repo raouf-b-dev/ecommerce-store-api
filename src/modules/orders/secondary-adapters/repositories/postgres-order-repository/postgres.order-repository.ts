@@ -1,13 +1,13 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 // src/order/infrastructure/postgres-order.repository.ts
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, Repository } from 'typeorm';
 import { OrderRepository } from '../../../core/domain/repositories/order-repository';
 import { OrderEntity } from '../../orm/order.schema';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { Order } from '../../../core/domain/entities/order';
 import { stripUnsetChildId } from '../../../../../infrastructure/mappers/utils/persisted-child-id.util';
 import { OrderMapper } from '../../persistence/mappers/order.mapper';

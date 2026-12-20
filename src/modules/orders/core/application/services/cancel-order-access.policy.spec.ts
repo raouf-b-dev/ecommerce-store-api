@@ -1,10 +1,10 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import {
   SYSTEM_CALLER_CONTEXT,
   createUserCallerContext,
-} from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../shared/application/caller/caller-context';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { OrderStatus } from '../../domain/value-objects/order-status';
 import { OrderTestFactory } from 'src/modules/orders/testing';

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { PaginatedQueryResult } from '../../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { PaginatedQueryResult } from '../../../../../../shared/application/results/paginated-query-result';
 import { InventoryQueryService } from '../../ports/inventory-query.service';
 import { ListInventoryQuery } from '../../queries/list-inventory.query';
 import { InventoryListItemDTO } from '../../queries/results/inventory-list-item.result';

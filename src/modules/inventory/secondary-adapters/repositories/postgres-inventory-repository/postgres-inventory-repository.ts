@@ -1,13 +1,13 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { InventoryRepository } from '../../../core/domain/repositories/inventory.repository';
 import { Inventory } from '../../../core/domain/entities/inventory';
 import { InventoryEntity } from '../../orm/inventory.schema';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { InventoryMapper } from '../../persistence/mappers/inventory.mapper';
 import {
   LowStockQuery,

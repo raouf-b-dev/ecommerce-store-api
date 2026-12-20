@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { CredentialEntity } from '../../orm/credential.schema';
 import { CredentialRepository } from '../../../core/domain/repositories/credential.repository';
 import { Credential } from '../../../core/domain/entities/credential';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class PostgresCredentialRepository implements CredentialRepository {

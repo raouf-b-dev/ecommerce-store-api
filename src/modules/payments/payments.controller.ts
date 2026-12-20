@@ -25,7 +25,7 @@ import { ErrorResponseDto } from '../../filters/dto/error-response.dto';
 import { nullableResponseSchema } from '../../infrastructure/swagger/nullable-response.schema';
 import { RequirePermissions } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
 import { CallerCtx } from '../identity/primary-adapters/decorators/caller-context.decorator';
-import { CallerContext } from '../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from '../../shared/application/caller/caller-context';
 import { Public } from '../../guards/decorators/public.decorator';
 import { SkipSanitization } from '../../interceptors/sanitize.interceptor';
 import { ProcessRefundDto } from './primary-adapters/dto/process-refund.dto';
@@ -33,7 +33,7 @@ import { PaymentResponseDto } from './primary-adapters/dto/payment-response.dto'
 import { PaymentDetailResponseDto } from './primary-adapters/dto/payment-detail-response.dto';
 import { PaginatedPaymentListResponseDto } from './primary-adapters/dto/payment-list-response.dto';
 import { PaymentDtoMapper } from './primary-adapters/mappers/payment-dto.mapper';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { ListPaymentsQueryDto } from './primary-adapters/dto/list-payments-query.dto';
 import { GetPaymentUseCase } from './core/application/usecases/get-payment/get-payment.usecase';
 import { ListPaymentsUseCase } from './core/application/usecases/list-payments/list-payments.usecase';
@@ -42,7 +42,7 @@ import { ProcessRefundUseCase } from './core/application/usecases/process-refund
 import { VerifyPaymentUseCase } from './core/application/usecases/verify-payment/verify-payment.usecase';
 import { HandleStripeWebhookUseCase } from './core/application/usecases/handle-stripe-webhook/handle-stripe-webhook.usecase';
 import { GetPaymentByOrderIdUseCase } from './core/application/usecases/get-payment-by-order-id/get-payment-by-order-id.usecase';
-import { isFailure } from '../../shared-kernel/domain/result';
+import { isFailure } from '../../shared/kernel/result';
 
 @ApiTags('payments')
 @Controller('payments')

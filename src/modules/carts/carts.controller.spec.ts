@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CartsController } from './carts.controller';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { AddCartItemUseCase } from './core/application/usecases/add-cart-item/add-cart-item.usecase';
 import { ClearCartUseCase } from './core/application/usecases/clear-cart/clear-cart.usecase';
 import { CreateCartUseCase } from './core/application/usecases/create-cart/create-cart.usecase';

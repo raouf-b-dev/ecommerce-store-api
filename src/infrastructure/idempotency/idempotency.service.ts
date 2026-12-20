@@ -3,9 +3,9 @@ import { IDEMPOTENCY_REDIS } from '../redis/constants/redis.constants';
 import {
   IdempotencyStore,
   IdempotencyResult,
-} from '../../shared-kernel/domain/stores/idempotency.store';
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
-import { isRecord } from '../../shared-kernel/helpers/lang/is-record';
+} from '../../shared/application/ports/idempotency.store';
+import { CachePort } from '../../shared/application/ports/cache.port';
+import { isRecord } from '../../shared/helpers/lang/is-record';
 
 type IdempotencyStatus = typeof IDEMPOTENCY_REDIS.STATUS.IN_PROGRESS;
 

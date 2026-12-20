@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BcryptService } from './secondary-adapters/services/bcrypt.service';
-import { PasswordHasher } from '../../shared-kernel/domain/interfaces/password-hasher.interface';
+import { PasswordHasher } from '../../shared/application/ports/password-hasher.port';
 import { SessionTokenEntity } from './secondary-adapters/orm/session-token.schema';
 import { SessionTokenRepository } from './core/domain/repositories/session-token.repository';
 import { AuthenticationController } from './authentication.controller';

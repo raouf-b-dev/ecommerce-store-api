@@ -1,6 +1,6 @@
 import { MockCartRepository } from 'src/modules/carts/testing';
 import { SeedDemoCartUseCase } from './seed-demo-cart.usecase';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { Cart } from '../../domain/entities/cart';
 import { DEMO_SEED_CART_ITEMS } from './demo-cart-items';

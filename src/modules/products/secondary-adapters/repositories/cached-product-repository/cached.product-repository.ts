@@ -1,9 +1,9 @@
 // src\modules\products\infrastructure\repositories\CachedProductRepository\cached.product-repository.ts
 import { Logger } from '@nestjs/common';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 import { PRODUCT_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { Product } from '../../../core/domain/entities/product';
 import { ProductRepository } from '../../../core/domain/repositories/product-repository';

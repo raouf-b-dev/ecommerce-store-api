@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
 import { InventoryReservationGateway } from '../../ports/inventory-reservation.gateway';
 
 @Injectable()

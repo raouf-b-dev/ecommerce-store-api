@@ -7,10 +7,10 @@ import { NotificationListItemDTO } from '../../core/application/queries/results/
 import { NotificationEntity } from '../orm/notification.schema';
 import { RawNotificationListQueryRow } from '../dto/raw-notification-list-query-row.interface';
 import { NotificationQueryMapper } from '../mappers/query/notification-query.mapper';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class PostgresNotificationQueryAdapter implements NotificationQueryService {

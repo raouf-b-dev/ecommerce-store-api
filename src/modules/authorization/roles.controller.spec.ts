@@ -5,7 +5,7 @@ import { FindRoleByIdUseCase } from './core/application/usecases/role/find-role-
 import { CreateRoleUseCase } from './core/application/usecases/role/create-role.usecase';
 import { UpdateRoleUseCase } from './core/application/usecases/role/update-role.usecase';
 import { DeleteRoleUseCase } from './core/application/usecases/role/delete-role.usecase';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { IRole } from './core/domain/interfaces/role.interface';
 import { AuthorizationDtoFactory } from './testing/factories/authorization.dto.factory';
 import { CreateRoleDto } from './primary-adapter/dto/create-role.dto';

@@ -1,11 +1,11 @@
 import { InjectRepository } from '@nestjs/typeorm';
 import { UserRoleAssignment } from 'src/modules/authorization/core/domain/entities/user-role-assignment';
 import { UserRoleAssignmentRepository } from 'src/modules/authorization/core/domain/repositories/user-role-assignment.repository';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
+import { Result } from 'src/shared/kernel/result';
 import { Repository } from 'typeorm';
 import { UserRoleAssignmentEntity } from '../../orm/user-role-assignment.schema';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 import { UserRoleAssignmentMapper } from '../../persistence/mappers/user-role-assignment.mapper';
 import { Injectable } from '@nestjs/common';
 

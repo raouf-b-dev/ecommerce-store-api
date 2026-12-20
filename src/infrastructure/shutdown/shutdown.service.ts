@@ -4,7 +4,7 @@ import {
   BeforeApplicationShutdown,
   OnApplicationShutdown,
 } from '@nestjs/common';
-import { ApplicationLifecyclePort } from '../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../shared/application/ports/application-lifecycle.port';
 
 @Injectable()
 export class ShutdownService

@@ -1,7 +1,7 @@
 // src/shared/domain/value-objects/quantity.ts
-import { Result } from '../../../shared-kernel/domain/result';
-import { DomainError } from '../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../result';
+import { DomainError } from '../exceptions/domain.error';
+import { ErrorFactory } from '../exceptions/error.factory';
 
 export class Quantity {
   private readonly _value: number;

@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
   Relation,
 } from 'typeorm';
-import { AddressType } from '../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../shared/kernel/value-objects/address-type';
 import { UserEntity } from './user.schema';
 
 @Entity({ name: 'user_addresses' })

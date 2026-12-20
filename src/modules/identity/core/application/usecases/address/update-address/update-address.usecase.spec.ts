@@ -4,17 +4,17 @@ import {
   AddressTestFactory,
 } from 'src/modules/identity/testing';
 import { UpdateAddressUseCase } from './update-address.usecase';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
 import {
   createUserCallerContext,
   SYSTEM_CALLER_CONTEXT,
-} from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
-import { AddressType } from '../../../../../../../shared-kernel/domain/value-objects/address-type';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+} from '../../../../../../../shared/application/caller/caller-context';
+import { Result } from '../../../../../../../shared/kernel/result';
+import { AddressType } from '../../../../../../../shared/kernel/value-objects/address-type';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 
 const adminCallerContext = createUserCallerContext({
   userId: 1,

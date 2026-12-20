@@ -7,7 +7,7 @@ import { JobNames } from '../../../../infrastructure/jobs/job-names';
 import { JobConfigService } from '../../../../infrastructure/jobs/job-config.service';
 import { FlowProducerService } from '../../../../infrastructure/queue/flow-producer.service';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { ApplicationLifecyclePort } from '../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../shared/application/ports/application-lifecycle.port';
 import {
   MockApplicationLifecycle,
   MockFlowProducerService,
@@ -16,7 +16,7 @@ import {
   ResultAssertionHelper,
 } from '../../../../testing';
 import { ScheduleRefundPaymentProps } from '../../core/domain/schedulers/order.scheduler';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 describe('BullMqOrderScheduler', () => {
   let scheduler: BullMqOrderScheduler;

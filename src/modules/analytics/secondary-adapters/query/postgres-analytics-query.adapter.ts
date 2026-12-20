@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { EnvConfigService } from '../../../../config/env-config.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { AnalyticsQueryService } from '../../core/application/ports/analytics-query.service';
 import type { AnalyticsOverviewQuery } from '../../core/application/queries/analytics-overview.query';
 import type { PaymentsTimeSeriesQuery } from '../../core/application/queries/payments-time-series.query';

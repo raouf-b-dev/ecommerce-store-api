@@ -4,9 +4,9 @@ import {
 } from 'src/modules/products/testing';
 import { ActivateCategoryUseCase } from './activate-category.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 describe('ActivateCategoryUseCase', () => {
   let useCase: ActivateCategoryUseCase;

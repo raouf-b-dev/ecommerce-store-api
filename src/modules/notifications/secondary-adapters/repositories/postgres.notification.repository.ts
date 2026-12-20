@@ -6,10 +6,10 @@ import { Notification } from '../../core/domain/entities/notification';
 import { NotificationStatus } from '../../core/domain/enums/notification-status.enum';
 import { NotificationEntity } from '../orm/notification.schema';
 import { NotificationMapper } from '../persistence/mappers/notification.mapper';
-import { Result } from 'src/shared-kernel/domain/result';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { toErrorMessage } from 'src/shared-kernel/helpers/lang/error.utils';
+import { Result } from 'src/shared/kernel/result';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { toErrorMessage } from 'src/shared/helpers/lang/error.utils';
 
 @Injectable()
 export class PostgresNotificationRepository implements NotificationRepository {

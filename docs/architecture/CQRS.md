@@ -136,7 +136,7 @@ Command use cases still use domain repositories and ACL gateways exclusively. Se
 
 ### 2.4 The `Result<T, E>` Pattern Across Both Stacks
 
-Both command and query use cases in this project return `Result<T, E>`: a shared-kernel monadic type that encapsulates success or failure without throwing exceptions. This is **not a CQRS requirement**, but a project convention that provides type-safe error handling across both stacks.
+Both command and query use cases in this project return `Result<T, E>`: a shared kernel monadic type that encapsulates success or failure without throwing exceptions. This is **not a CQRS requirement**, but a project convention that provides type-safe error handling across both stacks.
 
 All use cases implement the same generic interface:
 

@@ -6,16 +6,16 @@ import {
   MockOrdersPaymentGateway,
   OrderDtoTestFactory,
 } from '../../../../testing';
-import { PaymentMethodType } from '../../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../../shared/kernel/value-objects/payment-method';
 import {
   SYSTEM_CALLER_CONTEXT,
   createUserCallerContext,
-} from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+} from '../../../../../../shared/application/caller/caller-context';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 describe('CreateOrderPaymentUseCase', () => {
   let useCase: CreateOrderPaymentUseCase;

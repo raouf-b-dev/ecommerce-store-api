@@ -10,7 +10,7 @@ import { UpdateProductUseCase } from './core/application/usecases/update-product
 import { ActivateProductUseCase } from './core/application/usecases/activate-product/activate-product.usecase';
 import { DeactivateProductUseCase } from './core/application/usecases/deactivate-product/deactivate-product.usecase';
 import { UpdateProductDto } from './primary-adapters/dto/update-product.dto';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 
 describe('ProductsController', () => {
   let controller: ProductsController;

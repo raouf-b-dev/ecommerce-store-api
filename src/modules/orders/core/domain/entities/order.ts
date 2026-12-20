@@ -10,16 +10,16 @@ import {
 } from '../value-objects/shipping-address';
 import { IShippingAddress } from '../interfaces/shipping-address.interface';
 import { OrderPricing } from '../value-objects/order-pricing';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { Result } from '../../../../../shared/kernel/result';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import {
   PaymentMethodType,
   isPaymentMethodType,
-} from '../../../../../shared-kernel/domain/value-objects/payment-method';
+} from '../../../../../shared/kernel/value-objects/payment-method';
 import { orderCannotBeCancelledError } from '../errors/order-cannot-be-cancelled.error';
 
 export interface OrderProps {

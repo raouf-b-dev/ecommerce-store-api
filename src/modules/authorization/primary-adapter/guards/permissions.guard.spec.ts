@@ -3,8 +3,8 @@ import { PermissionsGuard } from './permissions.guard';
 import { Reflector } from '@nestjs/core';
 import { ResolveRolePermissionsService } from '../../../authorization/core/application/services/resolve-role-permissions.service';
 import { RolePermissionsVO } from '../../../authorization/core/domain/value-objects/role-permissions';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import {
   createMockExecutionContext,
   createMockRequestWithUser,

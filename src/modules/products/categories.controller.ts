@@ -21,7 +21,7 @@ import { ErrorResponseDto } from '../../filters/dto/error-response.dto';
 import { RequirePermissions } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
 import { OptionalAuth } from '../../guards/decorators/optional-auth.decorator';
 import { CallerCtx } from '../identity/primary-adapters/decorators/caller-context.decorator';
-import { CallerContext } from '../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from '../../shared/application/caller/caller-context';
 import { CategoryResponseDto } from './primary-adapters/dto/category-response.dto';
 import { CreateCategoryDto } from './primary-adapters/dto/create-category.dto';
 import { ListCategoriesQueryDto } from './primary-adapters/dto/list-categories-query.dto';

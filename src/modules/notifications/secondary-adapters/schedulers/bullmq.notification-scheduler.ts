@@ -1,7 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import { Result } from 'src/shared-kernel/domain/result';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { Result } from 'src/shared/kernel/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 import { JobNames } from 'src/infrastructure/jobs/job-names';
 import { FlowProducerService } from 'src/infrastructure/queue/flow-producer.service';
 import { JobConfigService } from 'src/infrastructure/jobs/job-config.service';
@@ -11,8 +11,8 @@ import { Notification } from '../../core/domain/entities/notification';
 import { NotificationScheduler } from '../../core/domain/schedulers/notification.scheduler';
 import { NotificationStatus } from '../../core/domain/enums/notification-status.enum';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { toError } from '../../../../shared-kernel/helpers/lang/error.utils';
-import { ApplicationLifecyclePort } from '../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { toError } from '../../../../shared/helpers/lang/error.utils';
+import { ApplicationLifecyclePort } from '../../../../shared/application/ports/application-lifecycle.port';
 
 @Injectable()
 export class BullMqNotificationScheduler

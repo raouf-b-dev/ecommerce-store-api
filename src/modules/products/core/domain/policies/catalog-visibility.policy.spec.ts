@@ -1,4 +1,4 @@
-import { createUserCallerContext } from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../../shared/application/caller/caller-context';
 import {
   CatalogVisibilityPolicy,
   VIEW_ALL_PRODUCTS_PERMISSION,

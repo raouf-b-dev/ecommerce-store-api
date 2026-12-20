@@ -5,14 +5,14 @@ import {
 import { MockCacheService } from 'src/testing';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CachedUserRepository } from './cached-user.repository';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 import { UserRepository } from '../../../core/domain/repositories/user.repository';
 import { User } from '../../../core/domain/entities/user';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { UserCacheMapper } from '../../persistence/mappers/user.mapper';
 import { USER_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { tagEquals } from '../../../../../infrastructure/redis/search/search-utils';
 
 describe('CachedUserRepository', () => {

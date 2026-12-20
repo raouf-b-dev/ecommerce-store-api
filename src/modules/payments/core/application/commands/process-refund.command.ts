@@ -1,5 +1,5 @@
-import { CallerContext } from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { CallerContext } from '../../../../../shared/application/caller/caller-context';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 /**
  * Application refund command. Same amount shape as orders RefundAmount:

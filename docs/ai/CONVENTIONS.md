@@ -11,6 +11,12 @@ Paths are under `src/modules/<module>/`.
 - **Primary adapters** (`primary-adapters`): controllers, DTOs, listeners, job handlers. Call a use case and return its result. Never inject `DomainEventPublisher` or emit events.
 - **Secondary adapters** (`secondary-adapters`, `src/infrastructure`): repositories, gateways, schedulers, ORM entities, mappers. The only place external libraries are allowed.
 
+Shared code outside modules:
+
+- **Shared kernel** (`src/shared/kernel`): pure domain shared by every context: `Result`, error classes and `ErrorFactory`, value objects, constants, domain policies. No NestJS, TypeORM, Express or `process.env`, and no imports from modules, infrastructure, `src/shared/application` or `src/shared/helpers`. No `ports/`, `stores/`, `usecases/`, `handlers/`, `caller/` or `results/` folders.
+- **Shared application** (`src/shared/application`): contracts that use cases share: `UseCase`, outbound ports (cache, JWT verifier, password hasher, event publisher, idempotency store, lifecycle), caller identity and `OwnedResourceAccessPolicy`, paginated results. May import the kernel; never modules or infrastructure.
+- **Shared helpers** (`src/shared/helpers`): framework-free utilities (`lang/`). Transport helpers such as Express request parsing live in `src/infrastructure/http`.
+
 ## 2. Boundaries
 
 1. Dependencies point inward. Core never imports infrastructure.
@@ -123,8 +129,8 @@ return ErrorFactory.UseCaseError('Cart is empty', {
 
 Unknown thrown values still go through the helpers below. Do not stringify them by hand.
 
-- `toErrorMessage(err)` / `toError(err)` from `shared-kernel/helpers/lang/error.utils`: log or rethrow; `toError` keeps `cause`.
-- `toOptionalError(err)` from `shared-kernel/domain/exceptions/to-optional-error`: a cause that may be absent (exception constructors / `ErrorFactory`).
+- `toErrorMessage(err)` / `toError(err)` from `shared/helpers/lang/error.utils`: log or rethrow; `toError` keeps `cause`.
+- `toOptionalError(err)` from `shared/kernel/exceptions/to-optional-error`: a cause that may be absent (exception constructors / `ErrorFactory`).
 
 Redis logging: `logRedisError(logger, source, err)`. Banned (ESLint and `test/architecture/error-handling.spec.ts`): `err instanceof Error ? err.message : String(err)`, `new Error(String(err))`. Plain `if (err instanceof Error)` control flow is fine.
 

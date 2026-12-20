@@ -1,14 +1,14 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 
 import { Repository, In } from 'typeorm';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ProductRepository } from '../../../core/domain/repositories/product-repository';
 import { ProductEntity } from '../../orm/product.schema';
 import { ProductMapper } from '../../persistence/mappers/product.mapper';
 import { Product } from '../../../core/domain/entities/product';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 
 export class PostgresProductRepository implements ProductRepository {
   constructor(

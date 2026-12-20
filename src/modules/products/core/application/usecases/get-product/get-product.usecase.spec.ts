@@ -1,13 +1,13 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
 import {
   MockProductQueryService,
   ProductDtoTestFactory,
 } from 'src/modules/products/testing';
 import { GetProductUseCase } from './get-product.usecase';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { VIEW_ALL_PRODUCTS_PERMISSION } from '../../../domain/policies/catalog-visibility.policy';
 
 describe('GetProductUseCase', () => {

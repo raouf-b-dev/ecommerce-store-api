@@ -1,24 +1,21 @@
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
 // src/modules/customers/application/usecases/get-customer/get-customer.usecase.ts
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../../shared/kernel/exceptions/error.factory';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
 import { IUser } from 'src/modules/identity/core/domain/interfaces/user.interface';
 import { normalizeEmail } from 'src/modules/identity/core/domain/value-objects/email';
 
-import { CallerContext } from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from '../../../../../../../shared/application/caller/caller-context';
 
 import {
   USER_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../../shared/application/caller/owned-resource-access.policy';
 
 export interface GetUserByEmailInput {
   email: string;

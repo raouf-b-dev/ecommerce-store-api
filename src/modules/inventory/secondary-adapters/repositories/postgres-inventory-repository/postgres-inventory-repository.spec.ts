@@ -21,7 +21,7 @@ import {
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { Inventory } from '../../../core/domain/entities/inventory';
 import { InventoryMapper } from '../../persistence/mappers/inventory.mapper';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { PostgresInventoryRepository } from './postgres-inventory-repository';
 import { LowStockQuery } from '../../../core/domain/repositories/inventory.repository';
 

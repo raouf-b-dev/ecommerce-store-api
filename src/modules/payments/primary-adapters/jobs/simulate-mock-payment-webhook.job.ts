@@ -6,8 +6,8 @@ import {
   PaymentWebhookResult,
 } from '../../core/application/services/handle-payment-webhook/handle-payment-webhook.service';
 import { PaymentEventType } from '../../core/domain/value-objects/payment-event-type';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 export interface SimulateMockPaymentWebhookProps {
   paymentIntentId: string;

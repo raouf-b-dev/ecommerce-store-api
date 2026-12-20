@@ -3,9 +3,9 @@ import { Logger } from '@nestjs/common';
 import { SweepExpiredReservationsJob } from './sweep-expired-reservations.job';
 import { SweepExpiredReservationsUseCase } from '../../core/application/usecases/sweep-expired-reservations/sweep-expired-reservations.usecase';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { MockCorrelationService, createMockJob } from '../../../../testing';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 describe('SweepExpiredReservationsJob', () => {
   let handler: SweepExpiredReservationsJob;

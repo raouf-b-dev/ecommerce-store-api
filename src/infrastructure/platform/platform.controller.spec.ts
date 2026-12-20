@@ -1,7 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { PlatformController } from './platform.controller';
 import { GetPlatformConfigQuery } from './get-platform-config.query';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../testing';
 
 describe('PlatformController', () => {

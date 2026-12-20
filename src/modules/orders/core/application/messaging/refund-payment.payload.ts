@@ -1,7 +1,7 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { RefundAmount } from '../../domain/value-objects/refund-amount';
 import { RefundPaymentCommand } from '../commands/refund-payment.command';
 
