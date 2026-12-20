@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- CodeQL code scanning for the TypeScript sources and the workflows, on pushes and PRs into `master` and `develop` and weekly. Findings show under Security > Code scanning; no required check depends on it.
+
 ### Changed
 
 - Node.js **supported floor** is `>=24.0.0` again (`engines` / `devEngines.runtime`). Recommended CI/image major may stay on `.nvmrc` (26). Raising the floor needs a superseding ADR ([ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md)).
