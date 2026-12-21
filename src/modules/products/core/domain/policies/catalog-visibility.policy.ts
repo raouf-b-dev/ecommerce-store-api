@@ -1,4 +1,4 @@
-import { CallerContext } from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from '../../../../../shared/application/caller/caller-context';
 
 export const VIEW_ALL_PRODUCTS_PERMISSION = 'view_all_products';
 

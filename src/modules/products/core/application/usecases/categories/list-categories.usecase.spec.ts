@@ -4,10 +4,10 @@ import {
 } from 'src/modules/products/testing';
 import { ListCategoriesUseCase } from './list-categories.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../../shared-kernel/domain/exceptions/query.error';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../../shared/kernel/exceptions/query.error';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { VIEW_ALL_PRODUCTS_PERMISSION } from '../../../domain/policies/catalog-visibility.policy';
 
 describe('ListCategoriesUseCase', () => {

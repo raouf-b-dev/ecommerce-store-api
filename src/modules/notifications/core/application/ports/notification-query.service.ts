@@ -1,8 +1,8 @@
 import { ListNotificationsQuery } from '../queries/list-notifications.query';
 import { NotificationListItemDTO } from '../queries/results/notification-list-item.result';
-import { PaginatedQueryResult } from '../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../shared-kernel/domain/exceptions/query.error';
+import { PaginatedQueryResult } from '../../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../shared/kernel/exceptions/query.error';
 
 export abstract class NotificationQueryService {
   abstract list(

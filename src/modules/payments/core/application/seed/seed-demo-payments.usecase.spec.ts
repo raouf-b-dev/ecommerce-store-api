@@ -5,10 +5,10 @@ import {
 import { SeedDemoPaymentsUseCase } from './seed-demo-payments.usecase';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { PaymentTestFactory } from '../../../testing/factories/payment.test.factory';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { PaymentStatusType } from '../../domain/value-objects/payment-status';
 import { Payment } from '../../domain/entities/payment';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 
 describe('SeedDemoPaymentsUseCase', () => {
   let useCase: SeedDemoPaymentsUseCase;

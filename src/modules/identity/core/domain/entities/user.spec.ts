@@ -1,6 +1,6 @@
 import { User, UserProps } from './user';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 import { AddressTestFactory } from 'src/modules/identity/testing';
 
 describe('User Domain Entity', () => {

@@ -2,8 +2,8 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Job } from 'bullmq';
 import { BaseJobHandler } from '../../../../infrastructure/jobs/base-job.handler';
 import { ReleaseCheckoutStockUseCase } from '../../core/application/usecases/release-checkout-stock/release-checkout-stock.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
 import { ScheduleCheckoutProps } from '../../core/domain/schedulers/order.scheduler';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 

@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 // src/modules/products/infrastructure/repositories/PostgresProductRepository/postgres.product-repository.spec.ts
 import { ProductTestFactory } from 'src/modules/products/testing';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -7,7 +7,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PostgresProductRepository } from './postgres.product-repository';
 import { ProductEntity } from '../../orm/product.schema';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { createMockQueryBuilder } from '../../../../../testing/mocks/typeorm.mocks';
 import { ProductEntityTestFactory } from 'src/modules/products/testing';

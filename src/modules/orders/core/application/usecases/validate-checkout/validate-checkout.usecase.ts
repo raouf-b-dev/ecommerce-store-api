@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import {
   ShippingAddressResolver,
   ShippingAddressInput,
@@ -14,9 +11,9 @@ import { ShippingAddressProps } from '../../../domain/value-objects/shipping-add
 import { CheckoutUserInfoResult } from '../../ports/user.gateway';
 import { UserGateway } from '../../ports/user.gateway';
 import { CartGateway, CheckoutCartInfo } from '../../ports/cart.gateway';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { isSystemCaller } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
+import { isSystemCaller } from '../../../../../../shared/application/caller/caller-context';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
 
 export interface ValidateCheckoutInput {
   cartId: number;

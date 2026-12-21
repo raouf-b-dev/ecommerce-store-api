@@ -1,10 +1,15 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import {
+  formatViolations,
+  kernelPurityViolations,
+  readSourceFiles,
+} from './support/shared-boundaries';
 
 const SRC_ROOT = path.join(__dirname, '../../src');
 const EXCLUDED_FILES = new Set([
-  'src/shared-kernel/helpers/lang/error.utils.ts',
-  'src/shared-kernel/domain/exceptions/to-optional-error.ts',
+  'src/shared/helpers/lang/error.utils.ts',
+  'src/shared/kernel/exceptions/to-optional-error.ts',
 ]);
 
 function isCommentLine(line: string): boolean {
@@ -50,7 +55,7 @@ function collectSourceFiles(dir: string, results: string[] = []): string[] {
 function matchesCoreOrSharedDomain(relativePath: string): boolean {
   return (
     /^src\/modules\/[^/]+\/core\//.test(relativePath) ||
-    relativePath.startsWith('src/shared-kernel/domain/')
+    relativePath.startsWith('src/shared/kernel/')
   );
 }
 
@@ -161,28 +166,13 @@ describe('Error handling conventions', () => {
     expect(violations).toEqual([]);
   });
 
-  it('keeps shared-kernel/domain free of shared-kernel/infra imports', () => {
-    const violations: string[] = [];
-    const domainRoot = path.join(SRC_ROOT, 'shared-kernel', 'domain');
+  it('keeps src/shared/kernel errors free of helper and infrastructure imports', () => {
+    const kernelFiles = readSourceFiles(['src/shared/kernel']);
+    const importViolations = kernelPurityViolations(kernelFiles).filter(
+      (violation) => violation.rule === 'kernel-import',
+    );
 
-    for (const filePath of collectSourceFiles(domainRoot)) {
-      const relativePath = path
-        .relative(path.join(__dirname, '../..'), filePath)
-        .split(path.sep)
-        .join('/');
-      const content = fs.readFileSync(filePath, 'utf8');
-      const lines = content.split('\n');
-
-      lines.forEach((line, index) => {
-        if (isCommentLine(line)) return;
-        if (/shared-kernel\/infra/.test(line)) {
-          violations.push(
-            `${relativePath}:${index + 1} - infra import: ${line.trim()}`,
-          );
-        }
-      });
-    }
-
-    expect(violations).toEqual([]);
+    expect(kernelFiles.length).toBeGreaterThan(0);
+    expect(formatViolations(importViolations)).toEqual([]);
   });
 });

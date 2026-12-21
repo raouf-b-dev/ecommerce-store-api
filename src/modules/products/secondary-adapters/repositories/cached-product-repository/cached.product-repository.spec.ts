@@ -5,8 +5,8 @@ import {
 } from 'src/modules/products/testing';
 import { PRODUCT_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { CachedProductRepository } from './cached.product-repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { MockCacheService } from '../../../../../testing';
 import { Product } from '../../../core/domain/entities/product';

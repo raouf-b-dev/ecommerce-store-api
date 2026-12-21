@@ -1,5 +1,5 @@
-import { IDEMPOTENCY_KEY_HEADER } from '../../shared-kernel/helpers/http/request.helpers';
-import { CurrentUserPayload } from '../../shared-kernel/domain/interfaces/current-user.interface';
+import { IDEMPOTENCY_KEY_HEADER } from '../../infrastructure/http/request.helpers';
+import { CurrentUserPayload } from '../../shared/application/caller/current-user';
 import { TEST_IDS } from '../helpers/test-data.helper';
 
 export type IdempotencyHeaderVariant = 'standard' | 'legacy';

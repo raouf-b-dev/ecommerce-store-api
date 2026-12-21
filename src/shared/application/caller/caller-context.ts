@@ -27,12 +27,12 @@ export function isSystemCaller(
 export function createUserCallerContext(input: {
   userId: number;
   role: string;
-  permissions: ReadonlySet<string> | { has(code: string): boolean };
+  permissions: ReadonlySet<string>;
 }): UserCallerContext {
   return {
     kind: 'user',
     userId: Number(input.userId),
     role: input.role,
-    permissions: input.permissions as ReadonlySet<string>,
+    permissions: input.permissions,
   };
 }

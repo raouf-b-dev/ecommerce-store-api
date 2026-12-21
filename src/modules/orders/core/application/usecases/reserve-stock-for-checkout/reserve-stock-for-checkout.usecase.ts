@@ -4,13 +4,10 @@ import {
   ReservationData,
   ReserveStockItem,
 } from '../../ports/inventory-reservation.gateway';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
 
 export interface ReserveStockForCheckoutInput {
   orderId: number;

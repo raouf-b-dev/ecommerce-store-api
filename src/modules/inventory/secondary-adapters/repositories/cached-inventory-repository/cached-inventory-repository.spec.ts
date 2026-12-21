@@ -10,8 +10,8 @@ import {
   InventoryCacheMapper,
   InventoryForCache,
 } from '../../persistence/mappers/inventory.mapper';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { INVENTORY_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { CachedInventoryRepository } from './cached-inventory-repository';

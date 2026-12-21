@@ -9,10 +9,10 @@ import { ProductEntity } from '../orm/product.schema';
 import { CategoryEntity } from '../orm/category.schema';
 import { RawProductListQueryRow } from '../dto/raw-product-list-query-row.interface';
 import { ProductQueryMapper } from '../mappers/query/product-query.mapper';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class PostgresProductQueryAdapter implements ProductQueryService {

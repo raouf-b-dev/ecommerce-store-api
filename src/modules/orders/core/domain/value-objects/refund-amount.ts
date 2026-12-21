@@ -1,4 +1,4 @@
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 /**
  * Explicit Money (cancel path) or the payment's remaining balance

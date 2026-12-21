@@ -1,9 +1,9 @@
 // src/modules/carts/infrastructure/repositories/cached-cart-repository/cached.cart-repository.ts
 import { Injectable, Logger } from '@nestjs/common';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 import { CART_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { Cart } from '../../../core/domain/entities/cart';
 import { CartRepository } from '../../../core/domain/repositories/cart.repository';

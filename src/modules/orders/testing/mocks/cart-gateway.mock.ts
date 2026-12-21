@@ -1,11 +1,11 @@
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import {
   CartGateway,
   CheckoutCartInfo,
 } from '../../core/application/ports/cart.gateway';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { CallerContext } from 'src/shared-kernel/domain/interfaces/caller-context.interface';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { CallerContext } from 'src/shared/application/caller/caller-context';
 
 export class MockCartGateway implements CartGateway {
   validateCart = jest.fn<

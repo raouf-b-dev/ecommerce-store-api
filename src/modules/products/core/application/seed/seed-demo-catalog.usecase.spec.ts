@@ -4,8 +4,8 @@ import { CreateProductUseCase } from '../usecases/create-product/create-product.
 import { UpdateProductUseCase } from '../usecases/update-product/update-product.usecase';
 import { CategoryRepository } from '../../domain/repositories/category-repository';
 import { ProductRepository } from '../../domain/repositories/product-repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import { DEMO_SEED_PRODUCTS } from './demo-products';
 import { DEMO_SEED_CATEGORIES } from './demo-categories';
 import { IProduct } from '../../domain/interfaces/product.interface';

@@ -9,10 +9,10 @@ import { UserEntity } from '../orm/user.schema';
 import { AddressEntity } from '../orm/address.schema';
 import { RawUserListQueryRow } from '../dto/raw-user-list-query-row.interface';
 import { UserQueryMapper } from '../mappers/query/user-query.mapper';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { UserRoleAssignmentEntity } from '../../../authorization/secondary-adapter/orm/user-role-assignment.schema';
 import { RoleEntity } from '../../../authorization/secondary-adapter/orm/role.schema';
 

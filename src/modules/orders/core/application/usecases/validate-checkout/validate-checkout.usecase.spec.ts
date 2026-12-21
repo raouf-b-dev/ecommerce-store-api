@@ -4,10 +4,10 @@ import {
   ValidateCheckoutInput,
 } from './validate-checkout.usecase';
 import { ShippingAddressResolver } from '../../services/shipping-address-resolver';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../../../shared/application/caller/caller-context';
 import { CheckoutCartInfo, CartGateway } from '../../ports/cart.gateway';
 import { CheckoutUserInfoResult, UserGateway } from '../../ports/user.gateway';
 import {

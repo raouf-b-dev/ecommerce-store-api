@@ -1,15 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { OrderScheduler } from '../../../domain/schedulers/order.scheduler';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { OrderFactory } from '../../../domain/factories/order.factory';
 import { ValidateCheckoutUseCase } from '../validate-checkout/validate-checkout.usecase';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 import { CheckoutCommand } from '../../commands/checkout.command';
 import { CheckoutResult } from '../../queries/results/checkout.result';
 

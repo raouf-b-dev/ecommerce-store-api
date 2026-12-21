@@ -1,8 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 
 export interface FinalizeCheckoutInput {
   flowId: string;

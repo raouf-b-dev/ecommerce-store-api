@@ -1,17 +1,17 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { CustomerPiiPolicy } from '../../../../../../shared-kernel/domain/policies/customer-pii.policy';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { CustomerPiiPolicy } from '../../../../../../shared/kernel/policies/customer-pii.policy';
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { PaginatedQueryResult } from '../../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { PaginatedQueryResult } from '../../../../../../shared/application/results/paginated-query-result';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   PAYMENT_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../shared/application/caller/owned-resource-access.policy';
 import { PaymentQueryService } from '../../ports/payment-query.service';
 import { ListPaymentsQuery } from '../../queries/list-payments.query';
 import { PaymentListItemDTO } from '../../queries/results/payment-list-item.result';

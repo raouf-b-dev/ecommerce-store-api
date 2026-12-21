@@ -1,5 +1,5 @@
 import { GetPaymentsTimeSeriesUseCase } from './get-payments-time-series.usecase';
-import { isFailure } from '../../../../../../shared-kernel/domain/result';
+import { isFailure } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { MockAnalyticsQueryService } from 'src/modules/analytics/testing';
 import type { PaymentsTimeSeriesResult } from '../../queries/results/payments-time-series.result';

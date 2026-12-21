@@ -1,6 +1,6 @@
 // src/modules/products/testing/mocks/product-repository.mock.ts
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { Product } from '../../core/domain/entities/product';
 import { ProductRepository } from '../../core/domain/repositories/product-repository';
 

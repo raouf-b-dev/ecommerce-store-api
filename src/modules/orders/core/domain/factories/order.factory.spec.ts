@@ -1,5 +1,5 @@
 import { OrderFactory, OrderCartItemInput } from './order.factory';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { OrderTestFactory } from 'src/modules/orders/testing';
 
 describe('OrderFactory', () => {

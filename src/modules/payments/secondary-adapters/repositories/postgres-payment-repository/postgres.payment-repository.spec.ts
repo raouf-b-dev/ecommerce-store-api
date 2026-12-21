@@ -17,8 +17,8 @@ import {
   createMockTransactionManager,
 } from '../../../../../testing/mocks/typeorm.mocks';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { PaymentMapper } from '../../persistence/mappers/payment.mapper';
 import { RefundMapper } from '../../persistence/mappers/refund.mapper';
 

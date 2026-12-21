@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { AddAddressUseCase } from './core/application/usecases/address/add-address/add-address.usecase';
 import { UpdateAddressUseCase } from './core/application/usecases/address/update-address/update-address.usecase';
 import { DeleteAddressUseCase } from './core/application/usecases/address/delete-address/delete-address.usecase';

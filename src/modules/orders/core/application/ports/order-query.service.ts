@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../shared-kernel/domain/exceptions/query.error';
-import { PaginatedQueryResult } from '../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
+import { Result } from '../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../shared/kernel/exceptions/query.error';
+import { PaginatedQueryResult } from '../../../../../shared/application/results/paginated-query-result';
 import { ListOrdersQuery } from '../queries/list-orders.query';
 import { OrderListItemDTO } from '../queries/results/order-list-item.result';
 import { OrderDetailDTO } from '../queries/results/order-detail.result';

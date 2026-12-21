@@ -1,20 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { OrderQueryService } from '../../ports/order-query.service';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { OrderDetailDTO } from '../../queries/results/order-detail.result';
-import { CustomerPiiPolicy } from '../../../../../../shared-kernel/domain/policies/customer-pii.policy';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { CustomerPiiPolicy } from '../../../../../../shared/kernel/policies/customer-pii.policy';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   ORDER_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../shared/application/caller/owned-resource-access.policy';
 import { orderNotFoundError } from '../../services/order-not-found';
 
 export interface GetOrderInput {

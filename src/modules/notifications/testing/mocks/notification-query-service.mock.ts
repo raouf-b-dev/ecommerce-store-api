@@ -1,5 +1,5 @@
 import { NotificationQueryService } from '../../core/application/ports/notification-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { NotificationListItemDTO } from '../../core/application/queries/results/notification-list-item.result';
 
 export class MockNotificationQueryService implements NotificationQueryService {

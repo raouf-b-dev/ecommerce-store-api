@@ -1,4 +1,4 @@
-import { Result } from 'src/shared-kernel/domain/result';
+import { Result } from 'src/shared/kernel/result';
 import { ResultAssertionHelper } from 'src/testing';
 import { FindRoleByUserIdUseCase } from './find-role-by-user-id.usecase';
 import { UserRoleAssignment } from '../../../domain/entities/user-role-assignment';
@@ -6,9 +6,9 @@ import { Role } from '../../../domain/entities/role';
 import { MockUserRoleAssignmentRepository } from 'src/modules/authorization/testing/mocks/user-role-assignment.repository.mock';
 import { MockRoleRepository } from 'src/modules/authorization/testing/mocks/role-repository.mock';
 import { AuthorizationDtoFactory } from 'src/modules/authorization/testing/factories/authorization.dto.factory';
-import { ErrorCode } from 'src/shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorCode } from 'src/shared/kernel/exceptions/error-code';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 describe('FindRoleByUserIdUseCase', () => {
   let usecase: FindRoleByUserIdUseCase;

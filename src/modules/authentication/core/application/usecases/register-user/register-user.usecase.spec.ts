@@ -1,10 +1,10 @@
 import { MockPasswordHasher } from 'src/modules/authentication/testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { RegisterUserUseCase } from './register-user.usecase';
 import { IdentityAccessGatewayMock } from 'src/modules/authentication/testing/mocks/identity-access-gateway.mock';
 import { IdentityAccessGatewayDtoFactory } from 'src/modules/authentication/testing/factories/indentity-gateway-dto.factory';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
 import { UserRecord } from '../../ports/identity.gateway';
 import { AuthorizationGatewayMock } from 'src/modules/authentication/testing/mocks/authorization-gateway.mock';
 import { CredentialRepositoryMock } from 'src/modules/authentication/testing/mocks/credential-repository.mock';

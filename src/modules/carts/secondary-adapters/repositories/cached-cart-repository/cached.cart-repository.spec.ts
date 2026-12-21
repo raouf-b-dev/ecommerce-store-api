@@ -3,14 +3,14 @@ import { CartTestFactory, MockCartRepository } from 'src/modules/carts/testing';
 import { MockCacheService, MockLogger } from 'src/testing';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CartRepository } from '../../../core/domain/repositories/cart.repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { CART_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { CachedCartRepository } from './cached.cart-repository';
 import { Cart } from '../../../core/domain/entities/cart';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { Logger } from '@nestjs/common';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 
 describe('CachedCartRepository', () => {
   let repository: CachedCartRepository;

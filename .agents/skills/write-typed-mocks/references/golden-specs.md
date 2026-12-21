@@ -56,7 +56,7 @@ import {
   ReservationTestFactory,
 } from '../../../../testing';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 
 describe('ReserveStockUseCase', () => {
   let useCase: ReserveStockUseCase;
@@ -114,7 +114,7 @@ import { InventoryController } from './inventory.controller';
 import { GetInventoryUseCase } from './core/application/usecases/get-inventory/get-inventory.usecase';
 import { REQUIRED_PERMISSIONS_KEY } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
 import { IS_PUBLIC_KEY } from '../../guards/decorators/public.decorator';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 
 describe('InventoryController', () => {
   let controller: InventoryController;
@@ -169,7 +169,7 @@ import { InventoryReconciliationJob } from './inventory-reconciliation.job';
 import { ReconcileInventoryUseCase } from '../../core/application/usecases/reconcile-inventory/reconcile-inventory.usecase';
 import { MetricsService } from '../../../../infrastructure/metrics/metrics.service';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { MockCorrelationService, createMockQueue } from '../../../../testing';
 
 describe('InventoryReconciliationJob', () => {
@@ -242,7 +242,7 @@ import {
   InventoryEntityTestFactory,
   InventoryTestFactory,
 } from '../../../testing';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import {
   ResultAssertionHelper,
   createMockQueryBuilder,

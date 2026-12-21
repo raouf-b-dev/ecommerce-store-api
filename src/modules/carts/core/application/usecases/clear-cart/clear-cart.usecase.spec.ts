@@ -1,8 +1,8 @@
 import { ClearCartUseCase } from './clear-cart.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { CartOwnershipValidator } from '../../services/cart-ownership.validator';
 import { AuthPayloadFactory } from 'src/testing/factories/auth-payload.factory';
 import { CartTestFactory, MockCartRepository } from 'src/modules/carts/testing';

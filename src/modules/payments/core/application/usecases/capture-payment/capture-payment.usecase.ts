@@ -1,13 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { IPayment } from '../../../domain/interfaces/payment.interface';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 
 @Injectable()
 export class CapturePaymentUseCase extends UseCase<number, IPayment, AppError> {

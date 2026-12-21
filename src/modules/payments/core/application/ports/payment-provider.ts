@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../../shared/kernel/exceptions/infrastructure-error';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { PaymentProviderId } from '../../domain/value-objects/payment-provider-id';
 
 export type PaymentNextAction = {

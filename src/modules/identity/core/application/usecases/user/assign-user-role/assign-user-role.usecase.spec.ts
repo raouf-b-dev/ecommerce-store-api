@@ -1,5 +1,5 @@
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
 import { AssignUserRoleUseCase } from './assign-user-role.usecase';
 import {
   AuthorizationGatewayMock,
@@ -7,7 +7,7 @@ import {
   UserTestFactory,
 } from 'src/modules/identity/testing';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
 
 describe('AssignUserRoleUseCase', () => {
   let usecase: AssignUserRoleUseCase;

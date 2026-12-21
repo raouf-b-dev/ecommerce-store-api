@@ -1,9 +1,9 @@
 import { ListPaymentsQuery } from '../queries/list-payments.query';
 import { PaymentListItemDTO } from '../queries/results/payment-list-item.result';
 import { PaymentDetailDTO } from '../queries/results/payment-detail.result';
-import { PaginatedQueryResult } from '../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../shared-kernel/domain/exceptions/query.error';
+import { PaginatedQueryResult } from '../../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../shared/kernel/exceptions/query.error';
 
 export abstract class PaymentQueryService {
   abstract list(

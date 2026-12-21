@@ -1,8 +1,8 @@
-import { AppError } from '../../shared-kernel/domain/exceptions/app.error';
-import { DomainError } from '../../shared-kernel/domain/exceptions/domain.error';
-import { RepositoryError } from '../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../shared-kernel/domain/result';
+import { AppError } from '../../shared/kernel/exceptions/app.error';
+import { DomainError } from '../../shared/kernel/exceptions/domain.error';
+import { RepositoryError } from '../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../shared/kernel/result';
 
 type ErrorConstructor =
   typeof RepositoryError | typeof UseCaseError | typeof DomainError;

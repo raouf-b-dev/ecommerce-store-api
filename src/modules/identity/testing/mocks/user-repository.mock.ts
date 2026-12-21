@@ -1,6 +1,6 @@
 import { UserRepository } from '../../core/domain/repositories/user.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { User } from '../../core/domain/entities/user';
 import { IUser } from '../../core/domain/interfaces/user.interface';
 import { UserTestFactory } from '../factories/user.factory';

@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { DomainEventPublisher } from '../../shared-kernel/domain/interfaces/domain-event-publisher';
-import { toError } from '../../shared-kernel/helpers/lang/error.utils';
+import { DomainEventPublisher } from '../../shared/application/ports/domain-event-publisher.port';
+import { toError } from '../../shared/helpers/lang/error.utils';
 
 /**
  * Infrastructure adapter - wraps @nestjs/event-emitter for

@@ -9,14 +9,14 @@ import { PaymentRepository } from '../../../domain/repositories/payment.reposito
 import { ProcessRefundCommand } from '../../commands/process-refund.command';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { PaymentMapper } from '../../../../secondary-adapters/persistence/mappers/payment.mapper';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
 import { PaymentProvider } from '../../ports/payment-provider';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 
 function refundMoney(minorUnits: number, currency = 'USD'): Money {
   const result = Money.create(minorUnits, currency);

@@ -4,7 +4,7 @@ import {
   MockInventoryRepository,
 } from 'src/modules/inventory/testing';
 import { ListLowStockUseCase } from './list-low-stock.usecase';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
 
 describe('ListLowStockUseCase', () => {

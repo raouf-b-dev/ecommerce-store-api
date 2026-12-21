@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { createUserCallerContext } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../shared/application/caller/caller-context';
 
 export const CallerCtx = createParamDecorator(
   (data: unknown, ctx: ExecutionContext) => {

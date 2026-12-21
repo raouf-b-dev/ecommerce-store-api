@@ -1,4 +1,4 @@
-import { IRolePermissions } from '../../../../../shared-kernel/domain/interfaces/role-permissions.interface';
+import { IRolePermissions } from '../../../../../shared/application/caller/role-permissions';
 export type { IRolePermissions };
 
 /** Plain serialized form - no behaviour, safe to cross module boundaries. */

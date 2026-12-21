@@ -23,7 +23,7 @@ import {
   DEMO_MEDIA_DIR,
   serveDemoMedia,
 } from './infrastructure/http/serve-demo-media';
-import { ApplicationLifecyclePort } from './shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from './shared/application/ports/application-lifecycle.port';
 import {
   DEMO_MEDIA_ROUTE,
   DEMO_MEDIA_VERSION,

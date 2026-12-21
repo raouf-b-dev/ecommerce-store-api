@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import {
   MockProductRepository,
@@ -6,8 +6,8 @@ import {
 } from 'src/modules/products/testing';
 import { ActivateProductUseCase } from './activate-product.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
 
 describe('ActivateProductUseCase', () => {
   let usecase: ActivateProductUseCase;

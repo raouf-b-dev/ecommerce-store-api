@@ -1,13 +1,10 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { ListOrdersUsecase } from './list-orders.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../../shared-kernel/domain/exceptions/query.error';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../../shared/kernel/exceptions/query.error';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { ListOrdersQuery } from '../../queries/list-orders.query';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   MockOrderQueryService,
   OrderDtoTestFactory,

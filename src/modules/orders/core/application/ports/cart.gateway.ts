@@ -1,7 +1,7 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { CallerContext } from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { Result } from '../../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../../shared/kernel/exceptions/infrastructure-error';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { CallerContext } from '../../../../../shared/application/caller/caller-context';
 
 export interface CheckoutCartItem {
   productId: number;

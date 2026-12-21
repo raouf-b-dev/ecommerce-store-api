@@ -8,13 +8,13 @@ import {
   ScheduleRefundPaymentProps,
 } from '../../core/domain/schedulers/order.scheduler';
 import { JobConfigService } from '../../../../infrastructure/jobs/job-config.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
 import { FlowProducerService } from '../../../../infrastructure/queue/flow-producer.service';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { ApplicationLifecyclePort } from '../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../shared/application/ports/application-lifecycle.port';
 import { toRefundPayloadAmount } from '../../core/application/messaging/refund-payment.payload';
 
 @Injectable()

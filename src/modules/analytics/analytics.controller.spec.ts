@@ -4,7 +4,7 @@ import { GetAnalyticsOverviewUseCase } from './core/application/usecases/get-ove
 import { GetPaymentsTimeSeriesUseCase } from './core/application/usecases/get-payments-time-series/get-payments-time-series.usecase';
 import { GetTopProductsUseCase } from './core/application/usecases/get-top-products/get-top-products.usecase';
 import { GetInventoryAlertsUseCase } from './core/application/usecases/get-inventory-alerts/get-inventory-alerts.usecase';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 
 describe('AnalyticsController', () => {
   let controller: AnalyticsController;

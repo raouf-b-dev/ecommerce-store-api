@@ -4,7 +4,7 @@ import {
   MockJwtVerifierService,
   ResultAssertionHelper,
 } from '../../../../../../testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 
 describe('LogoutAllUseCase', () => {
   let usecase: LogoutAllUseCase;

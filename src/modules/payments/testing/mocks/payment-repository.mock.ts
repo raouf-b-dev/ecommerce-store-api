@@ -1,7 +1,7 @@
 import { PaymentRepository } from '../../core/domain/repositories/payment.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
 import { Payment } from '../../core/domain/entities/payment';
 import { Refund } from '../../core/domain/entities/refund';
 import { IPayment } from '../../core/domain/interfaces/payment.interface';

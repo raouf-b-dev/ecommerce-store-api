@@ -7,7 +7,7 @@ import { ResultAssertionHelper } from '../../../../../../testing';
 import {
   CallerContext,
   createUserCallerContext,
-} from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../shared/application/caller/caller-context';
 
 describe('ListPaymentsUseCase', () => {
   let useCase: ListPaymentsUseCase;

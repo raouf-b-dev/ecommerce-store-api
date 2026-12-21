@@ -1,11 +1,11 @@
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import { userNotFoundError } from '../../../services/user-not-found';
 import { Injectable, Logger } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
 import { UserRepository } from '../../../../domain/repositories/user.repository';
-import { DomainEventPublisher } from '../../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../../shared/application/ports/domain-event-publisher.port';
 
 @Injectable()
 export class DeactivateUserUseCase extends UseCase<number, void, UseCaseError> {

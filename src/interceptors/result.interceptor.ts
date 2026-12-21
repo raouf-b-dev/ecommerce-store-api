@@ -9,9 +9,9 @@ import {
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { Result, isFailure } from 'src/shared-kernel/domain/result';
-import { AppError } from 'src/shared-kernel/domain/exceptions/app.error';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
+import { Result, isFailure } from 'src/shared/kernel/result';
+import { AppError } from 'src/shared/kernel/exceptions/app.error';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
 import { httpStatusFromErrorKind } from 'src/filters/http-error-mapping';
 
 @Injectable()

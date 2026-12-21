@@ -1,7 +1,7 @@
 // src/modules/Products/application/usecases/delete-product/delete-product.usecase.spec.ts
 import { MockProductRepository } from 'src/modules/products/testing';
 import { DeleteProductUseCase } from './delete-product.usecase';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
 import { ResultAssertionHelper } from '../../../../../../testing';
 
 describe('DeleteProductUseCase', () => {

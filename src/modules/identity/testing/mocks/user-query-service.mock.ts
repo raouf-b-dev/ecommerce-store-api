@@ -1,5 +1,5 @@
 import { UserQueryService } from '../../core/application/ports/user-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { UserListItemDTO } from '../../core/application/queries/results/user-list-item.result';
 import { UserDetailDTO } from '../../core/application/queries/results/user-detail.result';
 

@@ -3,8 +3,8 @@ import {
   ScheduleCheckoutProps,
   ScheduleRefundPaymentProps,
 } from '../../core/domain/schedulers/order.scheduler';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
 import { JobConfigService } from '../../../../infrastructure/jobs/job-config.service';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
 

@@ -2,15 +2,15 @@ import { MockPermissionRepository } from 'src/modules/authorization/testing';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PermissionSystemDataInitializer } from './permission-system-data.initializer';
 import { PermissionRepository } from '../../domain/repositories/permission.repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { Permission } from '../../domain/entities/permission';
 import { SYSTEM_PERMISSIONS } from '../../domain/reference-data/permission-definitions';
 import {
   LoggerTestHelper,
   MockApplicationLifecycle,
 } from '../../../../../testing';
-import { ApplicationLifecyclePort } from '../../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../../shared/application/ports/application-lifecycle.port';
 import { Logger } from '@nestjs/common';
 
 describe('PermissionSystemDataInitializer', () => {

@@ -1,6 +1,6 @@
 import { CartPresentationDTO } from '../queries/results/cart-presentation.result';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../shared-kernel/domain/exceptions/query.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../shared/kernel/exceptions/query.error';
 
 export abstract class CartQueryService {
   abstract getById(

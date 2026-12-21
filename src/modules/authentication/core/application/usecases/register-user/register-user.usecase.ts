@@ -1,13 +1,10 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { PasswordHasher } from '../../../../../../shared-kernel/domain/interfaces/password-hasher.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { PasswordHasher } from '../../../../../../shared/application/ports/password-hasher.port';
 import { IdentityGateway, UserRecord } from '../../ports/identity.gateway';
 import { CredentialRepository } from '../../../domain/repositories/credential.repository';
 import { AuthorizationGateway } from '../../ports/authorization.gateway';

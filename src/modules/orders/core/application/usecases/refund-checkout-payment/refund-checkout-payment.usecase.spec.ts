@@ -1,8 +1,8 @@
 import { RefundCheckoutPaymentUseCase } from './refund-checkout-payment.usecase';
 import { RefundPaymentCommand } from '../../commands/refund-payment.command';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { MockOrdersPaymentGateway } from '../../../../testing';
 

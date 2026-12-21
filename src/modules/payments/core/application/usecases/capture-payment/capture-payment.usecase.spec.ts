@@ -8,10 +8,10 @@ import { PaymentRepository } from '../../../domain/repositories/payment.reposito
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { PaymentMapper } from '../../../../secondary-adapters/persistence/mappers/payment.mapper';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
 
 describe('CapturePaymentUseCase', () => {
   let useCase: CapturePaymentUseCase;

@@ -1,13 +1,10 @@
 // src/modules/orders/application/usecases/create-order-from-cart/create-order-from-cart.usecase.ts
 import { Inject, Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { PaymentMethodType } from '../../../../../../shared-kernel/domain/value-objects/payment-method';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { PaymentMethodType } from '../../../../../../shared/kernel/value-objects/payment-method';
 import { OrderFactory } from '../../../domain/factories/order.factory';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { ShippingAddressProps } from '../../../domain/value-objects/shipping-address';

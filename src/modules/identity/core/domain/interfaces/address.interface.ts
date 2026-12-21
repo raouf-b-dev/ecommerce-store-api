@@ -1,4 +1,4 @@
-import { AddressType } from '../../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../../shared/kernel/value-objects/address-type';
 
 export interface IAddress {
   id: number | null;

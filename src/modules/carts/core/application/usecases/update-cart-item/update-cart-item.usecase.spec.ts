@@ -1,9 +1,9 @@
 import { UpdateCartItemUseCase } from './update-cart-item.usecase';
 import { Cart } from '../../../domain/entities/cart';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { UpdateCartItemCommand } from '../../commands/update-cart-item.command';
 import { CartOwnershipValidator } from '../../services/cart-ownership.validator';
 import { AuthPayloadFactory } from 'src/testing/factories/auth-payload.factory';
@@ -12,7 +12,7 @@ import {
   MockCartInventoryGateway,
   MockCartRepository,
 } from 'src/modules/carts/testing';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 
 describe('UpdateCartItemUseCase', () => {
   let usecase: UpdateCartItemUseCase;

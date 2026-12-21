@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import {
   CreateProductInputFactory,
@@ -7,8 +7,8 @@ import {
   MockSupportedCurrenciesAdapter,
 } from 'src/modules/products/testing';
 import { CreateProductUseCase } from './create-product.usecase';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../../testing';
 
 describe('CreateProductUseCase', () => {

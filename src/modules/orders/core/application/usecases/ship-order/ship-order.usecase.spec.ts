@@ -5,13 +5,13 @@ import {
 } from 'src/modules/orders/testing';
 import { ShipOrderUseCase } from './ship-order.usecase';
 import { OrderStatus } from '../../../domain/value-objects/order-status';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { PaymentMethodType } from 'src/shared-kernel/domain/value-objects/payment-method';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { PaymentMethodType } from 'src/shared/kernel/value-objects/payment-method';
 
 describe('ShipOrderUseCase', () => {
   let useCase: ShipOrderUseCase;

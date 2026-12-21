@@ -11,8 +11,8 @@ import {
 import { MockJwtSignerService } from 'src/testing';
 import { LoginUserUseCase } from './login-user.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 import { UserRecord } from '../../ports/identity.gateway';
 import { Credential } from '../../../domain/entities/credential';
 

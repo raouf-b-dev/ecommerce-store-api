@@ -24,8 +24,8 @@ import {
 } from 'src/testing/helpers/e2e-test-app.helper';
 import { HttpErrorAssertionHelper } from 'src/testing/helpers/http-error-assertion.helper';
 import { IdempotencyTestFactory } from 'src/testing/factories/idempotency.factory';
-import { ErrorCode } from 'src/shared-kernel/domain/exceptions/error-code';
-import { PaymentMethodType } from 'src/shared-kernel/domain/value-objects/payment-method';
+import { ErrorCode } from 'src/shared/kernel/exceptions/error-code';
+import { PaymentMethodType } from 'src/shared/kernel/value-objects/payment-method';
 
 describe('Checkout idempotency (e2e)', () => {
   let app: INestApplication;

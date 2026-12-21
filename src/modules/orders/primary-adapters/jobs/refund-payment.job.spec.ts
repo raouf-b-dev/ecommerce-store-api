@@ -4,9 +4,9 @@ import { RefundPaymentStep } from './refund-payment.job';
 import { RefundPaymentPayload } from '../../core/application/messaging/refund-payment.payload';
 import { RefundCheckoutPaymentUseCase } from '../../core/application/usecases/refund-checkout-payment/refund-checkout-payment.usecase';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 import {
   MockCorrelationService,
   createMockJob,

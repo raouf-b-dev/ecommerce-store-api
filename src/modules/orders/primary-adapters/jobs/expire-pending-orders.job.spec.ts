@@ -2,8 +2,8 @@ import { Test } from '@nestjs/testing';
 import { ExpirePendingOrdersJob } from './expire-pending-orders.job';
 import { ExpirePendingOrdersUseCase } from '../../core/application/usecases/expire-pending-orders/expire-pending-orders.usecase';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { MockCorrelationService, createMockJob } from '../../../../testing';
 
 describe('ExpirePendingOrdersJob', () => {
