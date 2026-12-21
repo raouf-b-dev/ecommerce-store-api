@@ -6,7 +6,7 @@ import {
   REFRESH_COOKIE_NAME,
   REFRESH_COOKIE_PATH,
 } from './refresh-token-cookie.interceptor';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import {
   createMockExecutionContext,
   MockEnvConfigService,

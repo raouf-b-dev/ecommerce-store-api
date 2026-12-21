@@ -1,4 +1,4 @@
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { OrderStatus } from '../../domain/value-objects/order-status';
 import { ShippingAddressProps } from '../../domain/value-objects/shipping-address';
 

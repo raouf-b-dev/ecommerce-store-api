@@ -2,11 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Job } from 'bullmq';
 import { BaseJobHandler } from '../../../../infrastructure/jobs/base-job.handler';
 import { CancelOrderUseCase } from '../../core/application/usecases/cancel-order/cancel-order.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
 import { ScheduleCheckoutProps } from '../../core/domain/schedulers/order.scheduler';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
 
 @Injectable()
 export class CancelOrderStep extends BaseJobHandler<

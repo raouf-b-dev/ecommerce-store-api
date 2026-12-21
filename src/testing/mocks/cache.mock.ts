@@ -1,4 +1,4 @@
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../shared/application/ports/cache.port';
 
 /**
  * In-memory mock for {@link CachePort}.

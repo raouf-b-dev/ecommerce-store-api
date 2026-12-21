@@ -3,8 +3,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { FindAllPermissionsUseCase } from './find-all-permissions.usecase';
 import { PermissionRepository } from '../../../../domain/repositories/permission.repository';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../../shared/kernel/exceptions/error.factory';
 import { Permission } from '../../../../domain/entities/permission';
 
 describe('FindAllPermissionsUseCase', () => {

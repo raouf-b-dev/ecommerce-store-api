@@ -1,6 +1,6 @@
-import { Currency } from '../../../shared-kernel/domain/value-objects/currency';
-import { Money } from '../../../shared-kernel/domain/value-objects/money';
-import { minorUnitsFromDecimal } from '../../../shared-kernel/domain/value-objects/money-decimal';
+import { Currency } from '../../../shared/kernel/value-objects/currency';
+import { Money } from '../../../shared/kernel/value-objects/money';
+import { minorUnitsFromDecimal } from '../../../shared/kernel/value-objects/money-decimal';
 
 /**
  * Parses a persisted database decimal (numeric column) into integer minor units.

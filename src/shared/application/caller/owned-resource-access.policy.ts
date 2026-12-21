@@ -1,7 +1,4 @@
-import {
-  CallerContext,
-  isSystemCaller,
-} from '../interfaces/caller-context.interface';
+import { CallerContext, isSystemCaller } from './caller-context';
 
 export interface OwnedResourcePermissions {
   viewAll: string;

@@ -1,11 +1,11 @@
 import { CreateCartUseCase } from './create-cart.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { Cart } from '../../../domain/entities/cart';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { AuthPayloadFactory } from 'src/testing/factories/auth-payload.factory';
 import { CartTestFactory, MockCartRepository } from 'src/modules/carts/testing';
 

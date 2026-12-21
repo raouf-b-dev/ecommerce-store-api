@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 /**
  * MVP shipping policy: free shipping until a shipping engine ships.

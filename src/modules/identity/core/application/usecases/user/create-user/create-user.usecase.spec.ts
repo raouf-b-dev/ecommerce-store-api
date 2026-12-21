@@ -3,9 +3,9 @@ import {
   UserTestFactory,
 } from 'src/modules/identity/testing';
 import { CreateUserUseCase } from './create-user.usecase';
-import { ErrorFactory } from '../../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../../../../shared/kernel/exceptions/error.factory';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
 
 describe('CreateUserUseCase', () => {
   let useCase: CreateUserUseCase;

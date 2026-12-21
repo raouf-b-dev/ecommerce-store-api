@@ -5,7 +5,7 @@ import { CategoryEntity } from 'src/modules/products/secondary-adapters/orm/cate
 import { InventoryEntity } from 'src/modules/inventory/secondary-adapters/orm/inventory.schema';
 import { RoleEntity } from 'src/modules/authorization/secondary-adapter/orm/role.schema';
 import { UserRoleAssignmentEntity } from 'src/modules/authorization/secondary-adapter/orm/user-role-assignment.schema';
-import { SystemRoleCode } from 'src/shared-kernel/domain/value-objects/system-roles';
+import { SystemRoleCode } from 'src/shared/kernel/value-objects/system-roles';
 
 export interface SeededData {
   customerUser: UserEntity;

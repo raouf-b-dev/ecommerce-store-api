@@ -1,5 +1,5 @@
 import { ProductQueryService } from '../../core/application/ports/product-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { ProductListItemDTO } from '../../core/application/queries/results/product-list-item.result';
 import { ProductDetailDTO } from '../../core/application/queries/results/product-detail.result';
 

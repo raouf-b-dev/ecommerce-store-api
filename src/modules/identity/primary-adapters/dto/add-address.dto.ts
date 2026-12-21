@@ -1,7 +1,7 @@
 // src/modules/users/presentation/dto/add-address.dto.ts
 import { IsString, IsOptional, IsBoolean, IsEnum } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AddressType } from '../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../shared/kernel/value-objects/address-type';
 
 export class AddAddressDto {
   @ApiProperty({

@@ -92,12 +92,12 @@ describe('Hexagonal Architecture & Cross-Module Boundaries', () => {
     await expect(rule).toPassAsync({ allowEmptyTests: true });
   });
 
-  it('Rule 8: Core must not depend on general infrastructure (with whitelist exception for JWT ports)', async () => {
+  it('Rule 8: Core must not depend on infrastructure', async () => {
     const rule = projectFiles('tsconfig.arch.json')
       .inPath(coreSourcePattern)
       .shouldNot()
       .dependOnFiles()
-      .inFolder('src/infrastructure/!(jwt)/**');
+      .inFolder('src/infrastructure/**');
 
     await expect(rule).toPassAsync({ allowEmptyTests: true });
   });

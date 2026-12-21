@@ -1,8 +1,8 @@
-import { Result } from 'src/shared-kernel/domain/result';
+import { Result } from 'src/shared/kernel/result';
 import { UserRoleAssignment } from '../../core/domain/entities/user-role-assignment';
 import { UserRoleAssignmentRepository } from '../../core/domain/repositories/user-role-assignment.repository';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 export class MockUserRoleAssignmentRepository implements UserRoleAssignmentRepository {
   save = jest.fn<

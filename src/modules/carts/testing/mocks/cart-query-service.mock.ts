@@ -1,5 +1,5 @@
 import { CartQueryService } from '../../core/application/ports/cart-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { CartPresentationDTO } from '../../core/application/queries/results/cart-presentation.result';
 
 export class MockCartQueryService implements CartQueryService {

@@ -2,9 +2,9 @@ import { Test } from '@nestjs/testing';
 import { ModuleCartGateway } from './module-cart.gateway';
 import { GetCartUseCase } from '../../../carts/core/application/usecases/get-cart/get-cart.usecase';
 import { ClearCartUseCase } from '../../../carts/core/application/usecases/clear-cart/clear-cart.usecase';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
 import { ResultAssertionHelper } from '../../../../testing';
 import { CartDtoTestFactory } from '../../../carts/testing';
 

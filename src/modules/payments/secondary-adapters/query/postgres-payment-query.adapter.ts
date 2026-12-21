@@ -9,11 +9,11 @@ import { PaymentEntity } from '../orm/payment.schema';
 import { UserEntity } from '../../../identity/secondary-adapters/orm/user.schema';
 import { RawPaymentListQueryRow } from '../dto/raw-payment-list-query-row.interface';
 import { PaymentQueryMapper } from '../mappers/query/payment-query.mapper';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { toErrorMessage } from '../../../../shared-kernel/helpers/lang/error.utils';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { toErrorMessage } from '../../../../shared/helpers/lang/error.utils';
 
 @Injectable()
 export class PostgresPaymentQueryAdapter implements PaymentQueryService {

@@ -1,7 +1,7 @@
 import { OrderQueryService } from '../../core/application/ports/order-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
 import { OrderListItemDTO } from '../../core/application/queries/results/order-list-item.result';
 import { OrderDetailDTO } from '../../core/application/queries/results/order-detail.result';
 

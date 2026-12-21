@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { isFailure, Result } from 'src/shared-kernel/domain/result';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { isFailure, Result } from 'src/shared/kernel/result';
 import {
   AuthorizationGateway,
   RoleRecord,

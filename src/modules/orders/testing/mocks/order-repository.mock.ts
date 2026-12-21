@@ -1,11 +1,11 @@
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
 // src/modules/orders/testing/mocks/order-repository.mock.ts
 import {
   ListOrdersQuery,
   OrderRepository,
 } from '../../core/domain/repositories/order-repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { Order } from '../../core/domain/entities/order';
 import { OrderStatus } from '../../core/domain/value-objects/order-status';
 import { IOrder } from '../../core/domain/interfaces/order.interface';

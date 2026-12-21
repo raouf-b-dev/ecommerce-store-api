@@ -2,8 +2,8 @@ import {
   ReservationInput,
   ReservationRepository,
 } from '../../core/domain/repositories/reservation.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { Reservation } from '../../core/domain/entities/reservation';
 
 export class MockReservationRepository implements ReservationRepository {

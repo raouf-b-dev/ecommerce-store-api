@@ -1,12 +1,12 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable } from '@nestjs/common';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { UseCase } from 'src/shared-kernel/domain/interfaces/base.usecase';
-import { Result } from 'src/shared-kernel/domain/result';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { UseCase } from 'src/shared/application/usecases/base.usecase';
+import { Result } from 'src/shared/kernel/result';
 import { UserRoleAssignmentRepository } from '../../../domain/repositories/user-role-assignment.repository';
 import { UserRoleAssignment } from '../../../domain/entities/user-role-assignment';
 import { RoleRepository } from '../../../domain/repositories/role.repository';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 export interface AssignRoleCommand {
   userId: number;

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { IdempotencyInterceptor } from './idempotency.interceptor';
-import { IdempotencyStore } from '../../shared-kernel/domain/stores/idempotency.store';
+import { IdempotencyStore } from '../../shared/application/ports/idempotency.store';
 import {
   CallHandler,
   ConflictException,
@@ -15,7 +15,7 @@ import {
   IdempotencyTestFactory,
   MockIdempotencyStore,
 } from '../../testing';
-import { ErrorCode } from '../../shared-kernel/domain/exceptions/error-code';
+import { ErrorCode } from '../../shared/kernel/exceptions/error-code';
 
 describe('IdempotencyInterceptor', () => {
   let interceptor: IdempotencyInterceptor;

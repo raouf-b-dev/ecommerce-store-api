@@ -3,7 +3,7 @@ import { IOrder } from '../../core/domain/interfaces/order.interface';
 import { OrderStatus } from '../../core/domain/value-objects/order-status';
 import { Order, OrderProps } from '../../core/domain/entities/order';
 import { ShippingAddressProps } from '../../core/domain/value-objects/shipping-address';
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
 
 export class OrderTestFactory {
   static createMockOrder(overrides?: Partial<IOrder>): IOrder {

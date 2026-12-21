@@ -1,8 +1,3 @@
-import {
-  CallerContext,
-  isSystemCaller,
-} from '../interfaces/caller-context.interface';
-
 /** Permission that unlocks other customers' personal data (name, email, phone, addresses). */
 export const CUSTOMER_PII_PERMISSION = 'view_customer_pii';
 
@@ -13,6 +8,17 @@ export const CUSTOMER_CONTACT_FILTERS = [
   'firstName',
   'lastName',
 ] as const;
+
+/**
+ * The facts about a caller that decide whether it sees customer data. A
+ * `CallerContext` from the application layer satisfies it, so the kernel
+ * does not import that layer.
+ */
+export interface CustomerDataViewer {
+  readonly kind: 'user' | 'system';
+  readonly userId: number;
+  readonly permissions: ReadonlySet<string>;
+}
 
 /** Customer contact fields embedded in a read model (order, payment). */
 export interface CustomerContactFields {
@@ -34,15 +40,15 @@ export interface CustomerContactFields {
  * a role name.
  */
 export class CustomerPiiPolicy {
-  static canViewAll(callerContext: CallerContext): boolean {
+  static canViewAll(callerContext: CustomerDataViewer): boolean {
     return (
-      isSystemCaller(callerContext) ||
+      callerContext.kind === 'system' ||
       callerContext.permissions.has(CUSTOMER_PII_PERMISSION)
     );
   }
 
   static canView(
-    callerContext: CallerContext,
+    callerContext: CustomerDataViewer,
     customerUserId: number | null,
   ): boolean {
     if (CustomerPiiPolicy.canViewAll(callerContext)) {
@@ -61,7 +67,7 @@ export class CustomerPiiPolicy {
    * unless the query is already scoped to the caller's own records.
    */
   static canFilterByContact(
-    callerContext: CallerContext,
+    callerContext: CustomerDataViewer,
     query: Partial<Record<(typeof CUSTOMER_CONTACT_FILTERS)[number], unknown>>,
     scopedUserId: number | undefined,
   ): boolean {
@@ -92,7 +98,7 @@ export class CustomerPiiPolicy {
    */
   static present<T extends CustomerContactFields>(
     record: T,
-    callerContext: CallerContext,
+    callerContext: CustomerDataViewer,
   ): T {
     if (CustomerPiiPolicy.canView(callerContext, record.userId)) {
       return record;

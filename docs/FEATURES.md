@@ -53,7 +53,7 @@ All ten domain modules (Analytics, Authentication, Authorization, Carts, Identit
 
 `Result<T, E>` replaces exception-driven control flow in domain and application layers. Use cases return success or typed failure. A global `ResultInterceptor` maps results to HTTP responses.
 
-**Location**: `src/shared-kernel/domain/`
+**Location**: `src/shared/kernel/`
 
 ### CQRS Read Path
 

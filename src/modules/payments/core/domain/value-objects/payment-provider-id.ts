@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 
 const PROVIDER_ID_PATTERN = '^[a-z0-9]+(?:-[a-z0-9]+)*$';
 const PROVIDER_ID_REGEX = new RegExp(PROVIDER_ID_PATTERN);

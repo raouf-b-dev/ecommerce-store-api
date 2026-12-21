@@ -4,8 +4,8 @@ import {
 } from '../../../core/application/queries/results/cart-presentation.result';
 import { applyCartShipping } from '../../../core/domain/policies/cart-shipping.policy';
 import { RawCartQueryRow } from '../../dto/raw-cart-query-row.interface';
-import { Currency } from '../../../../../shared-kernel/domain/value-objects/currency';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Currency } from '../../../../../shared/kernel/value-objects/currency';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 export class CartQueryMapper {
   static toPresentationDto(

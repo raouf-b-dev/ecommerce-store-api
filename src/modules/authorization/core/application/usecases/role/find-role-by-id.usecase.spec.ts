@@ -6,10 +6,10 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { FindRoleByIdUseCase } from './find-role-by-id.usecase';
 import { RoleRepository } from '../../../domain/repositories/role.repository';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 describe('FindRoleByIdUseCase', () => {
   let useCase: FindRoleByIdUseCase;

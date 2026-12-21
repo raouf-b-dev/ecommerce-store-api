@@ -4,12 +4,12 @@ import {
 } from 'src/modules/products/testing';
 import { GetCategoryUseCase } from './get-category.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../../shared-kernel/domain/exceptions/query.error';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../../shared/kernel/exceptions/query.error';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { VIEW_ALL_PRODUCTS_PERMISSION } from '../../../domain/policies/catalog-visibility.policy';
 
 describe('GetCategoryUseCase', () => {

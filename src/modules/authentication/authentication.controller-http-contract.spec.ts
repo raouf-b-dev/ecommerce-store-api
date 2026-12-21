@@ -16,7 +16,7 @@ import { JwksPort } from 'src/infrastructure/jwt/ports/jwks.port';
 import { GlobalExceptionFilter } from 'src/filters/global-exception.filter';
 import { ResultInterceptor } from 'src/interceptors/result.interceptor';
 import { SanitizeInterceptor } from 'src/interceptors/sanitize.interceptor';
-import { Result } from 'src/shared-kernel/domain/result';
+import { Result } from 'src/shared/kernel/result';
 import { MockEnvConfigService } from 'src/testing/mocks/env-config.service.mock';
 import { MockJwksService } from 'src/testing/mocks/jwks.service.mock';
 

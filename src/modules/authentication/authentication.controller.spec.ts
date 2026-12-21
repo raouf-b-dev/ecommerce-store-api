@@ -9,7 +9,7 @@ import { LogoutUseCase } from './core/application/usecases/logout/logout.usecase
 import { LogoutAllUseCase } from './core/application/usecases/logout-all/logout-all.usecase';
 import { ChangePasswordUseCase } from './core/application/usecases/change-password/change-password.usecase';
 import { UserTestFactory } from 'src/modules/identity/testing';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { JwksPort } from '../../infrastructure/jwt/ports/jwks.port';
 import { MockJwksService, ResultAssertionHelper } from 'src/testing';
 import { EnvConfigService } from '../../config/env-config.service';

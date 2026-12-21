@@ -3,14 +3,14 @@ import {
   UserDtoTestFactory,
 } from 'src/modules/identity/testing';
 import { GetUserUseCase } from './get-user.usecase';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../../../../testing';
 import {
   createUserCallerContext,
   SYSTEM_CALLER_CONTEXT,
-} from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../../shared/application/caller/caller-context';
 
 describe('GetUserUseCase', () => {
   let useCase: GetUserUseCase;

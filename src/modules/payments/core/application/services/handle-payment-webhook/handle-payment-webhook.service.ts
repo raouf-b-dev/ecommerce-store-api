@@ -1,12 +1,9 @@
 // src/modules/payments/core/application/services/handle-payment-webhook/handle-payment-webhook.service.ts
 import { Injectable, Logger } from '@nestjs/common';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
 import { Payment } from '../../../domain/entities/payment';

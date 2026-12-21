@@ -1,5 +1,5 @@
 import { InventoryQueryService } from '../../core/application/ports/inventory-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { InventoryListItemDTO } from '../../core/application/queries/results/inventory-list-item.result';
 
 export class MockInventoryQueryService implements InventoryQueryService {

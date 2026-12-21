@@ -1,17 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { QueryError } from '../../../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { QueryError } from '../../../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   CART_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../shared/application/caller/owned-resource-access.policy';
 import { CartQueryService } from '../../ports/cart-query.service';
 import { CartPresentationDTO } from '../../queries/results/cart-presentation.result';
 import { CART_NOT_FOUND_OPTIONS } from '../../services/cart-not-found';

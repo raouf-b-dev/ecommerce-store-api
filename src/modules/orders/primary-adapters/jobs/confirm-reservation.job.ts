@@ -2,11 +2,11 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Job } from 'bullmq';
 import { BaseJobHandler } from '../../../../infrastructure/jobs/base-job.handler';
 import { ConfirmCheckoutReservationUseCase } from '../../core/application/usecases/confirm-checkout-reservation/confirm-checkout-reservation.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { isRecord } from '../../../../shared-kernel/helpers/lang/is-record';
+import { isRecord } from '../../../../shared/helpers/lang/is-record';
 import { PostPaymentJobData } from './post-payment-job.data';
 
 export interface ConfirmReservationResult {

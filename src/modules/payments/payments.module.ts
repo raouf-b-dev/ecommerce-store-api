@@ -9,7 +9,7 @@ import {
   CACHED_PAYMENT_REPOSITORY,
 } from './payment.token';
 import { PostgresPaymentRepository } from './secondary-adapters/repositories/postgres-payment-repository/postgres.payment-repository';
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../shared/application/ports/cache.port';
 import { CachedPaymentRepository } from './secondary-adapters/repositories/cached-payment-repository/cached.payment-repository';
 import { PaymentRepository } from './core/domain/repositories/payment.repository';
 import { CreatePaymentUseCase } from './core/application/usecases/create-payment/create-payment.usecase';

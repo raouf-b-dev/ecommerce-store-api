@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 
 import { SessionToken } from '../../../core/domain/entities/session-token';
 import { PostgresSessionTokenRepository } from './postgres-session-token.repository';
@@ -6,7 +6,7 @@ import { SessionTokenEntity } from '../../orm/session-token.schema';
 import { IntegrationTestHelper } from 'test/integration/harness/integration-test.helper';
 import { SeededData } from 'test/integration/harness/seed-reference-data';
 import { ResultAssertionHelper } from 'src/testing';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
 
 describe('PostgresSessionTokenRepository (Integration - Real DB)', () => {
   let repository: PostgresSessionTokenRepository;

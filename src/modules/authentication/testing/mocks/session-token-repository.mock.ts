@@ -1,6 +1,6 @@
 import { SessionTokenRepository } from '../../core/domain/repositories/session-token.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { SessionToken } from '../../core/domain/entities/session-token';
 
 export class MockSessionTokenRepository implements SessionTokenRepository {

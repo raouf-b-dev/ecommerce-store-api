@@ -1,10 +1,10 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { ICartItem } from '../interfaces/cart-item.interface';
 import { ICart } from '../interfaces/cart.interface';
 import { CartItem, CartItemProps } from './cart-item';
-import { Currency } from '../../../../../shared-kernel/domain/value-objects/currency';
+import { Currency } from '../../../../../shared/kernel/value-objects/currency';
 
 export interface CartProps {
   id: number | null;

@@ -1,7 +1,7 @@
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { Result } from 'src/shared/kernel/result';
 import { AuthorizationGateway } from '../../core/application/ports/authorization.gateway';
 
 export class AuthorizationGatewayMock implements AuthorizationGateway {

@@ -3,10 +3,10 @@ import { Cart } from '../../domain/entities/cart';
 import {
   createUserCallerContext,
   SYSTEM_CALLER_CONTEXT,
-} from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../shared/application/caller/caller-context';
 import { AuthPayloadFactory } from 'src/testing/factories/auth-payload.factory';
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../../testing';
 
 describe('CartOwnershipValidator', () => {

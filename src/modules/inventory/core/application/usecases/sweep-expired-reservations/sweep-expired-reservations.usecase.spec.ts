@@ -7,9 +7,9 @@ import {
   ReservationTestFactory,
 } from '../../../../testing';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
 import { ReservationStatus } from '../../../domain/value-objects/reservation-status';
 
 describe('SweepExpiredReservationsUseCase', () => {

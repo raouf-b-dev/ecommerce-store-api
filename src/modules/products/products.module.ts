@@ -13,7 +13,7 @@ import { CategoryRepository } from './core/domain/repositories/category-reposito
 import { SupportedCurrenciesPort } from './core/application/ports/supported-currencies.port';
 import { EnvSupportedCurrenciesAdapter } from './secondary-adapters/config/env-supported-currencies.adapter';
 import { CachedProductRepository } from './secondary-adapters/repositories/cached-product-repository/cached.product-repository';
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../shared/application/ports/cache.port';
 import { PostgresProductRepository } from './secondary-adapters/repositories/postgres-product-repository/postgres.product-repository';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RedisModule } from '../../infrastructure/redis/redis.module';

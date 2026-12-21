@@ -1,18 +1,18 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
 import {
   MockCartQueryService,
   CartDtoTestFactory,
 } from 'src/modules/carts/testing';
 import { GetCartUseCase } from './get-cart.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { QueryError } from '../../../../../../shared-kernel/domain/exceptions/query.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { QueryError } from '../../../../../../shared/kernel/exceptions/query.error';
+import { Result } from '../../../../../../shared/kernel/result';
 import {
   CallerContext,
   createUserCallerContext,
-} from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../shared/application/caller/caller-context';
 
 describe('GetCartUseCase', () => {
   let usecase: GetCartUseCase;

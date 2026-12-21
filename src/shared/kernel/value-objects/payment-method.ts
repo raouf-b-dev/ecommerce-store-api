@@ -1,5 +1,5 @@
-// shared-kernel/domain/value-objects/payment-method.ts
-// Both the enum and the value object class live in shared-kernel because
+// shared/kernel/value-objects/payment-method.ts
+// Both the enum and the value object class live in the shared kernel because
 // both Orders and Payments contexts depend on them.
 
 import { DomainError } from '../exceptions/domain.error';

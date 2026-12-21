@@ -3,9 +3,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PermissionRepository } from '../../../core/domain/repositories/permission.repository';
 import { PermissionEntity } from '../../orm/permission.schema';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { PermissionMapper } from '../../persistence/mappers/permission.mapper';
 import { Permission } from '../../../core/domain/entities/permission';
 

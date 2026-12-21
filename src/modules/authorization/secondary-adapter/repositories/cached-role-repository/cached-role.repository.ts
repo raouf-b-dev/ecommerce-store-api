@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { RoleRepository } from '../../../core/domain/repositories/role.repository';
 import { Role } from '../../../core/domain/entities/role';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 import {
   AUTHORIZATION_REDIS,
   rolePermissionsCacheKey,

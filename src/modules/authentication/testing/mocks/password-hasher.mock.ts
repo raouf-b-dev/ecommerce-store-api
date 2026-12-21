@@ -1,4 +1,4 @@
-import { PasswordHasher } from '../../../../shared-kernel/domain/interfaces/password-hasher.interface';
+import { PasswordHasher } from '../../../../shared/application/ports/password-hasher.port';
 
 export class MockPasswordHasher implements PasswordHasher {
   hash = jest.fn<Promise<string>, [string]>();

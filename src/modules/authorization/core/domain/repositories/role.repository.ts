@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { Role } from '../entities/role';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 
 export abstract class RoleRepository {
   abstract findById(id: number): Promise<Result<Role, RepositoryError>>;

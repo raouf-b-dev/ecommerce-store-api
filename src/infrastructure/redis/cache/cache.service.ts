@@ -3,7 +3,7 @@ import { FtSearchOptions, RedisJSON } from 'redis';
 import {
   CachePort,
   CacheSearchOptions,
-} from '../../../shared-kernel/domain/interfaces/cache.port';
+} from '../../../shared/application/ports/cache.port';
 import { MetricsService } from '../../metrics/metrics.service';
 import { RedisService } from '../redis.service';
 import { toRedisJson } from './cache-json';

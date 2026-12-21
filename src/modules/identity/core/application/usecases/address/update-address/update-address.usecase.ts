@@ -1,18 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
 import { userNotFoundError } from '../../../services/user-not-found';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import {
   USER_MUTATION_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../../shared/application/caller/owned-resource-access.policy';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
 import { UpdateAddressCommand } from '../../../commands/update-address.command';
 

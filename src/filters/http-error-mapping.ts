@@ -1,5 +1,5 @@
 import { HttpStatus } from '@nestjs/common';
-import { ErrorKind } from '../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../shared/kernel/exceptions/error-kind';
 
 /** Maps a domain ErrorKind to the HTTP status clients already receive. */
 export function httpStatusFromErrorKind(kind: ErrorKind): number {

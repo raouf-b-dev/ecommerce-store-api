@@ -1,5 +1,5 @@
 import { PaymentQueryService } from '../../core/application/ports/payment-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { PaymentListItemDTO } from '../../core/application/queries/results/payment-list-item.result';
 import { PaymentDetailDTO } from '../../core/application/queries/results/payment-detail.result';
 

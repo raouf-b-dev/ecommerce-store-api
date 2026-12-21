@@ -1,5 +1,5 @@
 import { GetAnalyticsOverviewUseCase } from './get-analytics-overview.usecase';
-import { isFailure } from '../../../../../../shared-kernel/domain/result';
+import { isFailure } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { MockAnalyticsQueryService } from 'src/modules/analytics/testing';
 import type { AnalyticsOverviewResult } from '../../queries/results/analytics-overview.result';

@@ -4,7 +4,7 @@ import {
 } from 'src/modules/products/testing';
 import { ListProductsUseCase } from './list-products.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { VIEW_ALL_PRODUCTS_PERMISSION } from '../../../domain/policies/catalog-visibility.policy';
 
 describe('ListProductsUseCase', () => {

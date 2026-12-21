@@ -4,13 +4,13 @@ import {
 } from 'src/modules/payments/testing';
 import { GetPaymentUseCase } from './get-payment.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import {
   CallerContext,
   createUserCallerContext,
-} from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../shared/application/caller/caller-context';
 
 describe('GetPaymentUseCase', () => {
   let useCase: GetPaymentUseCase;

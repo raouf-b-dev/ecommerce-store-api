@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { ArgumentsHost, ExecutionContext } from '@nestjs/common';
 import { HttpArgumentsHost } from '@nestjs/common/interfaces';
-import { IRolePermissions } from '../../shared-kernel/domain/interfaces/role-permissions.interface';
-import { CurrentUserPayload } from '../../shared-kernel/domain/interfaces/current-user.interface';
+import { IRolePermissions } from '../../shared/application/caller/role-permissions';
+import { CurrentUserPayload } from '../../shared/application/caller/current-user';
 
 export interface RequestWithUser extends Request {
   user?: CurrentUserPayload;

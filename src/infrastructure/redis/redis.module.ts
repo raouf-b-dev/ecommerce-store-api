@@ -1,5 +1,5 @@
 import { Logger, Module } from '@nestjs/common';
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../shared/application/ports/cache.port';
 import { CacheService } from './cache/cache.service';
 import { RedisCacheRecoveryService } from './redis-cache-recovery.service';
 import { RedisService } from './redis.service';

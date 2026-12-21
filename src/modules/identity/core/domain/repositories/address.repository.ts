@@ -1,6 +1,6 @@
 import { Address } from '../entities/address';
-import { Result } from 'src/shared-kernel/domain/result';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
+import { Result } from 'src/shared/kernel/result';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
 
 export abstract class AddressRepository {
   abstract findById(

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { ErrorCode } from '../../shared-kernel/domain/exceptions/error-code';
+import { ErrorCode } from '../../shared/kernel/exceptions/error-code';
 
 /**
  * Wire shape produced by GlobalExceptionFilter for failed HTTP responses.

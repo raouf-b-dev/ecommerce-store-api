@@ -18,8 +18,8 @@ import {
 import { ErrorResponseDto } from '../../filters/dto/error-response.dto';
 import { RequirePermissions } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
 import { CallerCtx } from '../identity/primary-adapters/decorators/caller-context.decorator';
-import { CallerContext } from '../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Result, isFailure } from '../../shared-kernel/domain/result';
+import { CallerContext } from '../../shared/application/caller/caller-context';
+import { Result, isFailure } from '../../shared/kernel/result';
 import { CheckoutDto } from './primary-adapters/dto/checkout.dto';
 import { CheckoutResponseDto } from './primary-adapters/dto/checkout-response.dto';
 import {

@@ -1,7 +1,7 @@
 import { RefundTestFactory } from 'src/modules/payments/testing';
 import { Refund } from './refund';
 import { RefundStatusType } from '../value-objects/refund-status';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 
 describe('Refund', () => {
   describe('construction', () => {

@@ -3,7 +3,7 @@ import { RoleRepository } from '../../domain/repositories/role.repository';
 import { SYSTEM_ROLES } from '../../domain/reference-data/system-roles';
 import { Role } from '../../domain/entities/role';
 import { RolePermissionsVO } from '../../domain/value-objects/role-permissions';
-import { ApplicationLifecyclePort } from '../../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../../shared/application/ports/application-lifecycle.port';
 import { PermissionSystemDataInitializer } from './permission-system-data.initializer';
 
 @Injectable()

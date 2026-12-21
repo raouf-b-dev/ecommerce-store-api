@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { UserTestFactory } from 'src/modules/identity/testing';
 
 import { Test, TestingModule } from '@nestjs/testing';
@@ -8,7 +8,7 @@ import { PostgresUserRepository } from './postgres-user.repository';
 import { UserEntity } from '../../orm/user.schema';
 import { User } from '../../../core/domain/entities/user';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { UserMapper } from '../../persistence/mappers/user.mapper';
 import {
   createMockDataSource,

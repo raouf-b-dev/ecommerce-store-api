@@ -1,5 +1,5 @@
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../shared/kernel/result';
 
 export interface DemoSeedAuthUserReport {
   email: string;

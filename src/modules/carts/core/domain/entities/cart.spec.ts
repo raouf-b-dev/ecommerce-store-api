@@ -1,5 +1,5 @@
 import { CartTestFactory } from 'src/modules/carts/testing';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 
 describe('Cart', () => {
