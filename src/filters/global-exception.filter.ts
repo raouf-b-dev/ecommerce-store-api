@@ -14,7 +14,7 @@ import { OptimisticLockVersionMismatchError } from 'typeorm';
 import { AppError } from '../shared/kernel/exceptions/app.error';
 import { ErrorCode } from '../shared/kernel/exceptions/error-code';
 import { logSafePath } from '../infrastructure/logging/log-safe-path';
-import { toErrorMessage } from '../shared-kernel/helpers/lang/error.utils';
+import { toErrorMessage } from '../shared/helpers/lang/error.utils';
 import { httpStatusFromErrorKind } from './http-error-mapping';
 import {
   UNEXPECTED_ERROR_REPORTER,

@@ -4,7 +4,7 @@ import type {
   UnexpectedErrorContext,
   UnexpectedErrorReporter,
 } from '../../filters/unexpected-error-reporter';
-import { getAppVersion } from '../../shared-kernel/helpers/lang/app-version';
+import { getAppVersion } from '../../shared/helpers/lang/app-version';
 
 /**
  * Error tracking with Sentry, off unless `SENTRY_DSN` is set.
@@ -78,6 +78,8 @@ export function initErrorTracking(
       Sentry.onUncaughtExceptionIntegration(),
       Sentry.onUnhandledRejectionIntegration(),
     ],
+    // Dropped-event counts are not errors; keep the SDK from sending them.
+    sendClientReports: false,
     beforeSend: stripRequestData,
   });
   return true;
