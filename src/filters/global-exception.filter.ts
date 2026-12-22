@@ -9,8 +9,8 @@ import {
 } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { OptimisticLockVersionMismatchError } from 'typeorm';
-import { AppError } from '../shared-kernel/domain/exceptions/app.error';
-import { ErrorCode } from '../shared-kernel/domain/exceptions/error-code';
+import { AppError } from '../shared/kernel/exceptions/app.error';
+import { ErrorCode } from '../shared/kernel/exceptions/error-code';
 import { logSafePath } from '../infrastructure/logging/log-safe-path';
 import { httpStatusFromErrorKind } from './http-error-mapping';
 

@@ -5,10 +5,10 @@ import {
 import { UpdateUserUseCase } from './update-user.usecase';
 import { UpdateUserCommand } from '../../../commands/update-user.command';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 
 describe('UpdateUserUseCase', () => {
   let useCase: UpdateUserUseCase;

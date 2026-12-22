@@ -1,13 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { AppError } from 'src/shared-kernel/domain/exceptions/app.error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { AppError } from 'src/shared/kernel/exceptions/app.error';
+import { Result } from 'src/shared/kernel/result';
 import { BaseJobHandler } from 'src/infrastructure/jobs/base-job.handler';
 import { DeliverNotificationService } from '../../core/application/services/deliver-notification.service';
 import { INotification } from '../../core/domain/interfaces/notification.interface';
 import { Notification } from '../../core/domain/entities/notification';
 import { Job } from 'bullmq';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
-import { toErrorMessage } from '../../../../shared-kernel/helpers/lang/error.utils';
+import { toErrorMessage } from '../../../../shared/helpers/lang/error.utils';
 
 @Injectable()
 export class DeliverNotificationProcess extends BaseJobHandler<

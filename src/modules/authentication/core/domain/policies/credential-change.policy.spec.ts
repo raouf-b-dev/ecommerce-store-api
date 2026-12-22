@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import {
   CHANGE_OWN_CREDENTIALS_PERMISSION,

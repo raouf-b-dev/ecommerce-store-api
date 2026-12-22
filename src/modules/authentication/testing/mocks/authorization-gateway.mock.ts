@@ -1,10 +1,10 @@
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { Result } from 'src/shared-kernel/domain/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { Result } from 'src/shared/kernel/result';
 import {
   AuthorizationGateway,
   RoleRecord,
 } from '../../core/application/ports/authorization.gateway';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
 
 export class AuthorizationGatewayMock implements AuthorizationGateway {
   assignRole = jest.fn<

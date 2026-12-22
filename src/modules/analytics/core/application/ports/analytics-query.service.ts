@@ -1,5 +1,5 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../../shared-kernel/domain/exceptions/query.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { QueryError } from '../../../../../shared/kernel/exceptions/query.error';
 import type { AnalyticsOverviewQuery } from '../queries/analytics-overview.query';
 import type { PaymentsTimeSeriesQuery } from '../queries/payments-time-series.query';
 import type { TopProductsQuery } from '../queries/top-products.query';

@@ -1,4 +1,4 @@
-import { AddressType } from '../../../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../../../shared/kernel/value-objects/address-type';
 import { UserListItemDTO } from './user-list-item.result';
 
 export interface UserAddressDTO {

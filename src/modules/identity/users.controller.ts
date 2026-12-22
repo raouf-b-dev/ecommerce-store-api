@@ -23,7 +23,7 @@ import { ActivateUserUseCase } from './core/application/usecases/user/activate-u
 import { DeactivateUserUseCase } from './core/application/usecases/user/deactivate-user/deactivate-user.usecase';
 import { AssignUserRoleUseCase } from './core/application/usecases/user/assign-user-role/assign-user-role.usecase';
 import { RequirePermissions } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
-import { CallerContext } from 'src/shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from 'src/shared/application/caller/caller-context';
 import { GetUserUseCase } from './core/application/usecases/user/get-user/get-user.usecase';
 import { ListUsersUseCase } from './core/application/usecases/user/list-users/list-users.usecase';
 import { UpdateUserUseCase } from './core/application/usecases/user/update-user/update-user.usecase';

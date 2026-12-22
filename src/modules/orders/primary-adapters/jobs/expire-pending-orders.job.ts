@@ -1,11 +1,11 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Job } from 'bullmq';
 import { BaseJobHandler } from '../../../../infrastructure/jobs/base-job.handler';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
+import { Result } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 import { ExpirePendingOrdersUseCase } from '../../core/application/usecases/expire-pending-orders/expire-pending-orders.usecase';
-import { ORDER_PAYMENT_EXPIRATION_MINUTES } from '../../../../shared-kernel/domain/constants/reservation.constants';
+import { ORDER_PAYMENT_EXPIRATION_MINUTES } from '../../../../shared/kernel/constants/reservation.constants';
 
 @Injectable()
 export class ExpirePendingOrdersJob extends BaseJobHandler<

@@ -11,8 +11,8 @@ import {
 } from 'src/testing';
 import { Inventory } from '../../../core/domain/entities/inventory';
 import { InventoryCacheMapper } from '../../persistence/mappers/inventory.mapper';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import {
   INVENTORY_REDIS,
   inventoryIdCacheKey,

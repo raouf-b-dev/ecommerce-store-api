@@ -1,13 +1,13 @@
 import { DeleteAddressUseCase } from './delete-address.usecase';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import {
   createUserCallerContext,
   SYSTEM_CALLER_CONTEXT,
-} from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../../shared/application/caller/caller-context';
 import { MockUserRepository } from 'src/modules/identity/testing/mocks/user-repository.mock';
 import { UserTestFactory } from 'src/modules/identity/testing/factories/user.factory';
 

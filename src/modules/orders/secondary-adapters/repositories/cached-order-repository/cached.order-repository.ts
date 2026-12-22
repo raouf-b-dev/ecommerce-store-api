@@ -4,10 +4,10 @@ import {
   ListOrdersQuery,
   OrderRepository,
 } from '../../../core/domain/repositories/order-repository';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { ORDER_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import {
   OrderCacheMapper,

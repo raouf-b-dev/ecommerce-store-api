@@ -1,7 +1,7 @@
 import { Logger, Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RedisModule } from 'src/infrastructure/redis/redis.module';
-import { CachePort } from '../../shared-kernel/domain/interfaces/cache.port';
+import { CachePort } from '../../shared/application/ports/cache.port';
 import { PermissionSystemDataInitializer } from './core/application/lifecycle/permission-system-data.initializer';
 import { RoleSystemDataInitializer } from './core/application/lifecycle/role-system-data.initializer';
 import { ResolveRolePermissionsService } from './core/application/services/resolve-role-permissions.service';

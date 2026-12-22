@@ -2,7 +2,7 @@ import { Injectable, OnApplicationBootstrap, Logger } from '@nestjs/common';
 import { PermissionRepository } from '../../domain/repositories/permission.repository';
 import { SYSTEM_PERMISSIONS } from '../../domain/reference-data/permission-definitions';
 import { Permission } from '../../domain/entities/permission';
-import { ApplicationLifecyclePort } from '../../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../../shared/application/ports/application-lifecycle.port';
 
 @Injectable()
 export class PermissionSystemDataInitializer implements OnApplicationBootstrap {

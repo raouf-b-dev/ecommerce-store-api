@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { Socket } from 'socket.io';
-import { JwtVerifierPort } from '../../../shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from '../../../shared/application/ports/jwt-verifier.port';
 import { MockJwtVerifierService } from '../../jwt/testing/jwt-verifier.mock';
 import { WsAuthService } from './ws-auth.service';
 

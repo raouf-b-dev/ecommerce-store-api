@@ -3,7 +3,7 @@ import { LinkDemoOrderPaymentsUseCase } from './link-demo-order-payments.usecase
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { Order } from '../../domain/entities/order';
 import { DEMO_SEED_ORDERS } from './demo-orders';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 
 describe('LinkDemoOrderPaymentsUseCase', () => {
   let useCase: LinkDemoOrderPaymentsUseCase;

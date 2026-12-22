@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SeedDemoCategoriesUseCase } from './seed-demo-categories.usecase';
 import { CategoryRepository } from '../../domain/repositories/category-repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { Category } from '../../domain/entities/category';
 import { DEMO_SEED_CATEGORIES } from './demo-categories';
 import { MockCategoryRepository } from '../../../testing/mocks/category-repository.mock';

@@ -2,7 +2,7 @@ import { SYSTEM_PERMISSIONS } from './permission-definitions';
 import {
   SystemRoleCode,
   DEFAULT_ROLE_CODE,
-} from 'src/shared-kernel/domain/value-objects/system-roles';
+} from 'src/shared/kernel/value-objects/system-roles';
 
 export { SystemRoleCode, DEFAULT_ROLE_CODE };
 

@@ -1,4 +1,4 @@
-import { AddressType } from 'src/shared-kernel/domain/value-objects/address-type';
+import { AddressType } from 'src/shared/kernel/value-objects/address-type';
 import { UserDtoTestFactory } from 'src/modules/identity/testing';
 import { AddressEntity } from '../../orm/address.schema';
 import { UserQueryMapper } from './user-query.mapper';

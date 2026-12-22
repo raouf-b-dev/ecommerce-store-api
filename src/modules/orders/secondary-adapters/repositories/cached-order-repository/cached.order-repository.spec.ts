@@ -9,9 +9,9 @@ import {
   ListOrdersQuery,
   OrderRepository,
 } from '../../../core/domain/repositories/order-repository';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ORDER_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { OrderStatus } from '../../../core/domain/value-objects/order-status';
 import { CachedOrderRepository } from './cached.order-repository';

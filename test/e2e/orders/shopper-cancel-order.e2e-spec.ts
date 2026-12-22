@@ -8,7 +8,7 @@ import { HttpStatus, INestApplication } from '@nestjs/common';
 import { TestingModule } from '@nestjs/testing';
 import { OrderStatus } from 'src/modules/orders/core/domain/value-objects/order-status.enum';
 import { PaymentStatusType } from 'src/modules/payments/core/domain/value-objects/payment-status';
-import { ErrorCode } from 'src/shared-kernel/domain/exceptions/error-code';
+import { ErrorCode } from 'src/shared/kernel/exceptions/error-code';
 import {
   AuthSession,
   AuthTestHelper,

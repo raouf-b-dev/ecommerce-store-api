@@ -6,9 +6,9 @@ import { CartPresentationDTO } from '../../core/application/queries/results/cart
 import { CartEntity } from '../orm/cart.schema';
 import { RawCartQueryRow } from '../dto/raw-cart-query-row.interface';
 import { CartQueryMapper } from '../mappers/query/cart-query.mapper';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class PostgresCartQueryAdapter implements CartQueryService {

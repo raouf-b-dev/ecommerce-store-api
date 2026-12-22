@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ReservationRepository } from '../../../domain/repositories/reservation.repository';
 
 @Injectable()

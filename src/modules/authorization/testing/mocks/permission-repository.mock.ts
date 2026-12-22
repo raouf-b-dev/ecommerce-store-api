@@ -1,7 +1,7 @@
 import { PermissionRepository } from '../../core/domain/repositories/permission.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { Permission } from '../../core/domain/entities/permission';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 
 export class MockPermissionRepository implements PermissionRepository {
   findByCode = jest.fn<

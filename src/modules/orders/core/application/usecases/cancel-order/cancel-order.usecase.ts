@@ -1,18 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { OrderStatus } from '../../../domain/value-objects/order-status';
 import { OrderScheduler } from '../../../domain/schedulers/order.scheduler';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 import { CancelOrderCommand } from '../../commands/cancel-order.command';
 import { CancelOrderAccessPolicy } from '../../services/cancel-order-access.policy';
 import { orderNotFoundError } from '../../services/order-not-found';
 import { ScheduleOrderRefundService } from '../../services/schedule-order-refund.service';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 import { OrderMutationMapper } from '../../mappers/order-mutation.mapper';
 import { OrderMutationResult } from '../../queries/results/order-mutation.result';
 

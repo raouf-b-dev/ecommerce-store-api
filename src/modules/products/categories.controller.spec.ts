@@ -9,7 +9,7 @@ import { ActivateCategoryUseCase } from './core/application/usecases/categories/
 import { DeactivateCategoryUseCase } from './core/application/usecases/categories/deactivate-category.usecase';
 import { CreateCategoryDto } from './primary-adapters/dto/create-category.dto';
 import { UpdateCategoryDto } from './primary-adapters/dto/update-category.dto';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 
 describe('CategoriesController', () => {
   let controller: CategoriesController;

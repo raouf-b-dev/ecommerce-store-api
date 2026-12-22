@@ -1,6 +1,6 @@
 import { providerMismatchError } from './provider-mismatch.error';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
 
 describe('providerMismatchError', () => {
   it('creates UseCaseError with status 409 and PAYMENT_PROVIDER_MISMATCH code', () => {

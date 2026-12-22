@@ -1,13 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { PaymentMethodType } from '../../../../../../shared-kernel/domain/value-objects/payment-method';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
+import { PaymentMethodType } from '../../../../../../shared/kernel/value-objects/payment-method';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 import { GetOrderUseCase } from '../get-order/get-order.usecase';
 import { CreatedPayment, PaymentGateway } from '../../ports/payment.gateway';
 import { orderNotFoundError } from '../../services/order-not-found';

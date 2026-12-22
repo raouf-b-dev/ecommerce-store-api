@@ -1,16 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { CallerContext } from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../../shared/kernel/exceptions/error.factory';
+import { CallerContext } from '../../../../../../../shared/application/caller/caller-context';
 import {
   USER_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../../shared/application/caller/owned-resource-access.policy';
 import { UserQueryService } from '../../../ports/user-query.service';
 import { UserDetailDTO } from '../../../queries/results/user-detail.result';
 import { userNotFoundError } from '../../../services/user-not-found';

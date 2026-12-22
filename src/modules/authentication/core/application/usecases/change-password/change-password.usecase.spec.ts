@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import {
   AuthenticationDtoFactory,
   AuthorizationGatewayMock,
@@ -12,8 +12,8 @@ import {
 import { MockJwtSignerService, ResultAssertionHelper } from 'src/testing';
 import { ChangePasswordUseCase } from './change-password.usecase';
 import { Credential } from '../../../domain/entities/credential';
-import { isFailure } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 
 describe('ChangePasswordUseCase', () => {
   let useCase: ChangePasswordUseCase;

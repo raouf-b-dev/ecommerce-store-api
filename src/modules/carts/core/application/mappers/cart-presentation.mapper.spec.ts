@@ -1,7 +1,7 @@
 import { CartTestFactory } from 'src/modules/carts/testing';
 import { CartPresentationMapper } from './cart-presentation.mapper';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 
 describe('CartPresentationMapper', () => {
   it('maps empty cart with subtotal and shippingCost for API responses', () => {

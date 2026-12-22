@@ -8,15 +8,15 @@ import { CreatePaymentUseCase } from './create-payment.usecase';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { PaymentProvider } from '../../ports/payment-provider';
 import { CreatePaymentCommand } from '../../commands/create-payment.command';
-import { PaymentMethodType } from '../../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../../shared/kernel/value-objects/payment-method';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { PaymentMapper } from '../../../../secondary-adapters/persistence/mappers/payment.mapper';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 
 describe('CreatePaymentUseCase', () => {
   let useCase: CreatePaymentUseCase;

@@ -1,6 +1,6 @@
 import { PaymentDtoTestFactory } from 'src/modules/payments/testing';
 import { PaymentQueryMapper } from './payment-query.mapper';
-import { PaymentMethodType } from 'src/shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from 'src/shared/kernel/value-objects/payment-method';
 
 describe('PaymentQueryMapper', () => {
   it('should correctly map raw row to PaymentListItemDTO and PaymentDetailDTO', () => {

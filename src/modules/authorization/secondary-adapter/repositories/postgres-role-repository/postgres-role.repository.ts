@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   DataSource,
@@ -9,9 +9,9 @@ import {
   Repository,
 } from 'typeorm';
 import { RoleRepository } from '../../../core/domain/repositories/role.repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { Role } from '../../../core/domain/entities/role';
 import { RoleEntity } from '../../orm/role.schema';
 import { PermissionEntity } from '../../orm/permission.schema';

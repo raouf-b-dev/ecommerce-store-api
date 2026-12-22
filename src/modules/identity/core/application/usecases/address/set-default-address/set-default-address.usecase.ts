@@ -2,18 +2,18 @@
 
 import { Injectable } from '@nestjs/common';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from 'src/shared-kernel/domain/exceptions/error-code';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { ErrorCode } from 'src/shared/kernel/exceptions/error-code';
 import { userNotFoundError } from '../../../services/user-not-found';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { UseCase } from 'src/shared-kernel/domain/interfaces/base.usecase';
-import { CallerContext } from 'src/shared-kernel/domain/interfaces/caller-context.interface';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { UseCase } from 'src/shared/application/usecases/base.usecase';
+import { CallerContext } from 'src/shared/application/caller/caller-context';
 import {
   OwnedResourceAccessPolicy,
   USER_MUTATION_PERMISSIONS,
-} from 'src/shared-kernel/domain/policies/owned-resource-access.policy';
-import { isFailure, Result } from 'src/shared-kernel/domain/result';
+} from 'src/shared/application/caller/owned-resource-access.policy';
+import { isFailure, Result } from 'src/shared/kernel/result';
 
 export interface SetDefaultAddressInput {
   userId: number;

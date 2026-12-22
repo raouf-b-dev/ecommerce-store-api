@@ -1,7 +1,7 @@
 import { PaymentTestFactory } from '../../testing';
 import { PaymentDtoMapper } from './payment-dto.mapper';
-import { ErrorCode } from '../../../../shared-kernel/domain/exceptions/error-code';
-import { UseCaseError } from '../../../../shared-kernel/domain/exceptions/usecase.error';
+import { ErrorCode } from '../../../../shared/kernel/exceptions/error-code';
+import { UseCaseError } from '../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../testing';
 
 describe('PaymentDtoMapper', () => {

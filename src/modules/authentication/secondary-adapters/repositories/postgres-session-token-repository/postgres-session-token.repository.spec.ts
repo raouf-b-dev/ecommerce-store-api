@@ -1,9 +1,9 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
 import { createMockQueryBuilder, ResultAssertionHelper } from 'src/testing';
 import { SessionToken } from '../../../core/domain/entities/session-token';
 import { SessionTokenEntity } from '../../orm/session-token.schema';

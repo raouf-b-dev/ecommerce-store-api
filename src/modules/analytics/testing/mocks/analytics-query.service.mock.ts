@@ -1,6 +1,6 @@
 import { AnalyticsQueryService } from '../../core/application/ports/analytics-query.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
 import { AnalyticsOverviewResult } from '../../core/application/queries/results/analytics-overview.result';
 import { PaymentsTimeSeriesResult } from '../../core/application/queries/results/payments-time-series.result';
 import { TopProductsResult } from '../../core/application/queries/results/top-products.result';

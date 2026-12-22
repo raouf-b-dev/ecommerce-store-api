@@ -1,4 +1,4 @@
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { Category } from './category';
 

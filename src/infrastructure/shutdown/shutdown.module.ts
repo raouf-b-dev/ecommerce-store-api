@@ -1,6 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { ShutdownService } from './shutdown.service';
-import { ApplicationLifecyclePort } from '../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../shared/application/ports/application-lifecycle.port';
 
 @Global()
 @Module({

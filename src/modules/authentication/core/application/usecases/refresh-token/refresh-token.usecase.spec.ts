@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import { Test } from '@nestjs/testing';
 import {
@@ -16,14 +16,14 @@ import {
   MockJwtVerifierService,
   ResultAssertionHelper,
 } from 'src/testing';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from 'src/shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { isFailure, isSuccess, Result } from 'src/shared-kernel/domain/result';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { RepositoryError } from 'src/shared/kernel/exceptions/repository.error';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { isFailure, isSuccess, Result } from 'src/shared/kernel/result';
 import { AuthorizationGateway } from '../../ports/authorization.gateway';
 import { IdentityGateway } from '../../ports/identity.gateway';
 import { JwtSignerPort } from '../../ports/jwt-signer.port';
-import { JwtVerifierPort } from 'src/shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from 'src/shared/application/ports/jwt-verifier.port';
 import { CredentialRepository } from '../../../domain/repositories/credential.repository';
 import { SessionToken } from '../../../domain/entities/session-token';
 import { SessionTokenRepository } from '../../../domain/repositories/session-token.repository';

@@ -1,6 +1,6 @@
-import { Result } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
 import {
   CreatedPayment,
   CreatePaymentInput,

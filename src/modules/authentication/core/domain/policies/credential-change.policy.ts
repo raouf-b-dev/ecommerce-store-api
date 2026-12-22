@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 
 /** Permission that lets a user change its own password and revoke all its sessions. */
 export const CHANGE_OWN_CREDENTIALS_PERMISSION = 'change_own_credentials';

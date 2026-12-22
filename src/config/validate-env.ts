@@ -8,7 +8,7 @@ import {
   bool,
 } from 'envalid';
 import { duration } from './validators/duration';
-import { Currency } from '../shared-kernel/domain/value-objects/currency';
+import { Currency } from '../shared/kernel/value-objects/currency';
 
 const HTTP_ORIGIN_ERROR =
   'must be an http(s) origin with no path, query, or credentials (for example https://api.example.com)';

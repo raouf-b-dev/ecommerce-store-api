@@ -1,6 +1,6 @@
 // src/modules/users/presentation/dto/address-response.dto.ts
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AddressType } from '../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../shared/kernel/value-objects/address-type';
 
 export class AddressResponseDto {
   @ApiProperty({

@@ -10,7 +10,7 @@ import {
   Relation,
 } from 'typeorm';
 import { RefundEntity } from './refund.schema';
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
 import { PaymentStatusType } from '../../core/domain/value-objects/payment-status';
 
 const PROVIDER_SLUG_CHECK = `"provider" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`;

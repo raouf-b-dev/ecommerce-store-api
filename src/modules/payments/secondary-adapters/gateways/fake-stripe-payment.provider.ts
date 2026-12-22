@@ -11,15 +11,15 @@ import {
   RefundParams,
 } from '../../core/application/ports/payment-provider';
 import { PaymentProviderId } from '../../core/domain/value-objects/payment-provider-id';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { toErrorMessage } from '../../../../shared-kernel/helpers/lang/error.utils';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { toErrorMessage } from '../../../../shared/helpers/lang/error.utils';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
 import { JobConfigService } from '../../../../infrastructure/jobs/job-config.service';
 import { EnvConfigService } from '../../../../config/env-config.service';
 import { STRIPE_PAYMENT_PROVIDER_ID } from './stripe-provider-id';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 export const SIMULATED_WEBHOOK_DELAY_MS = 1000;
 

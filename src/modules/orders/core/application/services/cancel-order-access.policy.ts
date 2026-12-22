@@ -1,14 +1,14 @@
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import {
   CallerContext,
   isSystemCaller,
-} from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../shared/application/caller/caller-context';
 import {
   ORDER_MUTATION_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
-import { Result } from '../../../../../shared-kernel/domain/result';
+} from '../../../../../shared/application/caller/owned-resource-access.policy';
+import { Result } from '../../../../../shared/kernel/result';
 import { Order } from '../../domain/entities/order';
 import { orderCannotBeCancelledError } from '../../domain/errors/order-cannot-be-cancelled.error';
 import { orderNotFoundError } from './order-not-found';

@@ -13,7 +13,7 @@ import { StripeWebhookPayload } from '../../core/application/ports/stripe-signat
 import { StripeWebhookCommand } from '../../core/application/usecases/handle-stripe-webhook/handle-stripe-webhook.usecase';
 import { CreatePaymentIntentCommand } from '../../core/application/commands/create-payment-intent.command';
 import { CreatePaymentCommand } from '../../core/application/commands/create-payment.command';
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
 import { TEST_IDS } from '../../../../testing/helpers/test-data.helper';
 
 export class PaymentDtoTestFactory {

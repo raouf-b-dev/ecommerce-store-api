@@ -1,12 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { RoleRepository } from '../../../domain/repositories/role.repository';
 import { roleNotFoundError } from '../../services/role-not-found';
 

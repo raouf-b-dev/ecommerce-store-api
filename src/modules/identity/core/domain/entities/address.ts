@@ -1,9 +1,9 @@
 // src/modules/users/domain/entities/address.ts
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { IAddress } from '../interfaces/address.interface';
-import { AddressType } from '../../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../../shared/kernel/value-objects/address-type';
 
 export interface AddressProps {
   id: number | null;

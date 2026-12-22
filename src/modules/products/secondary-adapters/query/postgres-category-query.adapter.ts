@@ -8,10 +8,10 @@ import { CategoryEntity } from '../orm/category.schema';
 import { ProductEntity } from '../orm/product.schema';
 import { RawCategoryQueryRow } from '../dto/raw-category-query-row.interface';
 import { CategoryQueryMapper } from '../mappers/query/category-query.mapper';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { toErrorMessage } from '../../../../shared-kernel/helpers/lang/error.utils';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { toErrorMessage } from '../../../../shared/helpers/lang/error.utils';
 
 @Injectable()
 export class PostgresCategoryQueryAdapter implements CategoryQueryService {

@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { isFailure, Result } from '../../../../../shared-kernel/domain/result';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../shared/kernel/result';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import { OrderRepository } from '../../domain/repositories/order-repository';
 import { Order } from '../../domain/entities/order';
 import { OrderItemProps } from '../../domain/entities/order-items';
 import { OrderStatus } from '../../domain/value-objects/order-status';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { DEMO_SEED_ORDERS } from './demo-orders';
 
 export interface SeedDemoOrderProductItem {

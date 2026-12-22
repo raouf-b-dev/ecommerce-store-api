@@ -1,13 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
 import { userNotFoundError } from '../../../services/user-not-found';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
 import { UpdateUserCommand } from '../../../commands/update-user.command';
 
 @Injectable()

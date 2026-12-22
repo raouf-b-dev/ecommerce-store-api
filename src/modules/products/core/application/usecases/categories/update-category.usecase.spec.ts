@@ -6,12 +6,12 @@ import {
 } from 'src/modules/products/testing';
 import { UpdateCategoryUseCase } from './update-category.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { Result } from '../../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
 
 describe('UpdateCategoryUseCase', () => {
   let useCase: UpdateCategoryUseCase;

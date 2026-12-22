@@ -1,7 +1,7 @@
 import { NotificationRepository } from '../../core/domain/repositories/notification.repository';
 import { Notification } from '../../core/domain/entities/notification';
-import { Result } from 'src/shared-kernel/domain/result';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from 'src/shared/kernel/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
 
 export class MockNotificationRepository implements NotificationRepository {
   findById = jest.fn<

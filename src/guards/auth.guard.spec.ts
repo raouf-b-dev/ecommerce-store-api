@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthGuard } from './auth.guard';
-import { JwtVerifierPort } from '../shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from '../shared/application/ports/jwt-verifier.port';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from './decorators/public.decorator';
 import { IS_OPTIONAL_AUTH_KEY } from './decorators/optional-auth.decorator';

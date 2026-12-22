@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result, isFailure } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { UseCase } from '../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { CartRepository } from '../../domain/repositories/cart.repository';
 import { Cart } from '../../domain/entities/cart';
 import { DEMO_SEED_CART_ITEMS } from './demo-cart-items';

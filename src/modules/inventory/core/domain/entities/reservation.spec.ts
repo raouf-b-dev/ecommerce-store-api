@@ -1,7 +1,7 @@
 import { Reservation } from './reservation';
 import { ReservationStatus } from '../value-objects/reservation-status';
 import { ReservationTestFactory } from 'src/modules/inventory/testing';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 
 describe('Reservation', () => {

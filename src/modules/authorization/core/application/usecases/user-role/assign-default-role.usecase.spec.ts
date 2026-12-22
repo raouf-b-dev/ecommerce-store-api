@@ -1,4 +1,4 @@
-import { Result } from 'src/shared-kernel/domain/result';
+import { Result } from 'src/shared/kernel/result';
 import { AssignDefaultRoleUseCase } from './assign-default-role.usecase';
 import { Role } from '../../../domain/entities/role';
 import { MockRoleRepository } from 'src/modules/authorization/testing/mocks/role-repository.mock';

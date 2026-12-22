@@ -1,5 +1,5 @@
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
 import { Category } from '../../core/domain/entities/category';
 import { CategoryRepository } from '../../core/domain/repositories/category-repository';
 import { CategoryTestFactory } from '../factories/category.factory';

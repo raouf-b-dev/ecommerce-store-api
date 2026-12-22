@@ -13,7 +13,7 @@ import { AppThrottlerModule } from './throttler/throttler.module';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { MetricsModule } from './metrics/metrics.module';
 import { MetricsMiddleware } from './metrics/metrics.middleware';
-import { DomainEventPublisher } from '../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../shared/application/ports/domain-event-publisher.port';
 import { EventEmitter2DomainEventPublisher } from './events/event-emitter2.domain-event-publisher';
 
 @Global()

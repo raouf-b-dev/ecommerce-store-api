@@ -9,7 +9,7 @@ import { CancelOrderUseCase } from '../../core/application/usecases/cancel-order
 import { ReleaseCheckoutStockUseCase } from '../../core/application/usecases/release-checkout-stock/release-checkout-stock.usecase';
 import { InventoryReservationGateway } from '../../core/application/ports/inventory-reservation.gateway';
 import { MockInventoryReservationGateway } from 'src/modules/orders/testing';
-import { Result } from '../../../../shared-kernel/domain/result';
+import { Result } from '../../../../shared/kernel/result';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
 
 describe('CheckoutFailureListener', () => {

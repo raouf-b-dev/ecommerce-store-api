@@ -1,8 +1,8 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Quantity } from '../../../../../shared-kernel/domain/value-objects/quantity';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { Quantity } from '../../../../../shared/kernel/value-objects/quantity';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { ICartItem } from '../interfaces/cart-item.interface';
 
 export interface CartItemProps {

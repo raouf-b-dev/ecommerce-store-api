@@ -3,10 +3,10 @@ import { VerifyPaymentUseCase } from './verify-payment.usecase';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { PaymentMapper } from '../../../../secondary-adapters/persistence/mappers/payment.mapper';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { createUserCallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { createUserCallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   MockPaymentRepository,
   PaymentEntityTestFactory,

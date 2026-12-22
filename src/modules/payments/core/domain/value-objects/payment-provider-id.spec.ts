@@ -1,6 +1,6 @@
 import { PaymentProviderId } from './payment-provider-id';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
 
 describe('PaymentProviderId', () => {
   it('creates valid PaymentProviderId from slug', () => {

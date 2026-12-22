@@ -12,15 +12,15 @@ import {
 } from 'src/modules/payments/testing';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { PaymentMapper } from '../../../../secondary-adapters/persistence/mappers/payment.mapper';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { DomainError } from '../../../../../../shared-kernel/domain/exceptions/domain.error';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
+import { DomainError } from '../../../../../../shared/kernel/exceptions/domain.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../../shared/kernel/result';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 
 describe('CreatePaymentIntentUseCase', () => {
   let useCase: CreatePaymentIntentUseCase;

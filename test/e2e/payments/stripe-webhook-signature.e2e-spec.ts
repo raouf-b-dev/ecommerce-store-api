@@ -16,7 +16,7 @@ import {
   PaymentWebhookResult,
 } from 'src/modules/payments/core/application/services/handle-payment-webhook/handle-payment-webhook.service';
 import { PaymentStatusType } from 'src/modules/payments/core/domain/value-objects/payment-status';
-import { Result } from 'src/shared-kernel/domain/result';
+import { Result } from 'src/shared/kernel/result';
 
 describe('Stripe webhook signature gate (e2e)', () => {
   let app: INestApplication;

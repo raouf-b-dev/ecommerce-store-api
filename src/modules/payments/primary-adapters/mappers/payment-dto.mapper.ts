@@ -2,10 +2,10 @@ import { IPayment } from '../../core/domain/interfaces/payment.interface';
 import { PaymentResponseDto } from '../dto/payment-response.dto';
 import { ProcessRefundDto } from '../dto/process-refund.dto';
 import { ProcessRefundHttpCommand } from '../../core/application/commands/process-refund.command';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from '../../../../shared-kernel/domain/exceptions/error-code';
+import { Result } from '../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { ErrorCode } from '../../../../shared/kernel/exceptions/error-code';
 import { requireMajorUnitsFromMinor } from '../../../../infrastructure/mappers/utils/decimal-money.util';
 
 export class PaymentDtoMapper {

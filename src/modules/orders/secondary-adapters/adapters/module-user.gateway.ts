@@ -4,9 +4,9 @@ import {
   CheckoutUserInfoResult,
   CheckoutUserAddress,
 } from '../../core/application/ports/user.gateway';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
 import { GetUserUseCase } from 'src/modules/identity/core/application/usecases/user/get-user/get-user.usecase';
 
 @Injectable()

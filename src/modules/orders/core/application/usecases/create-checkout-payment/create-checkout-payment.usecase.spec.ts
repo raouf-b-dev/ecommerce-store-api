@@ -1,10 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CreateCheckoutPaymentUseCase } from './create-checkout-payment.usecase';
 import { PaymentGateway } from '../../ports/payment.gateway';
-import { PaymentMethodType } from '../../../../../../shared-kernel/domain/value-objects/payment-method';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { PaymentMethodType } from '../../../../../../shared/kernel/value-objects/payment-method';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../../../testing';
 
 describe('CreateCheckoutPaymentUseCase', () => {

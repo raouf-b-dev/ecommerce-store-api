@@ -1,8 +1,8 @@
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../shared/kernel/result';
 
 /** Shared not-found UseCaseError for GET and cancel (same body, no existence oracle). */
 export function orderNotFoundError(

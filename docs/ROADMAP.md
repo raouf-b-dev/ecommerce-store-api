@@ -377,7 +377,7 @@ Moved to Phase **16c**.
 
 ### [x] Align Cart/Order Lines on Shared-Kernel `Money`
 
-**What**: Replace raw `price: number` + sibling `currency` on cart (and eventually product write models) with shared-kernel `Money`.
+**What**: Replace raw `price: number` + sibling `currency` on cart (and eventually product write models) with the shared kernel `Money`.
 
 **Scope**:
 
@@ -386,7 +386,7 @@ Moved to Phase **16c**.
 - Product write path adopts `Money` or keeps explicit DTO mapping so ACL currency stays truthful.
 - OpenAPI remains amount + currency fields.
 
-**Location**: `src/shared-kernel/domain/value-objects/money.ts`, `src/modules/carts/`, `src/modules/orders/`, `src/modules/products/`
+**Location**: `src/shared/kernel/value-objects/money.ts`, `src/modules/carts/`, `src/modules/orders/`, `src/modules/products/`
 
 ---
 

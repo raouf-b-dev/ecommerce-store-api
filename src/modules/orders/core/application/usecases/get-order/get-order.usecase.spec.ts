@@ -3,19 +3,19 @@ import {
   OrderDtoTestFactory,
 } from 'src/modules/orders/testing';
 import { GetOrderUseCase } from './get-order.usecase';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 import {
   QueryError,
   QueryNotFoundError,
-} from '../../../../../../shared-kernel/domain/exceptions/query.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+} from '../../../../../../shared/kernel/exceptions/query.error';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import {
   CallerContext,
   createUserCallerContext,
-} from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../shared/application/caller/caller-context';
 
 describe('GetOrderUseCase', () => {
   let useCase: GetOrderUseCase;

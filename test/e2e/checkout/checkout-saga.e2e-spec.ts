@@ -7,7 +7,7 @@ import { HttpStatus, INestApplication } from '@nestjs/common';
 import { TestingModule } from '@nestjs/testing';
 import { OrderStatus } from 'src/modules/orders/core/domain/value-objects/order-status.enum';
 import { PaymentStatusType } from 'src/modules/payments/core/domain/value-objects/payment-status';
-import { Money } from 'src/shared-kernel/domain/value-objects/money';
+import { Money } from 'src/shared/kernel/value-objects/money';
 import { HttpErrorAssertionHelper } from 'src/testing/helpers/http-error-assertion.helper';
 import { ResultAssertionHelper } from 'src/testing/helpers/result-assertion.helper';
 import {

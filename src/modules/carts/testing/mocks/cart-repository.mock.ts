@@ -1,8 +1,8 @@
 // src/modules/carts/testing/mocks/cart-repository.mock.ts
 import { CartRepository } from '../../core/domain/repositories/cart.repository';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
+import { Result } from '../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../shared/kernel/exceptions/repository.error';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
 import { Cart } from '../../core/domain/entities/cart';
 import { ICart } from '../../core/domain/interfaces/cart.interface';
 

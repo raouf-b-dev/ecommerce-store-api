@@ -1,4 +1,4 @@
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { applyCartShipping } from './cart-shipping.policy';
 

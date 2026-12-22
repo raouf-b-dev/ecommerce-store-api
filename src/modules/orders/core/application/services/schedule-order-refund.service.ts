@@ -1,10 +1,10 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { Injectable, Logger } from '@nestjs/common';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { Order } from '../../domain/entities/order';
 import {
   OrderScheduler,

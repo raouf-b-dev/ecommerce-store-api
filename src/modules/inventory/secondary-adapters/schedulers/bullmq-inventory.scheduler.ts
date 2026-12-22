@@ -3,10 +3,10 @@ import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { JobNames } from 'src/infrastructure/jobs/job-names';
 import { InventoryScheduler } from '../../core/domain/schedulers/inventory.scheduler';
-import { Result } from 'src/shared-kernel/domain/result';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { ApplicationLifecyclePort } from 'src/shared-kernel/domain/interfaces/application-lifecycle.port';
+import { Result } from 'src/shared/kernel/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { ApplicationLifecyclePort } from 'src/shared/application/ports/application-lifecycle.port';
 
 @Injectable()
 export class BullMqInventoryScheduler

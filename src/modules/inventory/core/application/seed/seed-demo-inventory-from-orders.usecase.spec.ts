@@ -2,7 +2,7 @@ import { MockInventoryRepository } from 'src/modules/inventory/testing';
 import { SeedDemoInventoryFromOrdersUseCase } from './seed-demo-inventory-from-orders.usecase';
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
 import { Inventory } from '../../domain/entities/inventory';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 
 describe('SeedDemoInventoryFromOrdersUseCase', () => {
   let useCase: SeedDemoInventoryFromOrdersUseCase;

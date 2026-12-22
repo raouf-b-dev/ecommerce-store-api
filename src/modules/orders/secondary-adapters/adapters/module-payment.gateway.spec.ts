@@ -3,16 +3,16 @@ import { ModulePaymentGateway } from './module-payment.gateway';
 import { CreatePaymentUseCase } from '../../../payments/core/application/usecases/create-payment/create-payment.usecase';
 import { CreatePaymentIntentUseCase } from '../../../payments/core/application/usecases/create-payment-intent/create-payment-intent.usecase';
 import { ProcessRefundUseCase } from '../../../payments/core/application/usecases/process-refund/process-refund.usecase';
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
 import { ResultAssertionHelper } from '../../../../testing';
 import { IPayment } from '../../../payments/core/domain/interfaces/payment.interface';
 import { PaymentStatusType } from '../../../payments/core/domain/value-objects/payment-status';
 import { PaymentTestFactory } from '../../../payments/testing';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 describe('ModulePaymentGateway', () => {
   let gateway: ModulePaymentGateway;

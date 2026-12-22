@@ -8,9 +8,9 @@ import { GetOrderReservationsUseCase } from '../../../inventory/core/application
 import { ReserveStockUseCase } from '../../../inventory/core/application/usecases/reserve-stock/reserve-stock.usecase';
 import { ReleaseStockUseCase } from '../../../inventory/core/application/usecases/release-stock/release-stock.usecase';
 import { ConfirmReservationUseCase } from '../../../inventory/core/application/usecases/confirm-reservation/confirm-reservation.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class ModuleInventoryReservationGateway implements InventoryReservationGateway {

@@ -1,9 +1,9 @@
-import { JwtVerifierPort } from '../../../shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from '../../../shared/application/ports/jwt-verifier.port';
 import {
   VerifiedAccessTokenPayload,
   VerifiedRefreshTokenPayload,
   VerifiedCartSessionPayload,
-} from '../../../shared-kernel/domain/interfaces/jwt-payload.interface';
+} from '../../../shared/application/ports/jwt-payload.interface';
 
 export class MockJwtVerifierService implements JwtVerifierPort {
   verifyAccessToken = jest.fn<Promise<VerifiedAccessTokenPayload>, [string]>();

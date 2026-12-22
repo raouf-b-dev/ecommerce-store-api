@@ -1,5 +1,5 @@
-import { Result } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from '../../../../shared/kernel/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
 import {
   CartProductGateway,
   ProductData,

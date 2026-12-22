@@ -1,10 +1,10 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
-import { ErrorCode } from '../../../../../shared-kernel/domain/exceptions/error-code';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
+import { ErrorCode } from '../../../../../shared/kernel/exceptions/error-code';
 import { Order } from './order';
 import { OrderStatus } from '../value-objects/order-status';
 import { ResultAssertionHelper } from '../../../../../testing';
 import { OrderTestFactory } from 'src/modules/orders/testing';
-import { DomainError } from 'src/shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from 'src/shared/kernel/exceptions/domain.error';
 
 describe('Order', () => {
   describe('confirmPayment', () => {

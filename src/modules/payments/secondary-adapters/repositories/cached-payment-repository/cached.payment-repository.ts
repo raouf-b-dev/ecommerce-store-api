@@ -1,8 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { CachePort } from '../../../../../shared-kernel/domain/interfaces/cache.port';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { CachePort } from '../../../../../shared/application/ports/cache.port';
 import { PAYMENT_REDIS } from '../../../../../infrastructure/redis/constants/redis.constants';
 import { tagEquals } from '../../../../../infrastructure/redis/search/search-utils';
 import { Payment } from '../../../core/domain/entities/payment';

@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { OrderStatus } from '../../core/domain/value-objects/order-status';
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
 
 export class OrderItemDetailResponseDto {
   @ApiProperty({ example: 1, description: 'Product ID' })

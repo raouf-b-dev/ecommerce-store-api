@@ -3,7 +3,7 @@ import { ReserveStockStep } from './reserve-stock.job';
 import { ReserveStockForCheckoutUseCase } from '../../../core/application/usecases/reserve-stock-for-checkout/reserve-stock-for-checkout.usecase';
 import { CorrelationService } from '../../../../../infrastructure/logging/correlation/correlation.service';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { createMockJob } from '../../../../../testing';
 
 describe('ReserveStockStep', () => {

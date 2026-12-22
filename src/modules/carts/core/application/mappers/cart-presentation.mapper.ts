@@ -3,9 +3,9 @@ import {
   CartItemPresentationDTO,
   CartPresentationDTO,
 } from '../queries/results/cart-presentation.result';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { applyCartShipping } from '../../domain/policies/cart-shipping.policy';
 
 export class CartPresentationMapper {

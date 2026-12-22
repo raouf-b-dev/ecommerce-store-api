@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { EnvConfigService } from '../../../../config/env-config.service';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Result } from '../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../shared/kernel/exceptions/usecase.error';
 import { SeedDemoAuthUsersUseCase } from '../../../../modules/authentication/core/application/seed/seed-demo-auth-users.usecase';
 import { SeedDemoCartUseCase } from '../../../../modules/carts/core/application/seed/seed-demo-cart.usecase';
 import {

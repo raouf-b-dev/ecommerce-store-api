@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { UseCase } from '../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { Payment } from '../../domain/entities/payment';
 import { Refund } from '../../domain/entities/refund';
 import { PaymentRepository } from '../../domain/repositories/payment.repository';
