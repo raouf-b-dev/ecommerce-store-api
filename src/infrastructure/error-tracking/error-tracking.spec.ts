@@ -49,6 +49,7 @@ describe('error tracking', () => {
   describe('with a DSN', () => {
     afterEach(async () => {
       await Sentry.close(0);
+      vi.restoreAllMocks();
     });
 
     it('starts errors-only, with no OpenTelemetry provider and no personal data', () => {
@@ -70,6 +71,31 @@ describe('error tracking', () => {
       expect(
         options?.integrations.map((integration) => integration.name),
       ).not.toContain('Http');
+    });
+
+    it('still ends the process on an unhandled rejection, as Node does without Sentry', async () => {
+      const exit = vi
+        .spyOn(process, 'exit')
+        .mockImplementation(vi.fn<typeof process.exit>());
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const before = process.listeners('unhandledRejection');
+      initErrorTracking({
+        dsn: 'https://key@o1.ingest.example.invalid/1',
+        environment: 'test',
+        release: 'ecommerce-store-api@0.0.0-test',
+      });
+      Sentry.getGlobalScope().addEventProcessor((event) =>
+        event.exception?.values?.[0]?.value === 'lost' ? null : event,
+      );
+      const added = process
+        .listeners('unhandledRejection')
+        .filter((listener) => !before.includes(listener));
+
+      expect(added).toHaveLength(1);
+      added[0]?.(new Error('lost'), Promise.resolve());
+
+      await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
     });
 
     it('reports an unexpected error with the method, path and status only', async () => {

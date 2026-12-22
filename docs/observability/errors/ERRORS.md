@@ -5,7 +5,7 @@ Unexpected server errors go to [Sentry](https://sentry.io) as grouped events, ne
 ## What is reported
 
 - Every request that ends with a 5xx status, from `GlobalExceptionFilter` ([`src/filters/global-exception.filter.ts`](../../../src/filters/global-exception.filter.ts)). Validation errors, 4xx `HttpException`s and rule violations are not reported.
-- Uncaught exceptions and unhandled promise rejections in the process.
+- Uncaught exceptions and unhandled promise rejections in the process. The process still exits with code 1 once the event is sent, as it does without Sentry.
 
 Each event carries the stack, the method, the path without its query string and the status code. Every data collection switch is off (`NO_PERSONAL_DATA` in [`error-tracking.ts`](../../../src/infrastructure/error-tracking/error-tracking.ts)): no headers, cookies, bodies, query strings, local variables or user data, and `beforeSend` strips any request data an integration adds.
 

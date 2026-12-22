@@ -76,7 +76,8 @@ export function initErrorTracking(
       Sentry.nodeContextIntegration(),
       Sentry.contextLinesIntegration(),
       Sentry.onUncaughtExceptionIntegration(),
-      Sentry.onUnhandledRejectionIntegration(),
+      // The default only warns, which would keep a process alive that Node ends.
+      Sentry.onUnhandledRejectionIntegration({ mode: 'strict' }),
     ],
     // Dropped-event counts are not errors; keep the SDK from sending them.
     sendClientReports: false,
