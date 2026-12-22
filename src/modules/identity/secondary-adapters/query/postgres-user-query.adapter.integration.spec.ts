@@ -3,7 +3,7 @@ import { SeededData } from 'test/integration/harness/seed-reference-data';
 import { PostgresUserQueryAdapter } from './postgres-user-query.adapter';
 import { UserEntity } from '../orm/user.schema';
 import { AddressEntity } from '../orm/address.schema';
-import { AddressType } from '../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../shared/kernel/value-objects/address-type';
 
 describe('PostgresUserQueryAdapter (Integration - Real DB)', () => {
   let queryAdapter: PostgresUserQueryAdapter;

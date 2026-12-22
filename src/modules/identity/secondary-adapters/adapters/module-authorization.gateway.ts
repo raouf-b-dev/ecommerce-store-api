@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { isFailure, Result } from 'src/shared-kernel/domain/result';
-import { InfrastructureError } from 'src/shared-kernel/domain/exceptions/infrastructure-error';
+import { isFailure, Result } from 'src/shared/kernel/result';
+import { InfrastructureError } from 'src/shared/kernel/exceptions/infrastructure-error';
 import { AuthorizationGateway } from '../../core/application/ports/authorization.gateway';
 import { AssignRoleUseCase } from 'src/modules/authorization/core/application/usecases/user-role/assign-role.usecase';
 

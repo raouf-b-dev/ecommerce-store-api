@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { InventoryController } from './inventory.controller';
 import { IInventory } from './core/domain/interfaces/inventory.interface';
 import { InventoryTestFactory } from './testing/factories/inventory.test.factory';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { AdjustStockUseCase } from './core/application/usecases/adjust-stock/adjust-stock.usecase';
 import { BulkCheckStockUseCase } from './core/application/usecases/bulk-check-stock/bulk-check-stock.usecase';
 import { CheckStockUseCase } from './core/application/usecases/check-stock/check-stock.usecase';

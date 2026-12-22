@@ -8,8 +8,8 @@ import {
   ResultAssertionHelper,
 } from '../../../../testing';
 import { PaymentDtoTestFactory } from '../../testing';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { isFailure } from '../../../../shared-kernel/domain/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { isFailure } from '../../../../shared/kernel/result';
 
 describe('BullMqPaymentEventsScheduler', () => {
   let scheduler: BullMqPaymentEventsScheduler;

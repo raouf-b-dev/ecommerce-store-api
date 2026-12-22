@@ -1,9 +1,9 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Currency } from '../../../../../shared-kernel/domain/value-objects/currency';
+import { Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { Currency } from '../../../../../shared/kernel/value-objects/currency';
 import { SupportedCurrenciesPort } from '../ports/supported-currencies.port';
 
 export function validateProductCurrency(

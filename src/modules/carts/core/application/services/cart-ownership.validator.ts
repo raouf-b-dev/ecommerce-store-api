@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import { Cart } from '../../domain/entities/cart';
 import {
   CallerContext,
   isSystemCaller,
-} from '../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../shared/application/caller/caller-context';
 import { cartNotFoundError } from './cart-not-found';
 
 @Injectable()

@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Request } from 'express';
-import { JwtVerifierPort } from '../shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from '../shared/application/ports/jwt-verifier.port';
 import { Reflector } from '@nestjs/core';
 import { extractBearerToken } from './extract-bearer-token';
 import { IS_PUBLIC_KEY } from './decorators/public.decorator';

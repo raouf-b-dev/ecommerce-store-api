@@ -1,17 +1,14 @@
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import { userNotFoundError } from '../../../services/user-not-found';
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { AddressType } from '../../../../../../../shared-kernel/domain/value-objects/address-type';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { AddressType } from '../../../../../../../shared/kernel/value-objects/address-type';
 import {
   USER_MUTATION_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../../shared/application/caller/owned-resource-access.policy';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
 import { AddAddressCommand } from '../../../commands/add-address.command';
 

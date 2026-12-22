@@ -1,8 +1,8 @@
 import { Not, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { CategoryRepository } from '../../../core/domain/repositories/category-repository';
 import { Category } from '../../../core/domain/entities/category';
 import { CategoryEntity } from '../../orm/category.schema';

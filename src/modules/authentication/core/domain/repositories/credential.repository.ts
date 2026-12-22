@@ -1,5 +1,5 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { Result } from '../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { Credential } from '../entities/credential';
 
 export abstract class CredentialRepository {

@@ -2,7 +2,7 @@ import { AddAddressCommand } from '../../core/application/commands/add-address.c
 import { UpdateAddressCommand } from '../../core/application/commands/update-address.command';
 import { IAddress } from '../../core/domain/interfaces/address.interface';
 import { AddressProps } from '../../core/domain/entities/address';
-import { AddressType } from '../../../../shared-kernel/domain/value-objects/address-type';
+import { AddressType } from '../../../../shared/kernel/value-objects/address-type';
 import { AuthPayloadFactory } from '../../../../testing/factories/auth-payload.factory';
 
 export class AddressTestFactory {

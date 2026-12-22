@@ -2,8 +2,8 @@ import {
   toRefundPayloadAmount,
   toRefundPaymentCommand,
 } from './refund-payment.payload';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 
 describe('refund payment payload', () => {

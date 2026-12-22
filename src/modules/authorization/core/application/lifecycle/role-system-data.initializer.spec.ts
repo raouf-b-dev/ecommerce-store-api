@@ -6,15 +6,15 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { RoleSystemDataInitializer } from './role-system-data.initializer';
 import { RoleRepository } from '../../domain/repositories/role.repository';
 import { PermissionRepository } from '../../domain/repositories/permission.repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { Role } from '../../domain/entities/role';
 import {
   LoggerTestHelper,
   MockApplicationLifecycle,
 } from '../../../../../testing';
 import { AuthorizationDtoFactory } from 'src/modules/authorization/testing/factories/authorization.dto.factory';
-import { ApplicationLifecyclePort } from '../../../../../shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from '../../../../../shared/application/ports/application-lifecycle.port';
 import { Logger } from '@nestjs/common';
 import { PermissionSystemDataInitializer } from './permission-system-data.initializer';
 

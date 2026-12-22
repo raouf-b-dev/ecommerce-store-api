@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { PaginatedQueryResult } from '../../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { PaginatedQueryResult } from '../../../../../../shared/application/results/paginated-query-result';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { CatalogVisibilityPolicy } from '../../../domain/policies/catalog-visibility.policy';
 import { ProductQueryService } from '../../ports/product-query.service';
 import { ListProductsQuery } from '../../queries/list-products.query';

@@ -16,11 +16,11 @@ In your final message give: what changed, the `agent-check:` line, open risks or
 
 1. Use `as` assertions (except `as const`), `any`, or `@ts-ignore`. Use `unknown`, type guards, and `satisfies`; in tests use `Mock*` classes and `jest.MockedFunction` stubs. `eslint-suppressions.json` is a frozen baseline of older violations: never add entries; after fixing one run `npm run lint:prune`. `!` non-null assertions are not lint-enforced and legacy code has them: do not add new ones, narrow instead.
 2. Write em or en dashes, curly quotes, or the ellipsis character in code, comments, or docs. Use ASCII (`-`, `'`, `"`, `...`).
-3. Import NestJS, TypeORM, or infrastructure into `core/domain`. Dependencies point inward; adapters implement ports.
+3. Import NestJS, TypeORM, or infrastructure into `core/domain` or `src/shared/kernel`. Dependencies point inward; adapters implement ports. Shared use-case contracts and ports live in `src/shared/application`, helpers in `src/shared/helpers`, Express helpers in `src/infrastructure/http`.
 4. Reach into another module's repository or entity. Cross-module calls go through ACL gateway ports.
 5. Put logic in controllers or job handlers. They extract input, call one use case, return its result. Only use cases emit domain events.
 6. Throw from domain or application code. Return `Result<T, E>` built with `ErrorFactory`.
-7. Stringify unknown errors by hand. Use `toError` / `toErrorMessage` from `src/shared-kernel/helpers/lang/error.utils.ts`, and `toOptionalError` from `src/shared-kernel/domain/exceptions/to-optional-error.ts`.
+7. Stringify unknown errors by hand. Use `toError` / `toErrorMessage` from `src/shared/helpers/lang/error.utils.ts`, and `toOptionalError` from `src/shared/kernel/exceptions/to-optional-error.ts`.
 8. Put `version` on a domain entity or cache it, or update without the atomic `WHERE version = :expectedVersion` check. Rule: `docs/ai/ARCHITECTURE-INVARIANTS.md` invariant 10.
 9. Skip authorization on owned resources. Use cases take `CallerContext` and use `OwnedResourceAccessPolicy`; jobs and gateways pass `SYSTEM_CALLER_CONTEXT`.
 10. Ship a behavior change without co-located `*.spec.ts` covering success, failure, and authorization paths.

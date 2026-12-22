@@ -2,9 +2,9 @@ import { MockRoleRepository } from 'src/modules/authorization/testing';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ResolveRolePermissionsService } from './resolve-role-permissions.service';
 import { RoleRepository } from '../../domain/repositories/role.repository';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from 'src/testing';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 
 describe('ResolveRolePermissionsService', () => {
   let service: ResolveRolePermissionsService;

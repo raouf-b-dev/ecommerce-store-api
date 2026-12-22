@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../shared/kernel/exceptions/error-kind';
 import { CartEntityTestFactory } from 'src/modules/carts/testing';
 
 import { Test, TestingModule } from '@nestjs/testing';
@@ -8,7 +8,7 @@ import { CartEntity } from '../../orm/cart.schema';
 import { PostgresCartRepository } from './postgres.cart-repository';
 import { Cart } from '../../../core/domain/entities/cart';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { CartMapper } from '../../persistence/mappers/cart.mapper';
 import {
   createMockDataSource,

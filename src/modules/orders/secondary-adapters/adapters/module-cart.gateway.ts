@@ -6,13 +6,13 @@ import {
 } from '../../core/application/ports/cart.gateway';
 import { GetCartUseCase } from '../../../carts/core/application/usecases/get-cart/get-cart.usecase';
 import { ClearCartUseCase } from '../../../carts/core/application/usecases/clear-cart/clear-cart.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { UseCaseError } from '../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { CallerContext } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { UseCaseError } from '../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
+import { CallerContext } from '../../../../shared/application/caller/caller-context';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 import { CartPresentationDTO } from '../../../carts/core/application/queries/results/cart-presentation.result';
 

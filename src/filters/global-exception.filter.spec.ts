@@ -1,4 +1,4 @@
-import { ErrorKind } from '../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../shared/kernel/exceptions/error-kind';
 import { Test, TestingModule } from '@nestjs/testing';
 import { GlobalExceptionFilter } from './global-exception.filter';
 import {
@@ -13,8 +13,8 @@ import {
   PayloadTooLargeException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { AppError } from '../shared-kernel/domain/exceptions/app.error';
-import { ErrorCode } from '../shared-kernel/domain/exceptions/error-code';
+import { AppError } from '../shared/kernel/exceptions/app.error';
+import { ErrorCode } from '../shared/kernel/exceptions/error-code';
 import { OptimisticLockVersionMismatchError } from 'typeorm';
 import { createMockArgumentsHost } from '../testing';
 

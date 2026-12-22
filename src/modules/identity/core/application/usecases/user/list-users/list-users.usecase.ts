@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
-import { PaginatedQueryResult } from '../../../../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
-import { CallerContext } from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../../shared/kernel/result';
+import { PaginatedQueryResult } from '../../../../../../../shared/application/results/paginated-query-result';
+import { CallerContext } from '../../../../../../../shared/application/caller/caller-context';
 import {
   USER_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../../shared/application/caller/owned-resource-access.policy';
 import { UserQueryService } from '../../../ports/user-query.service';
 import { ListUsersQuery } from '../../../queries/list-users.query';
 import { UserListItemDTO } from '../../../queries/results/user-list-item.result';

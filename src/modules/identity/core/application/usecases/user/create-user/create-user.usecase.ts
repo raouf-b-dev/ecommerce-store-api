@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { AddressType } from 'src/shared-kernel/domain/value-objects/address-type';
+import { UseCase } from '../../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { AddressType } from 'src/shared/kernel/value-objects/address-type';
 import { UserRepository } from 'src/modules/identity/core/domain/repositories/user.repository';
 import { IUser } from 'src/modules/identity/core/domain/interfaces/user.interface';
 import { User } from 'src/modules/identity/core/domain/entities/user';

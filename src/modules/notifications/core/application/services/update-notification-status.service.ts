@@ -1,9 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Result } from 'src/shared-kernel/domain/result';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from 'src/shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from 'src/shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from 'src/shared-kernel/domain/exceptions/error-kind';
+import { Result } from 'src/shared/kernel/result';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from 'src/shared/kernel/exceptions/error.factory';
+import { ErrorCode } from 'src/shared/kernel/exceptions/error-code';
+import { ErrorKind } from 'src/shared/kernel/exceptions/error-kind';
 import { NotificationRepository } from '../../domain/repositories/notification.repository';
 import { NotificationStatus } from '../../domain/enums/notification-status.enum';
 

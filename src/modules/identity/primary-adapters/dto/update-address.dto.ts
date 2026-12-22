@@ -1,6 +1,6 @@
 import { IsString, IsOptional, IsEnum } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { AddressType } from 'src/shared-kernel/domain/value-objects/address-type';
+import { AddressType } from 'src/shared/kernel/value-objects/address-type';
 
 export class UpdateAddressDto {
   @ApiPropertyOptional({

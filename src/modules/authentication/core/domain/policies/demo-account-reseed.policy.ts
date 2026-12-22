@@ -1,6 +1,6 @@
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 
 /**
  * A published demo password may only be (re)applied to an existing account

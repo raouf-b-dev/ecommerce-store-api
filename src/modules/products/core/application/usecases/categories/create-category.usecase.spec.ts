@@ -1,11 +1,11 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import { MockCategoryRepository } from 'src/modules/products/testing';
 import { CreateCategoryUseCase } from './create-category.usecase';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
 
 describe('CreateCategoryUseCase', () => {
   let useCase: CreateCategoryUseCase;

@@ -1,4 +1,4 @@
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
 
 import { HandleStripeWebhookUseCase } from './handle-stripe-webhook.usecase';
 import {
@@ -10,11 +10,11 @@ import {
 } from '../../../../testing';
 import { PaymentEventType } from '../../../domain/value-objects/payment-event-type';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper, TEST_IDS } from '../../../../../../testing';
 import { HandlePaymentWebhookService } from '../../services/handle-payment-webhook/handle-payment-webhook.service';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 
 describe('HandleStripeWebhookUseCase', () => {
   let useCase: HandleStripeWebhookUseCase;

@@ -1,5 +1,5 @@
 import { ResultAssertionHelper } from '../../../../../testing/helpers/result-assertion.helper';
-import { SystemRoleCode } from '../../../../../shared-kernel/domain/value-objects/system-roles';
+import { SystemRoleCode } from '../../../../../shared/kernel/value-objects/system-roles';
 import { ensureDemoAccountRoleMatches } from './demo-account-reseed.policy';
 
 describe('ensureDemoAccountRoleMatches', () => {

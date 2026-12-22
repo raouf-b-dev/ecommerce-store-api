@@ -6,10 +6,10 @@ import {
   PaymentEventsScheduler,
   PaymentFailedProps,
 } from '../../core/domain/schedulers/payment-events.scheduler';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
+import { Result } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 import { JobConfigService } from '../../../../infrastructure/jobs/job-config.service';
 

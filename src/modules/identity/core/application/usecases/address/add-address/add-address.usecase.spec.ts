@@ -6,16 +6,16 @@ import {
 import { AddAddressUseCase } from './add-address.usecase';
 import { AddAddressCommand } from '../../../commands/add-address.command';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
-import { AddressType } from '../../../../../../../shared-kernel/domain/value-objects/address-type';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { UseCaseError } from '../../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorCode } from '../../../../../../../shared-kernel/domain/exceptions/error-code';
-import { ErrorKind } from '../../../../../../../shared-kernel/domain/exceptions/error-kind';
+import { Result } from '../../../../../../../shared/kernel/result';
+import { AddressType } from '../../../../../../../shared/kernel/value-objects/address-type';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
+import { UseCaseError } from '../../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorCode } from '../../../../../../../shared/kernel/exceptions/error-code';
+import { ErrorKind } from '../../../../../../../shared/kernel/exceptions/error-kind';
 import {
   createUserCallerContext,
   SYSTEM_CALLER_CONTEXT,
-} from '../../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+} from '../../../../../../../shared/application/caller/caller-context';
 
 /** Use a street distinct from the default mock address ('123 Main St') to avoid duplicate-address errors */
 const newAddressCommand = (userId = 123): AddAddressCommand =>

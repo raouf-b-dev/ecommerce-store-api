@@ -10,11 +10,11 @@ import {
   ResultAssertionHelper,
   LoggerTestHelper,
 } from '../../../../../../testing';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
 import { Order } from '../../../domain/entities/order';
 import { CancelOrderUseCase } from '../cancel-order/cancel-order.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 
 describe('ExpirePendingOrdersUseCase', () => {

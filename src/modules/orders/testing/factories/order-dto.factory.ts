@@ -1,4 +1,4 @@
-import { PaymentMethodType } from '../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../shared/kernel/value-objects/payment-method';
 import {
   CheckoutCartItem,
   CheckoutCartInfo,
@@ -12,7 +12,7 @@ import { CreateOrderFromCartCommand } from '../../core/application/usecases/crea
 import { ShippingAddressInput } from '../../core/application/services/shipping-address-resolver';
 import { ShippingAddressProps } from '../../core/domain/value-objects/shipping-address';
 import { DeliverOrderCommand } from '../../core/application/usecases/deliver-order/deliver-order.usecase';
-import { AddressType } from 'src/shared-kernel/domain/value-objects/address-type';
+import { AddressType } from 'src/shared/kernel/value-objects/address-type';
 import { OrderListItemDTO } from '../../core/application/queries/results/order-list-item.result';
 import { OrderDetailDTO } from '../../core/application/queries/results/order-detail.result';
 import { OrderItemDetailDTO } from '../../core/application/queries/results/order-item-detail.result';

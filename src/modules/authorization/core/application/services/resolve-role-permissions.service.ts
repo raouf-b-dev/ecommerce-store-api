@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { RoleRepository } from '../../domain/repositories/role.repository';
 import { RolePermissionsVO } from '../../domain/value-objects/role-permissions';
-import { Result, isFailure } from '../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { UseCaseError } from '../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { Result, isFailure } from '../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { UseCaseError } from '../../../../../shared/kernel/exceptions/usecase.error';
 
 @Injectable()
 export class ResolveRolePermissionsService {

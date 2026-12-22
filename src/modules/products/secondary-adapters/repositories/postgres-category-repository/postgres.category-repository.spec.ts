@@ -4,7 +4,7 @@ import { Not, Repository } from 'typeorm';
 import { PostgresCategoryRepository } from './postgres.category-repository';
 import { CategoryEntity } from '../../orm/category.schema';
 import { Category } from '../../../core/domain/entities/category';
-import { RepositoryError } from '../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../shared/kernel/exceptions/repository.error';
 import { ResultAssertionHelper } from '../../../../../testing';
 
 describe('PostgresCategoryRepository', () => {

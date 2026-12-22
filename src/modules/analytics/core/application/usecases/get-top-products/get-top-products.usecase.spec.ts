@@ -1,5 +1,5 @@
 import { GetTopProductsUseCase } from './get-top-products.usecase';
-import { isFailure } from '../../../../../../shared-kernel/domain/result';
+import { isFailure } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing';
 import { MockAnalyticsQueryService } from 'src/modules/analytics/testing';
 import type { TopProductsResult } from '../../queries/results/top-products.result';

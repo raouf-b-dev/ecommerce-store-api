@@ -1,7 +1,7 @@
 import {
   IdempotencyResult,
   IdempotencyStore,
-} from '../../shared-kernel/domain/stores/idempotency.store';
+} from '../../shared/application/ports/idempotency.store';
 
 /**
  * Typed mock for {@link IdempotencyStore}.

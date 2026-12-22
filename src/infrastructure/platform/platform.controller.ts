@@ -3,8 +3,8 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Public } from '../../guards/decorators/public.decorator';
 import { PlatformConfigResponseDto } from './dto/platform-config-response.dto';
 import { GetPlatformConfigQuery } from './get-platform-config.query';
-import { Result } from '../../shared-kernel/domain/result';
-import { DomainError } from '../../shared-kernel/domain/exceptions/domain.error';
+import { Result } from '../../shared/kernel/result';
+import { DomainError } from '../../shared/kernel/exceptions/domain.error';
 
 @ApiTags('platform')
 @Controller('platform')

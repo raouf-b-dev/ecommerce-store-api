@@ -1,12 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { CatalogVisibilityPolicy } from '../../../domain/policies/catalog-visibility.policy';
 import { CategoryQueryService } from '../../ports/category-query.service';
 import { ListCategoriesQuery } from '../../queries/list-categories.query';

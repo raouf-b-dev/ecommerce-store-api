@@ -2,7 +2,7 @@ import { Test } from '@nestjs/testing';
 import { EnvConfigService } from '../../config/env-config.service';
 import { IS_PUBLIC_KEY } from '../../guards/decorators/public.decorator';
 import { DEMO_RESET_LIMIT } from '../throttler/throttle.constants';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { MockEnvConfigService } from '../../testing';
 import { ResetDemoUseCase } from './core/application/usecases/reset-demo/reset-demo.usecase';
 import { DemoController } from './demo.controller';

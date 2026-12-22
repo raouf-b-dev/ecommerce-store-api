@@ -3,9 +3,9 @@ import { CreateOrderFromCartUseCase } from './create-order-from-cart.usecase';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { OrderFactory } from '../../../domain/factories/order.factory';
 import { CART_GATEWAY } from '../../../../order.token';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import {
   MockCartGateway,
   MockOrderRepository,

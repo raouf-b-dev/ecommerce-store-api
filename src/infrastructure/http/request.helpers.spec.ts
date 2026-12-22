@@ -8,7 +8,7 @@ import {
   createMockRequest,
   createMockRequestWithUser,
   IdempotencyTestFactory,
-} from '../../../testing';
+} from '../../testing';
 
 describe('idempotency HTTP helpers', () => {
   describe('extractIdempotencyKey', () => {

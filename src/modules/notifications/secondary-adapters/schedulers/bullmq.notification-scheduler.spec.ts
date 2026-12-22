@@ -7,7 +7,7 @@ import { JobNames } from 'src/infrastructure/jobs/job-names';
 import { FlowProducerService } from 'src/infrastructure/queue/flow-producer.service';
 import { JobConfigService } from 'src/infrastructure/jobs/job-config.service';
 import { CorrelationService } from 'src/infrastructure/logging/correlation/correlation.service';
-import { ApplicationLifecyclePort } from 'src/shared-kernel/domain/interfaces/application-lifecycle.port';
+import { ApplicationLifecyclePort } from 'src/shared/application/ports/application-lifecycle.port';
 import {
   MockApplicationLifecycle,
   MockFlowProducerService,

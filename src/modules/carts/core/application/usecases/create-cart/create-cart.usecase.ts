@@ -1,13 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
 import { CartRepository } from '../../../domain/repositories/cart.repository';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import { Cart } from '../../../domain/entities/cart';
 import { CartPresentationMapper } from '../../mappers/cart-presentation.mapper';
 import { CartPresentationDTO } from '../../queries/results/cart-presentation.result';

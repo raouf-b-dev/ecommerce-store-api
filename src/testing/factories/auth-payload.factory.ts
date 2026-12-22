@@ -1,12 +1,12 @@
 import {
   VerifiedAccessTokenPayload,
   VerifiedRefreshTokenPayload,
-} from 'src/shared-kernel/domain/interfaces/jwt-payload.interface';
+} from 'src/shared/application/ports/jwt-payload.interface';
 import {
   createUserCallerContext,
   SystemCallerContext,
   UserCallerContext,
-} from 'src/shared-kernel/domain/interfaces/caller-context.interface';
+} from 'src/shared/application/caller/caller-context';
 import { TEST_IDS } from '../helpers/test-data.helper';
 
 export class AuthPayloadFactory {

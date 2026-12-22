@@ -1,6 +1,6 @@
 /**
  * Returns undefined for falsy values - use when an optional cause is allowed.
- * Lives in domain so exception constructors do not import shared-kernel infra.
+ * Lives in domain so exception constructors do not import helpers or infrastructure.
  */
 export function toOptionalError(err: unknown): Error | undefined {
   if (!err) return undefined;

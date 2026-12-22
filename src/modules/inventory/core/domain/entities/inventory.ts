@@ -1,8 +1,8 @@
 // src/modules/inventory/domain/entities/inventory.entity.ts
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Quantity } from '../../../../../shared-kernel/domain/value-objects/quantity';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
+import { Quantity } from '../../../../../shared/kernel/value-objects/quantity';
 import { IInventory } from '../interfaces/inventory.interface';
 
 export interface InventoryProps {

@@ -1,18 +1,15 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { IPayment } from '../../../domain/interfaces/payment.interface';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import {
   PAYMENT_ACCESS_PERMISSIONS,
   OwnedResourceAccessPolicy,
-} from '../../../../../../shared-kernel/domain/policies/owned-resource-access.policy';
+} from '../../../../../../shared/application/caller/owned-resource-access.policy';
 import { paymentNotFoundError } from '../../services/payment-not-found';
 
 export interface VerifyPaymentInput {

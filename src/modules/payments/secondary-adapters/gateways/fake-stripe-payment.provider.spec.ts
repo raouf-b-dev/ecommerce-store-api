@@ -11,7 +11,7 @@ import {
   createMockQueue,
   ResultAssertionHelper,
 } from '../../../../testing';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 describe('FakeStripePaymentProvider', () => {
   let provider: FakeStripePaymentProvider;

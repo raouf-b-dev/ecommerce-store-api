@@ -1,14 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CheckoutUseCase } from './checkout.usecase';
 import { OrderScheduler } from '../../../domain/schedulers/order.scheduler';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../shared/kernel/result';
 import { ResultAssertionHelper } from '../../../../../../testing/helpers/result-assertion.helper';
 import { OrderRepository } from '../../../domain/repositories/order-repository';
 import { OrderFactory } from '../../../domain/factories/order.factory';
 import { ValidateCheckoutUseCase } from '../validate-checkout/validate-checkout.usecase';
-import { DomainEventPublisher } from 'src/shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from 'src/shared/application/ports/domain-event-publisher.port';
 import { AuthPayloadFactory } from 'src/testing/factories/auth-payload.factory';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 import {
   MockOrderRepository,
   MockOrderScheduler,

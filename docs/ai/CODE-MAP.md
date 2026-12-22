@@ -21,10 +21,12 @@ Domain modules follow `core/{domain,application}`, `primary-adapters`, `secondar
 
 ## Access control and shared code
 
-- `src/shared-kernel/domain/interfaces/caller-context.interface.ts`: `CallerContext` (`userId`, `role`, `permissions`, `kind: 'user' | 'system'`), `SYSTEM_CALLER_CONTEXT` (jobs, gateways, internal calls), `createUserCallerContext`.
-- `src/shared-kernel/domain/policies/owned-resource-access.policy.ts`: `OwnedResourceAccessPolicy` (`canViewResource`, `canMutateResource`, `resolveListScope`, `resolveResourceScope`). Carts use `CartOwnershipValidator` (`modules/carts/core/application/services`).
+- `src/shared/application/caller/caller-context.ts`: `CallerContext` (`userId`, `role`, `permissions`, `kind: 'user' | 'system'`), `SYSTEM_CALLER_CONTEXT` (jobs, gateways, internal calls), `createUserCallerContext`.
+- `src/shared/application/caller/owned-resource-access.policy.ts`: `OwnedResourceAccessPolicy` (`canViewResource`, `canMutateResource`, `resolveListScope`, `resolveResourceScope`). Carts use `CartOwnershipValidator` (`modules/carts/core/application/services`).
 - Controllers: `@CallerCtx()` supplies the context; `@RequirePermissions()` plus `PermissionsGuard` enforce RBAC.
-- `src/shared-kernel/domain/`: `result.ts` (`Result`, `isFailure`), `interfaces/base.usecase.ts` (`UseCase`), `exceptions/` (error classes, `ErrorFactory`, `toOptionalError`). `src/shared-kernel/helpers/`: framework-free shared helpers (`lang/error.utils`, `lang/duration`, `http/request.helpers`).
+- `src/shared/kernel/`: pure domain kernel. `result.ts` (`Result`, `isFailure`), `exceptions/` (error classes, `ErrorFactory`, `toOptionalError`), `value-objects/`, `constants/`, `policies/`. No framework, persistence, env or application imports.
+- `src/shared/application/`: cross-context application contracts. `usecases/base.usecase.ts` (`UseCase`), `ports/` (cache, JWT verifier, password hasher, event publisher, idempotency store, lifecycle), `caller/` (caller context, current user, role permissions, owned-resource policy), `results/` (paginated query result).
+- `src/shared/helpers/`: framework-free helpers (`lang/error.utils`, `lang/duration`). HTTP request helpers live in `src/infrastructure/http/`.
 - `src/infrastructure/`: `database`, `redis`, `queue`, `jobs` (`job-names.ts`, `job-retry-policies.ts`, `BaseJobHandler`), `idempotency` and `decorators/idempotent.decorator.ts` (`@Idempotent()`), `throttler`, `events` (`DomainEventPublisher` over EventEmitter2), `logging` (Winston, `X-Request-Id`), `metrics` (`/metrics`), `health` (`/health`, `/health/liveness`, `/health/readiness`), `platform` (`/v1/platform/config`), `demo` (`POST /v1/admin/demo/reset` ops seed reconcile; ADR-0009), `tracing` (OpenTelemetry), `shutdown`, `websocket` (Socket.io gateway, Redis adapter), `mappers/utils`, `jwt`, `swagger`. See [HOSTED-DEMO.md](../infrastructure/HOSTED-DEMO.md).
 - `src/config/`: env schema and validation. `src/guards`, `src/filters`, `src/interceptors` (`ResultInterceptor` maps `Result` to HTTP).
 - `data-source.ts`: TypeORM CLI. `src/migrations/`: migrations.

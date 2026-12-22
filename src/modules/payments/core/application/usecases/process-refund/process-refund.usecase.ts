@@ -1,25 +1,22 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import {
-  Result,
-  isFailure,
-} from '../../../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorCode } from '../../../../../../shared-kernel/domain/exceptions/error-code';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result, isFailure } from '../../../../../../shared/kernel/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorCode } from '../../../../../../shared/kernel/exceptions/error-code';
 import { PaymentRepository } from '../../../domain/repositories/payment.repository';
 import { Payment } from '../../../domain/entities/payment';
 import { Refund } from '../../../domain/entities/refund';
 import { PaymentProvider } from '../../ports/payment-provider';
 import { IPayment } from '../../../domain/interfaces/payment.interface';
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
-import { DomainEventPublisher } from '../../../../../../shared-kernel/domain/interfaces/domain-event-publisher';
+import { DomainEventPublisher } from '../../../../../../shared/application/ports/domain-event-publisher.port';
 import {
   isProcessRefundHttpCommand,
   isRemainingRefund,
   ProcessRefundUseCaseInput,
 } from '../../commands/process-refund.command';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 import { providerMismatchError } from '../../errors/provider-mismatch.error';
 
 function isPositiveAmountMissing(input: ProcessRefundUseCaseInput): boolean {

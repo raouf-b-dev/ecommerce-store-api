@@ -10,13 +10,13 @@ import {
 import { Request, Response } from 'express';
 import { Observable, from, throwError, of } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
-import { IdempotencyStore } from '../../shared-kernel/domain/stores/idempotency.store';
+import { IdempotencyStore } from '../../shared/application/ports/idempotency.store';
 import {
   buildScopedIdempotencyKey,
   extractIdempotencyKey,
-} from '../../shared-kernel/helpers/http/request.helpers';
+} from '../http/request.helpers';
 import { IDEMPOTENCY_REDIS } from '../redis/constants/redis.constants';
-import { ErrorCode } from '../../shared-kernel/domain/exceptions/error-code';
+import { ErrorCode } from '../../shared/kernel/exceptions/error-code';
 
 @Injectable()
 export class IdempotencyInterceptor implements NestInterceptor {

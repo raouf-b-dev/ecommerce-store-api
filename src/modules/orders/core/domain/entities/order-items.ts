@@ -1,6 +1,6 @@
 // src/modules/orders/domain/entities/order-item.entity.ts
-import { Quantity } from '../../../../../shared-kernel/domain/value-objects/quantity';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Quantity } from '../../../../../shared/kernel/value-objects/quantity';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import { IOrderItem } from '../interfaces/order-item.interface';
 
 export interface OrderItemProps {

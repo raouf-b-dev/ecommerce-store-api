@@ -1,5 +1,5 @@
 import { DECORATORS } from '@nestjs/swagger';
-import { ErrorCode } from '../../shared-kernel/domain/exceptions/error-code';
+import { ErrorCode } from '../../shared/kernel/exceptions/error-code';
 import { ErrorResponseDto } from './error-response.dto';
 
 describe('ErrorResponseDto', () => {

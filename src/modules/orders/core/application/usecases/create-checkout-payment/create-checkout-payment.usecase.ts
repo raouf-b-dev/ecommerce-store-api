@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { AppError } from '../../../../../../shared-kernel/domain/exceptions/app.error';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { AppError } from '../../../../../../shared/kernel/exceptions/app.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
 import {
   PaymentGateway,
   CreatePaymentIntentInput,

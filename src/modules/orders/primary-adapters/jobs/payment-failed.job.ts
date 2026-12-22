@@ -6,8 +6,8 @@ import {
   HandlePaymentFailedCommand,
   HandlePaymentFailedResult,
 } from '../../core/application/usecases/handle-payment-failed/handle-payment-failed.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { AppError } from '../../../../shared-kernel/domain/exceptions/app.error';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { AppError } from '../../../../shared/kernel/exceptions/app.error';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 
 @Injectable()

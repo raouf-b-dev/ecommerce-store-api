@@ -7,7 +7,7 @@ import { CancelOrderUseCase } from '../../core/application/usecases/cancel-order
 import { QueueEventsService } from '../../../../infrastructure/queue/queue-events.service';
 import { parseCheckoutCompensationJobData } from './checkout-compensation-job-data';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
 
 @Injectable()
 export class CheckoutFailureListener implements OnModuleInit {

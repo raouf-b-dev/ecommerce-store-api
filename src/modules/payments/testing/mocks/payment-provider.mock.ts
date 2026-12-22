@@ -8,10 +8,10 @@ import {
 } from '../../core/application/ports/payment-provider';
 import { PaymentProviderId } from '../../core/domain/value-objects/payment-provider-id';
 import { STRIPE_PAYMENT_PROVIDER_ID } from '../../secondary-adapters/gateways/stripe-provider-id';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { Money } from '../../../../shared-kernel/domain/value-objects/money';
+import { Result } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { Money } from '../../../../shared/kernel/value-objects/money';
 
 export class MockPaymentProvider implements PaymentProvider {
   readonly id: PaymentProviderId;

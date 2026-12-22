@@ -17,7 +17,7 @@ import {
 } from '@nestjs/swagger';
 import { ErrorResponseDto } from '../../filters/dto/error-response.dto';
 import { RequirePermissions } from '../authorization/primary-adapter/decorators/require-permissions.decorator';
-import { CallerContext } from 'src/shared-kernel/domain/interfaces/caller-context.interface';
+import { CallerContext } from 'src/shared/application/caller/caller-context';
 import { AddAddressUseCase } from './core/application/usecases/address/add-address/add-address.usecase';
 import { DeleteAddressUseCase } from './core/application/usecases/address/delete-address/delete-address.usecase';
 import { SetDefaultAddressUseCase } from './core/application/usecases/address/set-default-address/set-default-address.usecase';

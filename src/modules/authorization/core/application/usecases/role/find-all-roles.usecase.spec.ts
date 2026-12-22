@@ -6,8 +6,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { FindAllRolesUseCase } from './find-all-roles.usecase';
 import { RoleRepository } from '../../../domain/repositories/role.repository';
 import { ResultAssertionHelper } from '../../../../../../testing';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
 
 describe('FindAllRolesUseCase', () => {
   let useCase: FindAllRolesUseCase;

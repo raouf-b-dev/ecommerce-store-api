@@ -1,8 +1,8 @@
 import { CheckEmailExistsUseCase } from './check-user-by-email.usecase';
 import { ResultAssertionHelper } from '../../../../../../../testing';
-import { RepositoryError } from '../../../../../../../shared-kernel/domain/exceptions/repository.error';
+import { RepositoryError } from '../../../../../../../shared/kernel/exceptions/repository.error';
 import { MockUserRepository } from 'src/modules/identity/testing/mocks/user-repository.mock';
-import { Result } from '../../../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../../../shared/kernel/result';
 
 describe('CheckEmailExistsUseCase', () => {
   let useCase: CheckEmailExistsUseCase;

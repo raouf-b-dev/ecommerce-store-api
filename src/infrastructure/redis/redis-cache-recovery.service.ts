@@ -2,10 +2,7 @@ import { Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { RedisService } from './redis.service';
 import { VERSIONED_IS_CACHED_FLAGS } from './cache-key-space';
 import { RedisIndexInitializerService } from './search/redis-index-initializer.service';
-import {
-  toError,
-  toErrorMessage,
-} from '../../shared-kernel/helpers/lang/error.utils';
+import { toError, toErrorMessage } from '../../shared/helpers/lang/error.utils';
 import { MetricsService } from '../metrics/metrics.service';
 
 /**

@@ -1,12 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { Result } from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { SessionTokenRepository } from '../../../domain/repositories/session-token.repository';
 import { JwtSignerPort } from '../../ports/jwt-signer.port';
-import { JwtVerifierPort } from '../../../../../../shared-kernel/domain/interfaces/jwt-verifier.port';
+import { JwtVerifierPort } from '../../../../../../shared/application/ports/jwt-verifier.port';
 import { IdentityGateway } from '../../ports/identity.gateway';
 import { AuthorizationGateway } from '../../ports/authorization.gateway';
 import { AuthTokensResult } from '../../commands/results/auth-tokens.result';

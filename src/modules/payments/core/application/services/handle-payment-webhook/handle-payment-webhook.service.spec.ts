@@ -10,11 +10,11 @@ import { PaymentEventType } from '../../../domain/value-objects/payment-event-ty
 import { PaymentStatusType } from '../../../domain/value-objects/payment-status';
 import { Payment } from '../../../domain/entities/payment';
 import { ResultAssertionHelper, TEST_IDS } from '../../../../../../testing';
-import { InfrastructureError } from '../../../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { RepositoryError } from '../../../../../../shared-kernel/domain/exceptions/repository.error';
-import { ServiceError } from '../../../../../../shared-kernel/domain/exceptions/service-error';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { Result } from '../../../../../../shared-kernel/domain/result';
+import { InfrastructureError } from '../../../../../../shared/kernel/exceptions/infrastructure-error';
+import { RepositoryError } from '../../../../../../shared/kernel/exceptions/repository.error';
+import { ServiceError } from '../../../../../../shared/kernel/exceptions/service-error';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { Result } from '../../../../../../shared/kernel/result';
 
 describe('HandlePaymentWebhookService', () => {
   let service: HandlePaymentWebhookService;

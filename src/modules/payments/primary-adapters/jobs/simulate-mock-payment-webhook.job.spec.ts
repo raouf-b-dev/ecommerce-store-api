@@ -8,8 +8,8 @@ import { PaymentEventType } from '../../core/domain/value-objects/payment-event-
 import { PaymentStatusType } from '../../core/domain/value-objects/payment-status';
 import { CorrelationService } from '../../../../infrastructure/logging/correlation/correlation.service';
 import { MockCorrelationService, createMockJob } from '../../../../testing';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { JobNames } from '../../../../infrastructure/jobs/job-names';
 
 describe('SimulateMockPaymentWebhookJob', () => {

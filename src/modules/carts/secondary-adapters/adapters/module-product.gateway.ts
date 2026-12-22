@@ -4,9 +4,9 @@ import {
   ProductData,
 } from '../../core/application/ports/product.gateway';
 import { GetProductUseCase } from '../../../products/core/application/usecases/get-product/get-product.usecase';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 
 @Injectable()
 export class ModuleProductGateway implements CartProductGateway {

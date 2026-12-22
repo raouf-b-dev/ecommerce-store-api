@@ -24,9 +24,9 @@ import type {
   RawAnalyticsSeriesRow,
   RawAnalyticsTopProductRow,
 } from '../../dto/raw-analytics-query-row.interface';
-import { Currency } from '../../../../../shared-kernel/domain/value-objects/currency';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
-import { majorUnitsFromSignedMinor } from '../../../../../shared-kernel/domain/value-objects/money-decimal';
+import { Currency } from '../../../../../shared/kernel/value-objects/currency';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
+import { majorUnitsFromSignedMinor } from '../../../../../shared/kernel/value-objects/money-decimal';
 
 export class AnalyticsQueryMapper {
   static toNumber(value: number | string | null | undefined): number {

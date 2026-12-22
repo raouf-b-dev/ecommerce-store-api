@@ -1,13 +1,13 @@
 // src/modules/payments/core/domain/entities/payment.ts
-import { Result } from '../../../../../shared-kernel/domain/result';
-import { DomainError } from '../../../../../shared-kernel/domain/exceptions/domain.error';
-import { ErrorFactory } from '../../../../../shared-kernel/domain/exceptions/error.factory';
+import { Result } from '../../../../../shared/kernel/result';
+import { DomainError } from '../../../../../shared/kernel/exceptions/domain.error';
+import { ErrorFactory } from '../../../../../shared/kernel/exceptions/error.factory';
 import { IPayment } from '../interfaces/payment.interface';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 import {
   PaymentMethod,
   PaymentMethodType,
-} from '../../../../../shared-kernel/domain/value-objects/payment-method';
+} from '../../../../../shared/kernel/value-objects/payment-method';
 import {
   PaymentStatus,
   PaymentStatusType,

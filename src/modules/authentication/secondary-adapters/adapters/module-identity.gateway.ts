@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorKind } from '../../../../shared-kernel/domain/exceptions/error-kind';
-import { Result, isFailure } from '../../../../shared-kernel/domain/result';
-import { InfrastructureError } from '../../../../shared-kernel/domain/exceptions/infrastructure-error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
+import { ErrorKind } from '../../../../shared/kernel/exceptions/error-kind';
+import { Result, isFailure } from '../../../../shared/kernel/result';
+import { InfrastructureError } from '../../../../shared/kernel/exceptions/infrastructure-error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
 import { CreateUserUseCase } from 'src/modules/identity/core/application/usecases/user/create-user/create-user.usecase';
 import { CheckEmailExistsUseCase } from 'src/modules/identity/core/application/usecases/user/check-user-by-email/check-user-by-email.usecase';
 import { GetUserByEmailUseCase } from 'src/modules/identity/core/application/usecases/user/get-user-by-email/get-user-by-email.usecase';
 import { GetUserUseCase } from 'src/modules/identity/core/application/usecases/user/get-user/get-user.usecase';
-import { SYSTEM_CALLER_CONTEXT } from '../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { SYSTEM_CALLER_CONTEXT } from '../../../../shared/application/caller/caller-context';
 import {
   CreateUserInput,
   IdentityGateway,

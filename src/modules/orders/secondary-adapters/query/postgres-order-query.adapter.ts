@@ -8,10 +8,10 @@ import { OrderListItemDTO } from '../../core/application/queries/results/order-l
 import { OrderDetailDTO } from '../../core/application/queries/results/order-detail.result';
 import { OrderQueryMapper } from '../mappers/query/order-query.mapper';
 import { RawOrderListQueryRow } from '../dto/raw-order-list-query-row.interface';
-import { Result } from '../../../../shared-kernel/domain/result';
-import { QueryError } from '../../../../shared-kernel/domain/exceptions/query.error';
-import { ErrorFactory } from '../../../../shared-kernel/domain/exceptions/error.factory';
-import { PaginatedQueryResult } from '../../../../shared-kernel/domain/interfaces/paginated-query-result.interface';
+import { Result } from '../../../../shared/kernel/result';
+import { QueryError } from '../../../../shared/kernel/exceptions/query.error';
+import { ErrorFactory } from '../../../../shared/kernel/exceptions/error.factory';
+import { PaginatedQueryResult } from '../../../../shared/application/results/paginated-query-result';
 import { UserEntity } from '../../../identity/secondary-adapters/orm/user.schema';
 import type { SelectQueryBuilder } from 'typeorm';
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

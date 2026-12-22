@@ -37,5 +37,8 @@ Forbidden:
 - Application core to a secondary adapter or infrastructure implementation.
 - Domain core to NestJS, TypeORM, or any framework library.
 - Secondary adapter to another context's repository or table (use an ACL gateway).
+- Shared kernel (`src/shared/kernel`) to NestJS, TypeORM, Express, `process.env`, modules, infrastructure, `src/shared/application` or `src/shared/helpers`, or an application-shaped folder (`ports/`, `stores/`, `usecases/`, `handlers/`, `caller/`, `results/`) inside it.
+- Shared application contracts (`src/shared/application`) to modules or infrastructure. They may use the kernel.
+- Anything under the removed `src/shared-kernel` folder, on disk or as an import.
 
-Layer direction, cross-module core isolation, and no DTOs in core are enforced by `npm run test:arch`; the rest by review (`architecture-boundary-guard` with `boundary-rules`).
+Layer direction, cross-module core isolation, no DTOs in core, core-to-infrastructure isolation, and the shared kernel and shared application boundaries (`test/architecture/shared-boundaries.spec.ts`, with negative fixtures) are enforced by `npm run test:arch`; the rest by review (`architecture-boundary-guard` with `boundary-rules`).

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SeedDemoAuthUsersUseCase } from './seed-demo-auth-users.usecase';
-import { PasswordHasher } from '../../../../../shared-kernel/domain/interfaces/password-hasher.interface';
+import { PasswordHasher } from '../../../../../shared/application/ports/password-hasher.port';
 import { IdentityGateway } from '../ports/identity.gateway';
 import { AuthorizationGateway } from '../ports/authorization.gateway';
 import { CredentialRepository } from '../../domain/repositories/credential.repository';
@@ -12,9 +12,9 @@ import {
   MockPasswordHasher,
   IdentityAccessGatewayDtoFactory,
 } from 'src/modules/authentication/testing';
-import { SystemRoleCode } from '../../../../../shared-kernel/domain/value-objects/system-roles';
+import { SystemRoleCode } from '../../../../../shared/kernel/value-objects/system-roles';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { Result } from '../../../../../shared-kernel/domain/result';
+import { Result } from '../../../../../shared/kernel/result';
 import { Credential } from '../../domain/entities/credential';
 
 const DEFAULT_ACCOUNTS = {

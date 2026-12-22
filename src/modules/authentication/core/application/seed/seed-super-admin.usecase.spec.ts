@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { SeedSuperAdminUseCase } from './seed-super-admin.usecase';
-import { PasswordHasher } from '../../../../../shared-kernel/domain/interfaces/password-hasher.interface';
+import { PasswordHasher } from '../../../../../shared/application/ports/password-hasher.port';
 import { IdentityGateway } from '../ports/identity.gateway';
 import { AuthorizationGateway } from '../ports/authorization.gateway';
 import { CredentialRepository } from '../../domain/repositories/credential.repository';
@@ -12,7 +12,7 @@ import {
   IdentityAccessGatewayDtoFactory,
 } from 'src/modules/authentication/testing';
 import { ResultAssertionHelper } from '../../../../../testing';
-import { SystemRoleCode } from '../../../../../shared-kernel/domain/value-objects/system-roles';
+import { SystemRoleCode } from '../../../../../shared/kernel/value-objects/system-roles';
 import { Credential } from '../../domain/entities/credential';
 
 describe('SeedSuperAdminUseCase', () => {

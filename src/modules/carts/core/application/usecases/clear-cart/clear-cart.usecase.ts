@@ -1,13 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { CartRepository } from '../../../domain/repositories/cart.repository';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { CallerContext } from '../../../../../../shared-kernel/domain/interfaces/caller-context.interface';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { CallerContext } from '../../../../../../shared/application/caller/caller-context';
 import { CartOwnershipValidator } from '../../services/cart-ownership.validator';
 import { cartNotFoundError } from '../../services/cart-not-found';
 

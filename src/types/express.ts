@@ -1,6 +1,6 @@
-import { CurrentUserPayload } from '../shared-kernel/domain/interfaces/current-user.interface';
-import { IRolePermissions } from '../shared-kernel/domain/interfaces/role-permissions.interface';
-import { VerifiedAccessTokenPayload } from '../shared-kernel/domain/interfaces/jwt-payload.interface';
+import { CurrentUserPayload } from '../shared/application/caller/current-user';
+import { IRolePermissions } from '../shared/application/caller/role-permissions';
+import { VerifiedAccessTokenPayload } from '../shared/application/ports/jwt-payload.interface';
 
 declare module 'express-serve-static-core' {
   interface Request {

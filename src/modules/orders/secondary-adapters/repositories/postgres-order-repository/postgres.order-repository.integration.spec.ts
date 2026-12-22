@@ -12,9 +12,9 @@ import { SeededData } from 'test/integration/harness/seed-reference-data';
 import { OrderMapper } from '../../persistence/mappers/order.mapper';
 import { Order } from '../../../core/domain/entities/order';
 import { OrderStatus } from '../../../core/domain/value-objects/order-status';
-import { PaymentMethodType } from '../../../../../shared-kernel/domain/value-objects/payment-method';
+import { PaymentMethodType } from '../../../../../shared/kernel/value-objects/payment-method';
 import { ResultAssertionHelper } from 'src/testing';
-import { Money } from '../../../../../shared-kernel/domain/value-objects/money';
+import { Money } from '../../../../../shared/kernel/value-objects/money';
 
 describe('PostgresOrderRepository (Integration - Real DB)', () => {
   let repository: PostgresOrderRepository;

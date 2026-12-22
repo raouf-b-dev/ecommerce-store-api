@@ -1,14 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { UseCase } from '../../../../../../shared-kernel/domain/interfaces/base.usecase';
-import { UseCaseError } from '../../../../../../shared-kernel/domain/exceptions/usecase.error';
+import { UseCase } from '../../../../../../shared/application/usecases/base.usecase';
+import { UseCaseError } from '../../../../../../shared/kernel/exceptions/usecase.error';
 import { CartRepository } from '../../../domain/repositories/cart.repository';
-import {
-  isFailure,
-  Result,
-} from '../../../../../../shared-kernel/domain/result';
-import { ErrorFactory } from '../../../../../../shared-kernel/domain/exceptions/error.factory';
-import { ErrorKind } from '../../../../../../shared-kernel/domain/exceptions/error-kind';
-import { Money } from '../../../../../../shared-kernel/domain/value-objects/money';
+import { isFailure, Result } from '../../../../../../shared/kernel/result';
+import { ErrorFactory } from '../../../../../../shared/kernel/exceptions/error.factory';
+import { ErrorKind } from '../../../../../../shared/kernel/exceptions/error-kind';
+import { Money } from '../../../../../../shared/kernel/value-objects/money';
 import { CartInventoryGateway } from '../../ports/inventory.gateway';
 import { CartProductGateway } from '../../ports/product.gateway';
 import { INVENTORY_GATEWAY, PRODUCT_GATEWAY } from '../../../../carts.token';

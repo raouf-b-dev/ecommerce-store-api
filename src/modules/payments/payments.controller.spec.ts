@@ -2,7 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import type { RawBodyRequest } from '@nestjs/common';
 import type { Request } from 'express';
 import { PaymentsController } from './payments.controller';
-import { Result } from '../../shared-kernel/domain/result';
+import { Result } from '../../shared/kernel/result';
 import { AuthPayloadFactory } from '../../testing/factories/auth-payload.factory';
 import { PaymentDtoTestFactory, PaymentTestFactory } from './testing';
 import { CapturePaymentUseCase } from './core/application/usecases/capture-payment/capture-payment.usecase';

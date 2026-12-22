@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Result } from 'src/shared-kernel/domain/result';
-import { UseCaseError } from 'src/shared-kernel/domain/exceptions/usecase.error';
+import { Result } from 'src/shared/kernel/result';
+import { UseCaseError } from 'src/shared/kernel/exceptions/usecase.error';
 import { NotificationRepository } from '../../domain/repositories/notification.repository';
 
 @Injectable()

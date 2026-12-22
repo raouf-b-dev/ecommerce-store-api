@@ -1,7 +1,7 @@
 import { GetPlatformConfigQuery } from './get-platform-config.query';
 import { MockEnvConfigService } from '../../testing/mocks/env-config.service.mock';
 import { ResultAssertionHelper } from '../../testing';
-import { DomainError } from '../../shared-kernel/domain/exceptions/domain.error';
+import { DomainError } from '../../shared/kernel/exceptions/domain.error';
 
 describe('GetPlatformConfigQuery', () => {
   let mockEnvConfig: MockEnvConfigService;

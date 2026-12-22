@@ -1,7 +1,7 @@
 import {
   SYSTEM_CALLER_CONTEXT,
   createUserCallerContext,
-} from '../interfaces/caller-context.interface';
+} from './caller-context';
 import {
   ORDER_ACCESS_PERMISSIONS,
   ORDER_MUTATION_PERMISSIONS,
