@@ -6,13 +6,22 @@ import {
   Logger,
   HttpStatus,
   BadRequestException,
+  Inject,
+  Optional,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { OptimisticLockVersionMismatchError } from 'typeorm';
 import { AppError } from '../shared/kernel/exceptions/app.error';
 import { ErrorCode } from '../shared/kernel/exceptions/error-code';
 import { logSafePath } from '../infrastructure/logging/log-safe-path';
+import { toErrorMessage } from '../shared/helpers/lang/error.utils';
 import { httpStatusFromErrorKind } from './http-error-mapping';
+import {
+  UNEXPECTED_ERROR_REPORTER,
+  UnexpectedErrorContext,
+  UnexpectedErrorReporter,
+  ignoreUnexpectedError,
+} from './unexpected-error-reporter';
 
 interface ValidationErrorResponse {
   message: string | string[];
@@ -25,6 +34,15 @@ interface ValidationErrorResponse {
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(GlobalExceptionFilter.name);
+  private readonly reportUnexpected: UnexpectedErrorReporter;
+
+  constructor(
+    @Optional()
+    @Inject(UNEXPECTED_ERROR_REPORTER)
+    reportUnexpected?: UnexpectedErrorReporter,
+  ) {
+    this.reportUnexpected = reportUnexpected ?? ignoreUnexpectedError;
+  }
 
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
@@ -133,6 +151,14 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       errorDetail = 'An unknown error type was caught.';
     }
 
+    if (statusCode >= HttpStatus.INTERNAL_SERVER_ERROR) {
+      this.reportUnexpectedSafely(exception, {
+        method: request.method,
+        path: logPath,
+        statusCode,
+      });
+    }
+
     const isProduction = process.env.NODE_ENV === 'production';
 
     const errorResponse = {
@@ -147,5 +173,19 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     };
 
     response.status(statusCode).json(errorResponse);
+  }
+
+  /** A failing reporter must never change the response the client gets. */
+  private reportUnexpectedSafely(
+    exception: unknown,
+    context: UnexpectedErrorContext,
+  ): void {
+    try {
+      this.reportUnexpected(exception, context);
+    } catch (reportError: unknown) {
+      this.logger.warn(
+        `Error tracker failed to report ${context.method} ${context.path}: ${toErrorMessage(reportError)}`,
+      );
+    }
   }
 }

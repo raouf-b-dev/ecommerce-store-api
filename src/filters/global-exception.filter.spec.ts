@@ -17,6 +17,7 @@ import { AppError } from '../shared/kernel/exceptions/app.error';
 import { ErrorCode } from '../shared/kernel/exceptions/error-code';
 import { OptimisticLockVersionMismatchError } from 'typeorm';
 import { createMockArgumentsHost } from '../testing';
+import type { UnexpectedErrorReporter } from './unexpected-error-reporter';
 
 class TestAppError extends AppError {
   constructor(message: string) {
@@ -380,6 +381,64 @@ describe('GlobalExceptionFilter', () => {
           message: 'An unexpected server error occurred.',
           error: 'An unknown error type was caught.',
         }),
+      );
+    });
+  });
+
+  describe('error tracker reporting', () => {
+    let report: jest.MockedFunction<UnexpectedErrorReporter>;
+    let reportingFilter: GlobalExceptionFilter;
+
+    beforeEach(() => {
+      report = jest.fn();
+      reportingFilter = new GlobalExceptionFilter(report);
+      jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    });
+
+    it('reports an unexpected error with the method, safe path and status', () => {
+      const error = new Error('database down');
+      mockRequest.url = '/orders?userEmail=a@b.c';
+
+      reportingFilter.catch(error, mockArgumentsHost);
+
+      expect(report).toHaveBeenCalledWith(error, {
+        method: 'GET',
+        path: '/orders',
+        statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+      });
+    });
+
+    it('reports a 5xx HttpException', () => {
+      const error = new HttpException('upstream', HttpStatus.BAD_GATEWAY);
+
+      reportingFilter.catch(error, mockArgumentsHost);
+
+      expect(report).toHaveBeenCalledWith(
+        error,
+        expect.objectContaining({ statusCode: HttpStatus.BAD_GATEWAY }),
+      );
+    });
+
+    it('does not report client errors', () => {
+      reportingFilter.catch(new NotFoundException(), mockArgumentsHost);
+      reportingFilter.catch(new TestAppError('rule'), mockArgumentsHost);
+      reportingFilter.catch(
+        new BadRequestException(['name must be a string']),
+        mockArgumentsHost,
+      );
+
+      expect(report).not.toHaveBeenCalled();
+    });
+
+    it('still answers 500 when the reporter throws', () => {
+      report.mockImplementation(() => {
+        throw new Error('tracker offline');
+      });
+
+      reportingFilter.catch(new Error('boom'), mockArgumentsHost);
+
+      expect(mockResponse.status).toHaveBeenCalledWith(
+        HttpStatus.INTERNAL_SERVER_ERROR,
       );
     });
   });
