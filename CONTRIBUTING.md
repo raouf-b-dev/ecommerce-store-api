@@ -137,7 +137,9 @@ This project follows **Domain-Driven Design (DDD)** and **Hexagonal Architecture
 - **Core** (`core/application/`): Use cases that orchestrate domain logic. Depends only on Domain.
 - **Primary Adapters** (`primary-adapters/`): Driving adapters: DTOs, job handlers, event listeners. NestJS Controllers live at the module root and inject Use Cases directly (no intermediate controller classes). When changing controllers or Swagger DTOs, run `npm run audit:openapi` so the published spec stays aligned with handlers.
 - **Secondary Adapters** (`secondary-adapters/`): Driven adapters: repository implementations, ORM entities, mappers, external service integrations.
-- **Shared Kernel** (`src/shared-kernel/`): Cross-cutting infrastructure (database, Redis, jobs, error types, interceptors).
+- **Shared Kernel** (`src/shared/kernel/`): Pure domain primitives used by every module: `Result`, error classes, value objects. No framework, infrastructure or application imports.
+- **Shared Application** (`src/shared/application/`): The `UseCase` base class, shared ports and caller identity. Framework-free helpers live in `src/shared/helpers/`.
+- **Infrastructure** (`src/infrastructure/`): Cross-cutting adapters: database, Redis, jobs, logging, Express request helpers (`http/`).
 
 ## Testing
 

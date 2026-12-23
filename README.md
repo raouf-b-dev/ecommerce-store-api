@@ -136,7 +136,10 @@ C4, ACL maps, and SAGA sequences: [`docs/architecture/ARCHITECTURE.md`](docs/arc
 
 ```
 src/
-├── shared-kernel/      # Result, value objects, ports
+├── shared/
+│   ├── kernel/         # Result, errors, value objects (pure domain)
+│   ├── application/    # UseCase base class, ports, caller identity
+│   └── helpers/        # framework-free helpers
 ├── infrastructure/     # DB, Redis, BullMQ, JWT, logging, WebSocket
 ├── modules/            # bounded contexts
 │   └── [module]/
