@@ -177,7 +177,7 @@
     "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "envalid": "^9.0.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "ioredis": "^5.10.1",
     "jose": "^6.2.18",
     "pg": "^8.23.1",
