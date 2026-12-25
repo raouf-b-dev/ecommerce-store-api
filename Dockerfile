@@ -1,5 +1,5 @@
 # ── Stage 1: deps ───────────────────────────────────────────────
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS deps
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS deps
 WORKDIR /app
 
 # bcrypt requires native compilation on Alpine (musl libc)
@@ -30,7 +30,7 @@ CMD ["node_modules/.bin/ts-node", "-r", "tsconfig-paths/register", "scripts/seed
 # Clean install of production-only dependencies in an isolated stage.
 # Avoids deprecated `npm prune --production` and guarantees no dev
 # artefacts leak into the final image.
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS prod-deps
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS prod-deps
 WORKDIR /app
 
 # bcrypt native addon needs build tools even for a prod-only install
@@ -44,7 +44,7 @@ RUN npm ci --omit=dev --ignore-scripts
 RUN npm rebuild bcrypt
 
 # ── Stage 4: production ────────────────────────────────────────
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS production
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS production
 WORKDIR /app
 
 # tini: proper PID 1 init - forwards SIGTERM to Node.js for graceful shutdown
