@@ -178,7 +178,7 @@
     "cookie-parser": "^1.4.7",
     "envalid": "^9.0.0",
     "helmet": "^8.3.0",
-    "ioredis": "^5.10.1",
+    "ioredis": "^6.2.0",
     "jose": "^6.2.18",
     "pg": "^8.23.1",
     "prom-client": "^15.1.3",
