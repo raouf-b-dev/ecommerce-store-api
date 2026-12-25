@@ -37,7 +37,7 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 ### Prerequisites
 
 - **Node.js** ≥ 24 (supported floor). Recommended major for nvm/CI/images: see `.nvmrc` (26). Policy: [ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md).
-- **npm** 12.2.1, pinned in `package.json` `devEngines.packageManager` (`npm install -g npm@12.2.1`)
+- **npm** 11 or newer. CI and the image use 12.2.1, named in `package.json` `devEngines.packageManager`
 - **Docker Desktop** ≥ 28, with the engine running (open a new terminal after install)
 - **Git** ≥ 2.47
 
@@ -55,7 +55,7 @@ Do **not** set `devEngines.runtime` to a newer major with `onFail: "error"` unle
 
 npm 12 no longer enforces root `engines.node` even with `.npmrc` `engine-strict=true` (that flag stays for dependencies); `devEngines.runtime` is the real Node guardrail.
 
-The npm version has one source: `devEngines.packageManager` in `package.json` (`onFail: "error"`), so `npm ci` and `npm install` fail with `EBADDEVENGINES` on any other npm. No Node.js release bundles npm 12 yet, so the pin is installed explicitly: CI through the `.github/actions/setup-node-ci` composite action and the `Dockerfile` through `npm install -g` in each stage that runs npm, both reading the version from `package.json`. `engines.npm` stays a lower bound and is not the pin. Revisit this when a Node.js LTS bundles npm 12 or later: the explicit install can then be dropped.
+The npm version has one source: `devEngines.packageManager` in `package.json`. It is what CI and the image install, not a local requirement (`onFail: "ignore"`): any npm from `engines.npm` (`>=11.0.0`) works. No Node.js release bundles npm 12 yet, so the pin is installed explicitly: CI through the `.github/actions/setup-node-ci` composite action and the `Dockerfile` through `npm install -g` in each stage that runs npm, both reading the version from `package.json`. npm 12 blocks dependency install scripts that `allowScripts` does not allow; do not count on npm 11 for that. Revisit this when a Node.js LTS bundles npm 12 or later: the explicit install can then be dropped.
 
 ### Installation
 

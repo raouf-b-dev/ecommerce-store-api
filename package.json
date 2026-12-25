@@ -7,7 +7,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=24.0.0",
-    "npm": ">=11.6.0"
+    "npm": ">=11.0.0"
   },
   "devEngines": {
     "runtime": {
@@ -18,7 +18,7 @@
     "packageManager": {
       "name": "npm",
       "version": "12.2.1",
-      "onFail": "error"
+      "onFail": "ignore"
     }
   },
   "homepage": "https://github.com/raouf-b-dev/ecommerce-store-api#readme",
