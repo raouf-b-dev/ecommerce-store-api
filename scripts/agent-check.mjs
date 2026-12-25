@@ -1,98 +1,39 @@
 #!/usr/bin/env node
 /**
- * In-chat check. Scope is the worktree plus commits on this branch since
- * the integration base. A pass is one summary. A failure starts at the
- * first error. npm run verify stays in your terminal, before a PR.
+ * The agent's check before a push. Scope is the worktree plus the commits on
+ * this branch since develop, or since the epic branch it was cut from.
+ * Steps run two at a time, and every step runs, also after a failure.
+ * Pass: one line. Fail: the errors of each failed step, nothing else.
+ * `--dry-run` prints the plan. `npm run verify` runs once, before the merge.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { failureExcerpt, listRepoChanges, runQuiet } from '@raouf-b-dev/agent-kit/output';
+import { finish, listRepoChanges } from '@raouf-b-dev/agent-kit/output';
+import { runSteps, stepReport } from '@raouf-b-dev/agent-kit/steps';
 import { selectVitestCommands } from './agent-plan.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const kind = 'api';
-const bases = ['origin/develop', 'develop'];
+const bases = ['origin/develop', 'develop', 'origin/epic/*', 'epic/*'];
 
-if (isDirect()) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
 
-function main() {
-  const dryRun = process.argv.includes('--dry-run');
-  const scope = listRepoChanges(root, bases);
-  if (scope.files.length === 0) {
-    finish(0, [
-      'agent-check: skipped',
-      'reason: no changes in the worktree or on this branch',
-      `base: ${scope.base}`,
-      'you run: npm run verify',
-    ]);
+async function main() {
+  const { files, base } = listRepoChanges(root, bases);
+  const existing = files.filter((file) => fs.existsSync(path.join(root, file)));
+  const plan = selectVitestCommands(files, existing, 'api');
+  const steps = plan.commands.map(([label, command]) => ({ label, command }));
+  if (files.some((file) => /^scripts\/agent-/.test(file))) {
+    steps.push({ label: 'agent-check tests', command: 'node --test scripts/agent-check.spec.mjs' });
+  }
+  const scope = `${files.length} file(s) changed since ${base}${plan.wide ? ', wide diff' : ''}`;
+  if (steps.length === 0) finish(0, [`check:agent: skipped (${scope}; nothing to run)`]);
+  if (process.argv.includes('--dry-run')) {
+    finish(0, [`check:agent: plan (${scope})`, ...steps.map((step) => `$ ${step.label}: ${step.command}`)]);
   }
 
-  const existing = scope.files.filter((file) => fs.existsSync(path.join(root, file)));
-  const missing = scope.files.length - existing.length;
-  const plan = selectVitestCommands(scope.files, existing, kind);
-  const commands = [];
-  if (scope.files.some((file) => /^scripts\/agent-/.test(file))) {
-    commands.push(['agent-check tests', 'node --test scripts/agent-check.spec.mjs']);
-  }
-  commands.push(...plan.commands);
-
-  const lines = [
-    'agent-check: plan',
-    `changed: ${scope.files.length} file(s)${missing ? `, ${missing} deleted` : ''}`,
-    `scope: worktree ${scope.worktree}, branch ${scope.branch} (base ${scope.base})`,
-    describe('code', plan.code),
-    describe('specs', plan.specs),
-  ];
-  if (plan.wide) {
-    lines.push(`reason: wide diff (${plan.code.length + plan.specs.length} code files); tests and typecheck not run`);
-  }
-  lines.push(commands.length === 0 ? 'ran: nothing (docs or tooling only)' : `ran: ${labels(commands)}`);
-  lines.push('skipped: full suite, e2e, coverage, build');
-  lines.push(`you run: ${youRun(scope.files)}`);
-
-  if (dryRun) {
-    lines[0] = 'agent-check: dry-run';
-    for (const [, command] of commands) lines.push(`$ ${command}`);
-    finish(0, lines);
-  }
-
-  for (const [label, command] of commands) {
-    const result = runQuiet(command, root);
-    if (result.ok) continue;
-    lines[0] = 'agent-check: fail';
-    finish(1, [...lines, '', `## ${label}`, failureExcerpt(result.text)]);
-  }
-
-  lines[0] = plan.wide ? 'agent-check: skipped' : 'agent-check: ok';
-  finish(0, lines);
-}
-
-function youRun(files) {
-  void files;
-  return 'npm run verify';
-}
-
-function labels(commands) {
-  return commands.map(([label]) => label).join(', ');
-}
-
-function describe(label, files) {
-  if (files.length === 0) return '';
-  const sample = files.slice(0, 6).join(', ');
-  const more = files.length > 6 ? `, +${files.length - 6}` : '';
-  return `${label}: ${sample}${more}`;
-}
-
-function finish(code, output) {
-  const text = `${output.filter(Boolean).join('\n')}\n`;
-  if (code === 0) process.stdout.write(text);
-  else process.stderr.write(text);
-  process.exit(code);
-}
-
-function isDirect() {
-  const entry = process.argv[1];
-  if (!entry) return false;
-  return path.resolve(entry) === fileURLToPath(import.meta.url);
+  const start = performance.now();
+  const results = await runSteps(steps, { cwd: root });
+  const report = stepReport('check:agent', scope, results, performance.now() - start);
+  finish(report.code, [...report.lines]);
 }

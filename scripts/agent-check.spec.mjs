@@ -59,17 +59,19 @@ describe('selectVitestCommands api', () => {
     );
   });
 
-  it('skips the suite on a wide diff', () => {
+  it('runs the whole suite on a wide diff', () => {
     const files = Array.from({ length: 31 }, (_, i) => `src/mod/file-${i}.ts`);
     const plan = selectVitestCommands(files, files, 'api');
     assert.equal(plan.wide, true);
-    assert.equal(
-      plan.commands.some(([label]) => label === 'vitest related'),
-      false,
-    );
     assert.deepEqual(
       plan.commands.map(([label]) => label),
-      ['ascii-prose'],
+      ['unit tests (all)', 'typecheck', 'lint', 'format'],
     );
+  });
+
+  it('adds the architecture suite to a wide diff that touches the domain', () => {
+    const files = Array.from({ length: 31 }, (_, i) => `src/mod/core/domain/file-${i}.ts`);
+    const plan = selectVitestCommands(files, files, 'api');
+    assert.ok(plan.commands.some(([label]) => label === 'test:arch'));
   });
 });

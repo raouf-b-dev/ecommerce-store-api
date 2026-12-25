@@ -4,13 +4,13 @@ NestJS 12 modular monolith (DDD + Hexagonal), TypeScript, PostgreSQL (TypeORM), 
 
 ## Verify
 
-`npm run verify` is the pre-PR command in your terminal (typecheck, lint, format, architecture tests, unit tests). Do not run it in this chat. Do not run `test:e2e`, `test:cov`, or a build here either. The log stays in the transcript and every later step re-reads it.
+`npm run verify` is the full gate, run once right before the merge into `develop`, in place of `check:agent` and never on top of it (typecheck, lint, format, architecture tests, unit tests). Do not run it in this chat unless the user asks. Do not run `test:e2e`, `test:cov`, or a build here either. The log stays in the transcript and every later step re-reads it.
 
-In this chat a passing command is one line. A failing command is the error block only, from the first `FAIL` or `error`. While iterating: `npx agent-run -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`. A docs-only diff skips the suite. Unit specs are Vitest (`globals: true`, so `jest.fn` in a spec is the Vitest global). `npx jest` is only `test:arch`. `check:agent` runs that Jest suite when the diff touches `core/`, `domain/`, `ports/`, `adapters/`, or `test/architecture/`, and Prettier on the changed `src` and `test` files.
+In this chat a passing command is one line. A failing command is the error block only, from the first `FAIL` or `error`. While iterating: `npx agent-run -- npx vitest run <path> --reporter=minimal`. Once before you stop: `npm run check:agent`. It covers uncommitted files and commits on this branch since `develop`, or since the `epic/*` branch it was cut from. More than 30 changed code files run the whole unit suite. A docs-only diff skips the suite. Unit specs are Vitest (`globals: true`, so `jest.fn` in a spec is the Vitest global). `npx jest` is only `test:arch`. `check:agent` runs that Jest suite when the diff touches `core/`, `domain/`, `ports/`, `adapters/`, or `test/architecture/`, and Prettier on the changed `src` and `test` files.
 
-`agent-check: ok` means those commands ran and passed. `agent-check: skipped` means nothing was proven (clean tree, or a wide diff). Do not run `npm test`, `npm run verify`, `test:e2e`, coverage, or a build directly.
+`check:agent: ok` means those commands ran and passed. `check:agent: skipped` means nothing was proven (nothing to check). Do not run `npm test`, `npm run verify`, `test:e2e`, coverage, or a build directly.
 
-In your final message give: what changed, the `agent-check:` line, open risks or assumptions, and for each side effect in the diff (queue add, gateway call, notification, event) what happens if the process dies right after it. Name `npm run verify` as the command the user runs. Do not paste a green log.
+In your final message give: what changed, the `check:agent:` line, open risks or assumptions, and for each side effect in the diff (queue add, gateway call, notification, event) what happens if the process dies right after it. Name `npm run verify` as the command the user runs. Do not paste a green log.
 
 ## Never
 
