@@ -12,7 +12,13 @@ export function selectVitestCommands(allFiles, existing, kind) {
   const toolingOnly = allFiles.length > 0 && allFiles.every((file) => isDoc(file) || isTooling(file));
   const commands = [];
 
-  if (!toolingOnly && !wide && (code.length > 0 || specs.length > 0)) {
+  if (wide) {
+    // Past this size "related" is nearly everything, so run the whole suite once.
+    commands.push(['unit tests (all)', 'npm test -- --reporter=minimal']);
+    commands.push(['typecheck', 'npm run typecheck']);
+    commands.push(['lint', kind === 'api' ? 'npm run lint:check' : 'npm run lint']);
+    if (kind === 'api') commands.push(['format', 'npm run format:check']);
+  } else if (!toolingOnly && (code.length > 0 || specs.length > 0)) {
     const lintTargets = [...code, ...specs];
     if (lintTargets.length > 0) {
       commands.push(['eslint', `npx eslint --max-warnings 0 ${lintTargets.map(quoteArg).join(' ')}`]);
@@ -32,20 +38,21 @@ export function selectVitestCommands(allFiles, existing, kind) {
     } else {
       commands.push(['vitest', `npx vitest run --reporter=minimal ${specs.map(quoteArg).join(' ')}`]);
     }
-  } else if (!wide && generated.length > 0 && code.length === 0 && specs.length === 0) {
+  } else if (generated.length > 0 && code.length === 0 && specs.length === 0) {
     commands.push(['typecheck', 'npm run typecheck']);
   }
 
-  if (kind === 'api' && !wide && allFiles.some(needsArch)) {
+  if (kind === 'api' && allFiles.some(needsArch)) {
     commands.push(['test:arch', 'npm run test:arch -- --silent --forceExit']);
   }
 
   const scriptSpecs = existing.filter((file) => /^scripts\/.+\.spec\.js$/.test(file));
-  if (kind === 'api' && !wide && scriptSpecs.length > 0 && scriptSpecs.length <= WIDE) {
+  if (kind === 'api' && scriptSpecs.length > 0) {
     commands.push(['script tests', `node --test ${scriptSpecs.map(quoteArg).join(' ')}`]);
   }
 
-  if (existing.length > 0) commands.push(['ascii-prose', 'node scripts/lint-ascii-prose.cjs']);
+  // The lint script already covers prose on a wide diff.
+  if (!wide && existing.length > 0) commands.push(['ascii-prose', 'node scripts/lint-ascii-prose.cjs']);
 
   return { commands, wide, code, specs, toolingOnly };
 }
