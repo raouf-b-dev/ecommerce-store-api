@@ -10,7 +10,7 @@ runs:
   steps:
     # No cache here: setup-node auto-enables npm caching when it sees
     # devEngines.packageManager and runs `npm config get cache` in the repo,
-    # which devEngines (onFail: error) rejects while the bundled npm is active.
+    # with the bundled npm, before the pinned npm is installed.
     - name: Setup Node
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:

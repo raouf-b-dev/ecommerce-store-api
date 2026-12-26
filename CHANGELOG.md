@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- npm 11 works for local development. `devEngines.packageManager` still names the npm that CI and the images install (12.2.1), but it no longer rejects another npm, and `engines.npm` is `>=11.0.0`. Node.js 24 stays the floor.
 - Node.js **supported floor** is `>=24.0.0` again (`engines` / `devEngines.runtime`). Recommended CI/image major may stay on `.nvmrc` (26). Raising the floor needs a superseding ADR ([ADR-0010](docs/architecture/adr/ADR-0010-node-runtime-floor.md)).
 
 ## [0.14.0] - 2026-11-03
